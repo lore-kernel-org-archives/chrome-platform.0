@@ -1,62 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795780584;
-	b=uJ9gqYLtwG8MBojhFPRlH7V29SpxTvQCv319OJalrSMKwWjj8acJISyyBIIPkh3Aq3Dq
-	 uIWwgmuHz3ctNkS+OzFueoYSTXuBvaFWwTn/NKSYQEV7zN37bE3OCTlxhFET8shsJqIO7
-	 EKUO0E+a2Vqc+ix9eqlNffhOhpSv/YaQtVOblBVkzin/kYwZ30Y0Mr0yfbGkeWh5j9f/5
-	 L61Kbpsy/ilxzGN/D64BKgfctJcLI5BqDQ79JaE59LDyR3vmYP+lToa/UY1uOOZNhIyi+
-	 K9R3z1Mf3b53CLBdAcvJVtYZ+6IxkKPlzOLbIHBODazvdAY5IbmImQpdP0KGFTbGImQ==
+	t=1795875297;
+	b=oHx0KPUF7ejjc6oclucyVO7M2dWk29SfnuoCRfUe3rcDNHi81TRmTY/NeBo6o2eC8gQL
+	 bulAD0/NSdDlqr4TCxMvcJ+0qRECisWjTgiUUjAp1eT0GsNMDquyCinXKO0OUZRV5U+gA
+	 c+zjZbgwEYP8uplO/BnJf1gaIdafcuCH4PbHaR5PdDg0F1FpcshjRXZtYPzCVtpRnqGml
+	 MS1KTg/gqEb8sCjyqbXs1cYTSmmHolMCf6K7ZFEn0XlKSatQtqjegXo104rQMl5+6Snij
+	 3Y0iA33vO6PSYWQYxTFwp2nLLG6Li9T23Kh2g7Dm1LKIbpLTP+zfOECDIE70luQGiIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795780584;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IkLuTMyUuvtAIOJvKS4W5OnPvsELCClQmcENJYo+ClY=;
-	b=390Hb3WMpdyGfGHi4ASZXYYJkS3A2JnVfuZUH6pMQkZ4Ld3OBtAiPl4PYW/wdo2kh/iu
-	 TQRmawtUElpaH8Vl3DiNfquHH1RsdLMICZdr6+CYVeV6qxoTtb4Q6/yJ122K2sP8ij1Zr
-	 uklXrycCOObY66kkjioNjs8h+Y5pF67zugdnFGgJzMUqGkSwFEnTuY4/2MapZoyb/mGl1
-	 L7AgKx4XtyLLmD6ThxgZG5WnpE3GHOxfaDTcuPLI44/Xzfg801DzDmagdLwGA6FHl2fyn
-	 mwJCNHzVvpx/w1a3TWO7obEbY0SatrrSJ/lZVrtJek2FxOlmhKCJzucHkvTnNlIuRfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ovt3whWqdaT1jywj9I1uBt0fMRtj7mzqaOeqp3btgZw=;
+	b=D5Y25rF/5tr8GKLnDfE+0pHAgERd8vb7PTRd407+RQ45WD3KdZ94lg7ZX6wpF+46222W
+	 It6Fv6cQ6OCwD/4P5hrCvvW32IL8Yxzq6OqGOeNOu9N04s1q2LIiG7HLagBlx2jVwJhkk
+	 LFMKKN8sZiLp/8tKXoODyHU4My72XxoSJs2f4UfWUoJNiZ78Rv3iEFv6LiWly4DX8hF0z
+	 RCoTaQGxF+nXrCcRAwi4O+w2jXw71w8LLdT+rssQUSSsiMC8cr7yv+DtzGXXJqweTpVkX
+	 kc+CSS4BMBOvwRHWJ25roxbL7Heo+llDN6TaKKAekgtQQ/1jqTn+Lr89EPGh+QuBZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMDtk+JA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tbAC+K+j;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC219606A31C;
-	Fri, 27 Nov 2026 11:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCF6606A31C
+	for <chrome-platform@lists.linux.dev>; Sat, 28 Nov 2026 14:14:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CCF6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMDtk+JA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D67F41F00893;
-	Fri, 27 Nov 2026 11:56:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795780584;
-	bh=IkLuTMyUuvtAIOJvKS4W5OnPvsELCClQmcENJYo+ClY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AMDtk+JAMxtOsgCYR7Tusz2QRsZZkiHpXp/v/sh6QrwjcI3WBGSXtxfnxKtudM1el
-	 k/fR9W90ToPqji3UmUEgWCcGVUt7Vxjy9ZvYn1qSYmpO+EAyboFVmiPYeeOXyxiQgE
-	 /Xgna69TWzSsbE7X4Gi997HAaFWidlZG67RwmcW0tqiHzqGeR5MkCXfNvfX6Htg6hG
-	 jq6ma+ygm98psveaQlvUD4oZpqRtgMS3QTxS6vlCIgUPHhe5ATRznlgnL7+qLqmjua
-	 gbR1CaX3PKh3vkBFRiNdYNxSJ3Lbhv0HS97EV6E2zlOpIaIvqCjuZjvAX94/L851oc
-	 Uc/w+4yjIbhgw==
-Date: Fri, 27 Nov 2026 11:56:19 +0000
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Wang Yang <yang.wang@deepcomputing.io>
-Cc: Yixun Lan <dlan@kernel.org>, Benson Leung <bleung@chromium.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Guenter Roeck <groeck@chromium.org>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tbAC+K+j
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so12797755eec.1
+        for <chrome-platform@lists.linux.dev>; Sat, 28 Nov 2026 06:14:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795875296; x=1796480096; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ovt3whWqdaT1jywj9I1uBt0fMRtj7mzqaOeqp3btgZw=;
+        b=tbAC+K+jIPlFkyu/Tc+WSh94TlL2/UZtDn74UTop4ayqLDXHGx3baipOi1QyHvjWyK
+         wd+0cU7743XBRMviNmoZIJlnec4xxgSQzYmQFbqN7cB73ycDjvUtZTJQQ1hbgWmcf8G+
+         7S4gH8OTvzonVp57OLVyo/auDuXAkolAhwXc+xF17IlnqIVviKiiQLCjotv/sZyQm9Qf
+         UWgptX2eSjf4wQtnIaZ8OVwlA0SimVf0aZUconykwpaoc6PwJPNIXXteU/W6r75THR4g
+         HqJNDpQSi6EZhYeyctRAzYfkGPekY/CBbMsvyWJneFik8xV6zJ2nHCZ/dEYsxmvJOd+V
+         0F8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795875296; x=1796480096;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ovt3whWqdaT1jywj9I1uBt0fMRtj7mzqaOeqp3btgZw=;
+        b=eVkEg0CEGvDp0wGNLKAR3Cq7iIMKV0YGXibGzI0wbyd7wdzyXcOMqvNarLYwmdQYEU
+         8kwnYs0dFPR3VM0kw0Aq+69ILt1qmCQwbDB+TMWqQ0u3IhBPBZtF82PUSFh0AF2kD34K
+         zrLkjnQy6CS5Tys/Wf603xvMnU0eIEXhhh9MrB+O2Ll/A+RCzh15VeH5wcKmm5/VHF/T
+         uRRpksTQsJVgTYJ6HuGmofGBhX//Pm3pUji3HINLS9gYf+L/D3bzAxg+nmJzkHsUlu/V
+         dDUeTZYAcM/Or3E47H+mDeeZVMS4PZUPwiuQo1qwvqm/rPbXXWl0i+X5DyHZHujguURw
+         r0ug==
+X-Forwarded-Encrypted: i=1; AL+hErGFSo8Rk+e3+8+v/PsSy6OTI/FaabU6Wlq+3ql5YY5I1XMRmVlxZM60hbv633C6fYw2TC5tNg9UTWAK4EKdrJw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+YRdaFn8ZDT8yJoJiJ2OclNCAfBb34dXo6dMm50jzvF2ja/dAG
+	6CLoObUBxUnCdUpcY1ZMx2cwqTwiduxVb5EsH12CJoS0wHNMw7EUIRny
+X-Gm-Gg: AZFdTZceVtkHObY0bvRF40lO7/SE4pKLDuP+MH93H+Jecy/5gX91jH8lD2Y072wWxLH
+	fh2RyKqU8bvjJklKpPp22q9p6NAzeghXF+sQilljyjT80GEVdIZsO2pjebq5JZ2zNIzQPKrLR/U
+	e7EFo0Uc3XlYI/jaZaPv7DxWjyU/23sMjrdnBmUDeu14JpqFS4Yb9tjTTpiGlyK2Rn9FJwNLIoV
+	JPkAXtR6cGM9UXYfu5CLlwqxK2yZTZKz5mxQSfIPeh7CopBemO8M31DjxouXwb+Iv5+AAH3vxpc
+	U3mzTkAw1egVB7boj+0znt9v42+dtckkFoEIOZY1arHQSOmtgV+A51xKDrofIXFTZUhXPm054Gj
+	K9b9egfpFbwEyTyeHEuDikRtT1tzpxiqgurxLYCh7enjgyUiQ8VQgzXByTefdXO7A3rBcym8Xnc
+	/EgIYp0YHkwzjXanDnAAKm9YBRVPyLZ71L3bZvc9vBehrCmEGQeiTOrwoUX8ZbJhNYndjdVeFTg
+	H109qjD0l016IK7TPJdSIMGTstKilahhxIte/99kEAc30EGzdkhKbQg55tVnwXW3VAVLNzMm/np
+	fBJ0dYlAf2yscrOnfkGAk4KpoEesWCGUFi1FNuDmsH/7w6yGM1Db+TivvrAg//P1tt74gPYTjy1
+	Fw60MVscQSoannNwL+TrQLKFS26jm
+X-Received: by 2002:a05:693c:6010:b0:385:849b:7899 with SMTP id 5a478bee46e88-385849b7adamr31917186eec.4.1795875295880;
+        Sat, 28 Nov 2026 06:14:55 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:241f:982d:147f:bf76])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm87185893eec.6.2026.11.28.06.14.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 06:14:55 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Sandie Cao <sandie.cao@deepcomputing.io>,
-	devicetree@vger.kernel.org, chrome-platform@lists.linux.dev,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/9] platform/chrome: Add SpacemiT K3 eSPI EC transport
-Message-ID: <awlv4wDjNQ8nXYiH@google.com>
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
- <20261118085742.1817536-6-yang.wang@deepcomputing.io>
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Benson Leung <bleung@chromium.org>
+Cc: Leilk Liu <leilk.liu@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH 0/6]  arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Sat, 28 Nov 2026 19:44:24 +0530
+Message-ID: <20261128141443.13065-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -66,39 +111,106 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118085742.1817536-6-yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 18, 2026 at 04:57:38PM +0800, Wang Yang wrote:
-> Add the K3-specific EC transport as a separate driver. Use a vendor-
-> scoped Kconfig symbol, module name and compatible. The register mapping
-> and recovery API are tied to the SpacemiT K3 controller, so this does
-> not claim to be a generic eSPI EC transport.
-> 
-> Preserve the original independent eSPI command and event logic. Existing
-> EC core, LPC, protocol and keyboard implementations remain unchanged.
+This series adds initial support for Tarkin, an ASUS Chromebook (CM1405,
+CM1406) on Google's MT8189 (Kompanio 540) Skywalker platform.
 
-I haven't done a detailed review as some functions in this patch
-(ec_response_timed_out, pkt_xfer, cmd_xfer, readmem) are based on (and
-very similar to) cros_ec_lpc.c.  Is it possible to refactor
-cros_ec_lpc.c to extract the common logic first so that this driver can
-reuse it?
+It builds on the MT8189 base support from the Genio 520/720-EVK series
+and adds:
 
-E.g.:
-- cros_ec_lpc_proto.c and cros_ec_lpc_proto.h for the common logic.
-- cros_ec_lpc uses the common logic.
-- This driver (consider renaming to cros_ec_espi_spacemit) reuses the
-  common logic.
+ - an MT8189 compatible to the MediaTek SPI binding (same IPM design as
+   MT6991) and the six SPI controllers in mt8189.dtsi, needed for the
+   EC on SPI0
+ - a label for the MT8189 watchdog, so Chromebooks can disable its
+   external reset like Geralt and Cherry do
+ - the Tarkin board compatible
+ - the Skywalker platform dtsi and the Tarkin board dts
+ - Tarkin in the ChromeOS hardware prober, for its second source
+   trackpad
 
-Similarly, instead of handling ec->irq in the driver, refactor
-cros_ec_register() first and reuse the logic in the driver.
+- Tested on an ASUS Chromebook CM1405
 
-E.g., only set it to IRQF_TRIGGER_LOW if it was unset:
-    unsigned long irqflags = IRQF_ONESHOT;
-    if (irq_get_trigger_type(ec_dev->irq) == IRQ_TYPE_NONE)
-        irqflags |= IRQF_TRIGGER_LOW;
+Not included yet, since the SoC side is not upstream: display, GPU,
+audio, USB, UFS and PCIe.
 
-Or introduce an ec_dev->irqflags field:
-    if (ec_dev->irqflags == 0)
-        ec_dev->irqflags = IRQF_TRIGGER_LOW | IRQF_ONESHOT;
+The Skywalker and Tarkin device trees are based on the ChromeOS kernel's
+mt8189-skywalker.dtsi and mt8189-skywalker-tarkin.dts.
+
+This series depends on the Genio 520/720-EVK series [1], which adds
+mt8189.dtsi, and on what that series depends on:
+
+ - MT8189 system and base clock controllers v6 [2], applied to
+   v7.4-next/clk
+ - net/stmmac: Add Mediatek MT8189 support, v5 applied to net-next
+ - the MT8189 pinmux header [3] and timer binding [4], still pending
+
+[1] https://lore.kernel.org/linux-mediatek/20260924-add-mediatek-genio-520-720-evk-v3-0-2ec5c80677d4@collabora.com/
+[2] https://lore.kernel.org/linux-mediatek/20260904-mt8189-clocks-system-base-v6-0-5df247f56938@collabora.com/
+[3] https://lore.kernel.org/linux-mediatek/20251205064357.13591-1-ot_cathy.xu@mediatek.com/
+[4] https://lore.kernel.org/linux-mediatek/20250825033136.7705-1-zhanzhan.ge@mediatek.com/
+
+Aryan Sinha (6):
+  dt-bindings: spi: mediatek,spi-mt65xx: Add MT8189
+  arm64: dts: mediatek: mt8189: Add SPI controllers
+  arm64: dts: mediatek: mt8189: Add watchdog label
+  dt-bindings: arm: mediatek: Add Google Tarkin
+  arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
+  platform/chrome: of_hw_prober: Support trackpad probing on Tarkin
+
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ .../bindings/spi/mediatek,spi-mt65xx.yaml     |   1 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
+ .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 453 ++++++++++++++++++
+ arch/arm64/boot/dts/mediatek/mt8189.dtsi      |  86 +++-
+ .../platform/chrome/chromeos_of_hw_prober.c   |   4 +
+ 7 files changed, 610 insertions(+), 1 deletion(-)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
+
+
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+prerequisite-patch-id: 7aeee7d452186b3bc1c11722b7ddb7dfbae7d396
+prerequisite-patch-id: 7f2d960cde2f0e0a307721150e83b7b05b9a60d7
+prerequisite-patch-id: f383e7157010179243963badff8c663d0ca21592
+prerequisite-patch-id: 742dfe3c56d88bad5dbdae49b34ecf8639db1bdb
+prerequisite-patch-id: 9c9c64b8b3879f230ba18a0d11cbeb584ce2977c
+prerequisite-patch-id: 7b1af194800ee6075aeb7933e2b55ac57e1dc5e2
+prerequisite-patch-id: 8c8e59354c22f2fa141599efaddc1d28da97c910
+prerequisite-patch-id: 560ea66d94464ee05a72499d1bd8adb3830fe9d0
+prerequisite-patch-id: def65116008ad75bae741bacc67552227446449d
+prerequisite-patch-id: 226e61bec983c3cdd39a64d0b5aa64994c6873c4
+prerequisite-patch-id: 988df54e8bb41d0cc56104398da9c8f669eef878
+prerequisite-patch-id: 9a3f954e6efaed40f57a23e721505f5e2abf538e
+prerequisite-patch-id: ac2ae94b727d7e4f2576601e09ed481248e6c099
+prerequisite-patch-id: 5cf430a386ebd823b14ad79aa05e8b723510f2e8
+prerequisite-patch-id: 49a0b4ca405cfbc9854dea09df664f60c7467fb9
+prerequisite-patch-id: 998d0587e6bb0ee244afeb5344cd3e9438d933ca
+prerequisite-patch-id: c23a23ce86063191e84218c496151104c270bead
+prerequisite-patch-id: 9c596a2b6b48b1c646e2aa6fdb12c2fc853f44f2
+prerequisite-patch-id: f0978bcc3be8c1986a00e41aab540c911508ae07
+prerequisite-patch-id: 8ce69ea826d8ebdb9103dab20941b018a10ef230
+prerequisite-patch-id: 7f544c1d5400bb2f6e964f53eeaacb52878bfce9
+prerequisite-patch-id: e2027aa2ac9d98bc9bc577dc0ef5bcb664380c51
+prerequisite-patch-id: 29b5901b08e6c967da57d83d90fdcac50657e4ad
+prerequisite-patch-id: 4442d5bd4b04a393301f974a3aaeabef7a693aac
+prerequisite-patch-id: c6be163e56e8187c47e4ee6adbab4c7877b5b5e9
+prerequisite-patch-id: 12f43414850b4a72ba37967ff7f765e426abd9e5
+prerequisite-patch-id: 9b00d856ced9bea88911a5af4d5e5dd003e66b15
+prerequisite-patch-id: 967e506aa16b20c211cb74080f83e38a7dffecd1
+prerequisite-patch-id: 2943831ea7bc0c4075580adf69e033f9057f4b19
+prerequisite-patch-id: cedfd27a6d86ef771ea29570d7aeaa1de6700d76
+prerequisite-patch-id: d71281b728b70a0c3e6628fcf667df5fce81f2de
+prerequisite-patch-id: f08f0f9abf6ddb4856e6f83f09afbd9a6bd58c69
+prerequisite-patch-id: 547ff4e2a908f87e94fff37f8e0a5cd7b6a06deb
+prerequisite-patch-id: 3b288113483ca2c4181fcc1141f03c4dfc05c43e
+prerequisite-patch-id: a7497035d432d4454a9e9ddf09b4dbef89a060ed
+prerequisite-patch-id: 26b2574fc9d0ead6e8ab193fca387cf6e816dce4
+prerequisite-patch-id: 29c372cf76fc379b8fbc48a1418ab7be81fc9a72
+prerequisite-patch-id: cbb095d95655a5f03ec66e163313544cb6f684ef
+prerequisite-patch-id: 85b0f64a1f172ffb61a5c2f1f312c6e1b9413162
+prerequisite-patch-id: e72c5ab13c8fd89d6ccb022ce6c8d6ebc9400a3b
+-- 
+2.46.0
+

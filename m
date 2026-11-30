@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894255;
-	b=rDeALVjB2pA2ZW1MXnQdbWY3E7kKJUFEBCj4g6GGkEm2mKmh96TDxK0L5Z65UIfnWXQF
-	 kBUdPmBTGz3LNyGmyQK/vTZRa958JE49JmjaaGhlC7ZYVJjaVGvf8IE3HzSy9ToXz+wr+
-	 Zxwnavvyg9p781p8VTqYeEFyomUJQ6sCA6T46hYjNewupvqx3k+9bPE/dkFkYBbIjfmeu
-	 Cyr/F2loJnb0XJTurrRkQHorZmWtH7Uu9tZl46QjPDaMKHNYKDUl0NT/V+grESkjEAc27
-	 fJlGDRcc9CxFuBhUAhGSt9s7bfzMt5iNVB4sqe3V0KhEJO1NG7jcVYJ4SpHYjwFfS9Q==
+	t=1796027579;
+	b=SavI06acJlSSW1/GzZbwC5Z4TG/BptLm2cf44naowCMoo1HGt6yuQ5mzqowmC/ouaK80
+	 Lme8D4c9zmLh6PFWzLtOb9Z/RScu6j9fnkg/IeciKTreOa/Bh1abdkF/McSJez666pMoF
+	 buJhvh0zv8Abx6on817Uv1bfsVBN+B7KQ7MqW0psUyQGjTdD79IQFI6LzfH0Mz5dfA68L
+	 7f0JIn5+3tq1jRnndej7UFLbCM/Zm0Gpj8vUA3kc3GUPB7U/9gKDSk6+MN1bdGxF3Vdru
+	 7fiFZUW7Ge+FyEcfeIK5u8U9Dbp+JSTSmnh3Zz7OI7XsLFw07qaaafWMUKCGsVeOziA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894255;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qWpDhA6YR5pC8vkMLyqWSkrQXWXCXVL+X9oPIHMSI2E=;
-	b=nTHmHoHmP+gc5Dh2qCn5QcUEAH/Ra6j5Ex7vNEPB0I7ArgS20IZzGwq4WUa9WoWz/m6x
-	 0ybhv1BQWWQJDdXsUyjuNDY7DIrv5yp9cb+wfANjib6bwbV54rhcU9jXFTUasT7ogcxjD
-	 ZLjVKLOU/nXtiT1jnJUhqCoWr9hHZMHgSqw+LdDNSc0gnwurrQt+OPq1q04ZfQdWmLkri
-	 zlURoGL3IX27myqP8HCbw3+SXHy5xbTrt5iOEB1dO3DExPqIhZW3ud/ARj6On0nYjlsC3
-	 kF9dNzhiyFvWgs6F+tfWYgGmoAqpcP6iUJhUfzsmfOqpKNE71HTnqau8YQFkWztxldQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027579;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
+	b=NC0uyOOWaG/cDkHEN66smzyyAdyFjsKPBbwj4kQ0vJJExhYjBcLzEjdxbpIOhdWOY8ps
+	 ZCq0pcVaQfq2F9waBOSoCSSP4JJzp6P28r5biUXJadFKykg+V6DvG2KIdzNDBszYRz207
+	 mwzE8gkcps7ZQw00kG1zRaqN3Mc4qphd2zg8BEzR4uFzeOknoe54i1lC6iWxafDzD8FkX
+	 JezxU20CR1nYTNXO+5W97iaYMwY4UId/5uYtKynHZ2YlDFfn49Ul+pjEN0GiD9i+p+bFH
+	 S4tHqYolzhnD1OwG1zSRaqtMDcgLqd8OKITRX5ywiMTWfzYTNiCi/QYBmY4elSA/q2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0HUVBRA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b="eA/D7s+6";
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EF7606A31C;
-	Sat, 28 Nov 2026 19:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E2A606A31C;
+	Mon, 30 Nov 2026 08:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E2A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0HUVBRA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13CD21F00897;
-	Sat, 28 Nov 2026 19:30:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795894255;
-	bh=qWpDhA6YR5pC8vkMLyqWSkrQXWXCXVL+X9oPIHMSI2E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J0HUVBRA9hYJs5OXPvpVre4hTO6uctnz9tfEPz8T7vjEaOfI0gPbevnzrxrwOZv+x
-	 Hg2oItxpA28ElOa2SXJSzaabFc3lbimlPed91JW6LAGa9Xap+toE6/Abn6q59PdpjG
-	 Ah2qkFKYXMsZLEFASeCSwHiavGqat5UgFdSBe8oYnp5icSRYkRbmARFZLl7FeQaXI7
-	 7gcXzvl6fH2GnAlPAbijFkGIFM/4ZMZxRkTYpMrxUr1MsbzHW0/k4TgGScANVTEXWO
-	 dV7i0foXUsckhOi7eDfrutRyC1m2LDCPfw551bRZOv+nMA8PTRwzaO4qSAdTRS4kgG
-	 6RaHVn8tb/N2w==
-Date: Sat, 28 Nov 2026 19:30:48 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org,
- mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org, mwojtas@google.com, Benson Leung
- <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
- chrome-platform@lists.linux.dev, Gwendal Grignou <gwendal@chromium.org>
-Subject: Re: [PATCH v2 1/2] iio: adc: add cros_ec_pwrmon driver
-Message-ID: <20261128193025.67ad9040@jic23-hlaptop>
-In-Reply-To: <20261126104757.2860272-2-dbalint@google.com>
-References: <20261126104757.2860272-1-dbalint@google.com>
-	<20261126104757.2860272-2-dbalint@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=eA/D7s+6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796027539;
+	bh=n8Q2k6+sUJRVXTB8E/101NIbyQxKs20Lax+trB7f2AU=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=eA/D7s+60v7it4m9I2S6CXHwUP25aMQwso2LvQV+KvpeAVuG9PoljbgQbfnwydOTW
+	 hkpNVchz6auwvu82QsCMUuLEZGmnZZVxFoc02rd45PvV2f+Bx5HSUnNFbcBCZUNteZ
+	 TutWyUULoUiWMYqJLEhPf7oMESa61V7eNoQ5G7tE=
+X-QQ-mid: esmtpsz18t1796027533t21bb1fc5
+X-QQ-Originating-IP: xnjZiofelt77CHbWlUsZLH5cxetF7kItdqixiBJASwA=
+Received: from = ( [183.48.246.22])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 16:32:11 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3211602318136116084
+EX-QQ-RecipientCnt: 19
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -62,231 +58,87 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 08:32:09 +0000
+Message-Id: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
+Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
+ "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
+ <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
+ <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
+ <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3
+ EC window
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Wang Yang" <yang.wang@deepcomputing.io>
+In-Reply-To: <20261118085742.1817536-3-yang.wang@deepcomputing.io>
+References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
+	<20261118085742.1817536-3-yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MLS+ZzjmY4bhWdjKJ4u65dCAEFOQcG87b7QEm9FpD4xFK+Aj+NwcAfU4
+	or/ciXNj5KI9RM1hZSXytfhCLALHJgGd9Eb6nNvx+2nrrhJMI/QlozU73d0Hm/4FUfuVePX
+	zXNxViKgiYbwmwdPEXJJyPEhfCagS83O2tM5Mp/mpMCyRLtRG2+s8pSoxBjWJEG1RGo0Y1o
+	rwKLBtoxTLCJFCuWgUtJ/p0rCWQPm1ufTKXzfhLabH9+8hasdanw/AJl2p7mj2qDNnCvrXm
+	+inJGBUIEsuPmYY/5pTCxRFKuw8yxpo4HcYua/uA2rzXmau7nw3caPLy5dOVAOEI/r/tn/h
+	4Hp0mSK2PZHjHnuL76K8kOu1o2skAHlhf0wd2enso6zgCigh6opfqig4zysWkZH/QW5+uB/
+	ulCI4H3cJRvurge2Yaj8ZB0QMl+AJFdmwutJ6WIjXbQ8eVoFK7XY78f/7+IJD/x0JhmlBmj
+	go1V4x4Yl0o6S2R6/Fbdl8/SH6Hp+ty74jnW2sozFKzEWK3tf+oH2YZ463o0rtr7fWBcEJ8
+	OgO6+Cdvvw0BWpmUdV9ntqzXMPINTzJzrL+XlVjyOOUkgum9gMYjXVe44ubSLiseQndcKZY
+	P7s+yzkkQHsHcxt/qnBsIxKHD7KBFDO6HLEzbnMJnWU3cf3SdfcviE0zoIH9ll9Pxw0iAkC
+	sPNn2oaeGBsPaEXXRH9xfEwLv83nuW88mz/Amatp3nywSQ9MMRh3KvQiCaoCFbBPLafKItV
+	pN+jJ74iLqk/xwC9cohpTuVl3IzwoC2V3a4jXR0VeK0Bj2QaS8my2UV3ROYHEbM5IwX6G9D
+	Ltxo5KCqrpmZI17vssKT0w94qUspgZ6C0Q47anqcm/FMu6lua9Hhnnxss3g29+u62Vy7bUo
+	QPjpVyXDNVzmS5nCijm+3Qi808CdzWLl6C9/K6SHI90c6CnFD/B+kkIRlXG130UPNryheBK
+	gKR6Pj/2dN1Tejx7t9ctWSAt1Cy+NytzPUpZ//KffuikZ6xWzF2soDG1OOBNTYueMl4t+PP
+	RgWgbd1wFqXMEPMu77vvE9gg2+tkmn1fe+djAKBQh7uaPgaDUxHQdPpzogDoNT8yQzDb+Eu
+	w==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-On Thu, 26 Nov 2026 10:47:56 +0000
-Daniel Balint <dbalint@google.com> wrote:
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-> Add the ChromeOS EC On-Device Power Monitoring (ODPM) driver to read
-> onboard power-monitoring ADCs (such as PAC194x) wired through the EC.
-> 
-> The driver interfaces with the EC via the existing EC_CMD_PWRMON host
-> command API and EC_MKBP_EVENT_PWRMON events to start/stop accumulation,
-> latch ADC accumulators, and expose cumulative per-rail energy through
-> IIO energy channels and a triggered buffer.
-> 
-> The driver is intentionally buffer-only (no single-shot RAW reads), as
-> EC_PWRMON_LATCH snapshots all rails simultaneously into a timestamped
-> frame.
-> 
-> Signed-off-by: Daniel Balint <dbalint@google.com>
+On Wed, 18 Nov 2026 16:57:35 +0800, Wang Yang wrote:
+> Describe the K3-specific non-linear peripheral window in a vendor
+> binding. Reuse the existing EC keyboard schema and keep the Google EC
+> binding unchanged. Point the vendor controller child schema at this
+> binding.
+>
+[...]
+>  patternProperties:
+>    '^ec@[0-9a-f]+$':
+> -    $ref: /schemas/embedded-controller/google,cros-ec.yaml#
+> +    $ref: /schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
 
-Given it's a cros_ec driver I've added a few more to the +CC, so they are
-aware the driver is under review.
+Patch 1 points the ec@ child at google,cros-ec.yaml, which does not
+accept spacemit,k3-cros-ec, and this patch rewrites that line right
+away. Please add the EC binding first and have the controller binding
+reference it from the start, so no intermediate commit describes the
+child wrongly.
 
-The feedback I had is all very minor stuff. 
+--=20
+Troy Mitchell
 
-> ---
->  MAINTAINERS                      |   7 +
->  drivers/iio/adc/Kconfig          |  13 ++
->  drivers/iio/adc/Makefile         |   1 +
->  drivers/iio/adc/cros_ec_pwrmon.c | 370 +++++++++++++++++++++++++++++++
->  4 files changed, 391 insertions(+)
->  create mode 100644 drivers/iio/adc/cros_ec_pwrmon.c
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
-> new file mode 100644
-> index 000000000000..685a713dfee2
-> --- /dev/null
-> +++ b/drivers/iio/adc/cros_ec_pwrmon.c
+-----BEGIN PGP SIGNATURE-----
 
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw00iSEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+dlAEAu+SXX+lkUv3g
+n6WTX44fk/BIAqrC0Fv9b25RS6QzIGEA/jg8kzBLZdSsqPT0VRqBBZA+/8V7XT/T
+KP1bb0BNgQED
+=gM7v
+-----END PGP SIGNATURE-----
 
-> +struct cros_ec_pwrmon_state {
-> +	struct device *dev;
-> +	struct cros_ec_dev *ec_dev;
-> +	/* Serializes EC host commands and energy accumulation state */
-> +	struct mutex lock;
-> +	/* Protects MKBP event results and collection state */
-> +	spinlock_t event_lock;
-> +	struct notifier_block notifier;
-> +	struct completion comp;
-> +	struct cros_ec_pwrmon_chan *chans;
-> +	unsigned int num_channels;
-> +	unsigned int results_received;
-> +	bool collecting;
-> +	u64 last_time_ms;
-> +	/* Buffer for enabled channel energies plus 64-bit soft timestamp */
-
-Can we use IIO_DECLARE_BUFFER_WITH_TS(u64, PWRMON_MAX_CHANNELS); for this
-then the comment should become unneeded I think.  Also avoids people wondering
-why we need alignment for the channels (it's there for the timestamp
-but that is perhaps not that obvious!)
-
-> +	aligned_u64 scan[PWRMON_MAX_CHANNELS + 1];
-> +};
-> +
-> +/*
-> + * MKBP event handler -- called once per channel event from the EC.
-> + */
-> +static int cros_ec_pwrmon_notify(struct notifier_block *nb,
-> +				 unsigned long queued_during_suspend,
-> +				 void *data)
-> +{
-> +	struct cros_ec_pwrmon_state *st =
-> +		container_of(nb, struct cros_ec_pwrmon_state, notifier);
-> +	struct cros_ec_device *cros_ec = st->ec_dev->ec_dev;
-> +	s64 val;
-> +	u8 ch;
-> +
-> +	if (cros_ec->event_data.event_type != EC_MKBP_EVENT_PWRMON)
-> +		return NOTIFY_DONE;
-> +
-> +	if (cros_ec->event_size < sizeof(cros_ec->event_data.data.pwrmon_data))
-> +		return NOTIFY_OK;
-> +
-> +	ch = cros_ec->event_data.data.pwrmon_data.channel_id;
-> +	val = get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
-> +
-> +	scoped_guard(spinlock, &st->event_lock) {
-
-Up to you given lots of scoped_guard() in here where they are needed but
-you could use a simple guard() here.
-
-> +		if (!st->collecting)
-> +			return NOTIFY_OK;
-> +
-> +		if (ch < st->num_channels && !st->chans[ch].valid) {
-> +			st->chans[ch].latched_power = val;
-> +			st->chans[ch].valid = true;
-> +			st->results_received++;
-> +			if (st->results_received == st->num_channels)
-> +				complete(&st->comp);
-> +		}
-> +	}
-> +
-> +	return NOTIFY_OK;
-> +}
-
-
-
-> +static int cros_ec_pwrmon_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
-> +	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
-> +	struct ec_params_pwrmon params = {};
-> +	struct ec_response_pwrmon resp;
-> +	struct cros_ec_pwrmon_state *st;
-> +	struct iio_chan_spec *iio_chans;
-> +	struct iio_dev *indio_dev;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	st = iio_priv(indio_dev);
-> +	st->dev = dev;
-> +	st->ec_dev = ec_dev;
-> +
-> +	spin_lock_init(&st->event_lock);
-> +	init_completion(&st->comp);
-> +
-> +	ret = devm_mutex_init(dev, &st->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Start power accumulators */
-> +	params.cmd = EC_PWRMON_START;
-
-Given params has several fields only some of which are used for certain commands
-it might be clearer to do
-	params = (struct ec_params_pwrmon) {
-		.cmd = EC_PWRMON_START,
-	};
-so it is clear that whole thing is being reinitialized each time.
-This one is up to you given it does bloat the code a bit for a fairly minor
-gain.
-
-> +	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
-> +			  &params, sizeof(params), NULL, 0);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "Failed to start PACs\n");
-> +	st->last_time_ms = ktime_to_ms(ktime_get_boottime());
-> +
-> +	ret = devm_add_action_or_reset(dev, cros_ec_pwrmon_stop, st);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Get Channel Count */
-> +	params.cmd = EC_PWRMON_GET_CHANNEL_COUNT;
-> +	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
-> +			  &params, sizeof(params), &resp, sizeof(resp));
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "Failed to get channel count\n");
-> +
-> +	st->num_channels = min(resp.channel_count, PWRMON_MAX_CHANNELS);
-> +	if (!st->num_channels)
-> +		return dev_err_probe(dev, -ENODEV, "No power monitor channels\n");
-> +
-> +	st->chans = devm_kcalloc(dev, st->num_channels, sizeof(*st->chans),
-> +				 GFP_KERNEL);
-> +	if (!st->chans)
-> +		return -ENOMEM;
-> +
-> +	iio_chans = devm_kcalloc(dev, st->num_channels + 1, sizeof(*iio_chans),
-> +				 GFP_KERNEL);
-
-You crossed with the patch switching all these calls to devm_kzalloc_objs()
-but to reduce churn next cycle, perhaps good to base on that now.
-
-> +	if (!iio_chans)
-> +		return -ENOMEM;
-> +
-> +	/* Get Dump Info (Names) */
-> +	for (unsigned int i = 0; i < st->num_channels; i++) {
-> +		iio_chans[i].type = IIO_ENERGY;
-> +		iio_chans[i].indexed = 1;
-> +		iio_chans[i].channel = i;
-> +		iio_chans[i].info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE);
-> +		iio_chans[i].scan_index = i;
-> +		iio_chans[i].scan_type.sign = 'u';
-> +		iio_chans[i].scan_type.realbits = 64;
-> +		iio_chans[i].scan_type.storagebits = 64;
-> +		iio_chans[i].scan_type.endianness = IIO_CPU;
-
-I'd do this lot as the following as it's a little more readable.
-
-		iio_chans[i] = (stuct iio_chan_info) {
-			.type = IIO_ENERGY,
-			.indexed = 1,
-			.channel = i,
-			.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),
-			.scan_index = i,
-			.scan_type = {
-				.sign = 'u',
-				.realbits = 64,
-				.storagebits = 64,
-				.endianness = IIO_CPU,
-			},
-		};
-> +
-> +		params.cmd = EC_PWRMON_DUMP_INFO;
-> +		params.channel_id = i;
-> +		ret = cros_ec_cmd(cros_ec, 0,
-> +				  EC_CMD_PWRMON + ec_dev->cmd_offset,
-> +				  &params, sizeof(params), &resp, sizeof(resp));
-> +		if (ret < 0) {
-> +			dev_warn(dev, "Failed to get dump info for channel %u: %d\n",
-> +				 i, ret);
-> +			continue;
-> +		}
-> +		strscpy(st->chans[i].name, resp.dump_info.channel_name,
-> +			sizeof(st->chans[i].name));
-> +	}
-> +	iio_chans[st->num_channels] = IIO_CHAN_SOFT_TIMESTAMP(st->num_channels);
-
-
-
+--d3ea959d2ebcded7367027ff603b9912fc1f09fc0de0439337f1cf70c2a4--

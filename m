@@ -1,115 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219073;
-	b=1EZN9M2vaaaNO3UiYj2r74n4BkEPDmue1Uz6hSVNiX/tZa3CnMSstWuSbaHpvQMz5DWw
-	 pNHBAT/zFbCk544qwy03wzSKERlf2HsJqx5mNgdD2yvS05FUya9ac3dhyoPjbC1tRGv//
-	 Z4yMm5f6iGD1E0UNfvs26a+NE9GuJDrCOpmLDOuws1xr5He5PyPPTQbLA/Vfp5mEgCXhK
-	 UhwUTXMaFe7EoQHi+VW9cDaC34vc9K1qUgccuA6LpFRcJQAKZH5iive6W5TUKmxl0Cxsz
-	 JFMR2tb78+CCqVvkiaPtd1U94aKHgaOAXNctFPgvGPlCi+NsCjoqJYnHqKfnVyBn20w==
+	t=1796233220;
+	b=jx/Vj+eFSlIiUO8fOhCFVLom0+jkNiIaLKgmCDcItF1B5HZz918fMOM14Rc3YhC+KKoa
+	 r1FCEtpO3UMQBqnuDaaaOsN9EORMQuH+Hvc2z4/MkMCFmb0RcNH/aw9pORGzNvlPU3eql
+	 lH+5nsqg+oYGz70V/JeSVUR3kmTlDzI0OtFbtLN7wQ5tlUuckPv0Xv7VDgh3ZHI0ByGuB
+	 +VNkWb/VFJQX1jZx8wkuCUtJ+Ho2yNHNCCQ0qVjXhgadLgB5WqE5NvqRVZde8InbSMUgV
+	 UPQ0pfjCVvLhcdHv6Mrgf/iJT0dtUDvQhDgWwdqXSVZqDwvsZIX6DAiYk2oeYbjANGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219073;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
-	b=OWw1K5JFlKO9DvHXYxsVCtIpy22GsFniBGI861FbcjNjSuqe7pO4Hx+dHI49W48uFCdL
-	 HdnWTA7CMij/ptLV7Up2dNKj2MzIrS9kkM23EzGk4xWcIhVhyZRBsaDaa+HXZYXc/vaCs
-	 xQD3GR/kvSa4LPxFV/a2bu3R8CKOtiJh/DOSlIegylsw3l1VK/uoAhb21Spn06pbMQYf+
-	 y/sBeGJLGVcAMsvL4qAoeL1eKMDDqu7P4q4vO30+KR+BY7VlRClxUTmOg8MW0+5Degg5r
-	 Fmk3nVYVTupzNRMSi1vTPnU9mG1UI/fLYUFnkXBoXb6e8Qq7kZD3Npiqz7JDtCJazUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233220;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=b/L7E5X6jW0n//RekpGHtQmm1welonil8NkoiyB/Wjo=;
+	b=TwQ6oAF5pYEZfxZ0d1m03/qIg0PFE4WXDFgH6yVrQJvXNlztchZ82gt9JBCQ87jZvwZl
+	 ha4oSFTvNIQ/21aEtpom6mvEqjl0RgXM3iTP5+GHjQIO1a1rRUWFcXQNfoJPa6X60IBWY
+	 H2c/hONy57NSgmUNtG/09kTrI89yOuSO6a2cgGHea7ixFuErt7YY8h8XMkxLdNStEkI5r
+	 RyPoPOPaqQrSFksRD62BW1UdkA8gO+KiJg/ZhbzLv/ZO5WaUlviSOXAhu7ycAU4fR/W1k
+	 FjrqGlxUS/RfpC4Bio6xKXWkmfjJrLl8IvuEpilxMcOUpRA5P5qinBV9hvKWws1ZOjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UypCVB7u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65822606A31A;
-	Wed,  2 Dec 2026 13:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECD0606A325;
+	Wed,  2 Dec 2026 17:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D21D1F00897;
-	Wed,  2 Dec 2026 13:44:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UypCVB7u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF661F00896;
+	Wed,  2 Dec 2026 17:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219072;
-	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=AglCz28lQGYFTszeucy2Mk+ZLo+OA7GkFCMr4PsSG369JPk6gei93BdSPqhpU8+o9
-	 7+BwhsJiwtk/EP0yrcTUrSvlYRltrfnXOHr5c1zBAbT0emaGJA1SCxnyGkSNwQwe12
-	 2gWk8vfR/9VexQUCP3gwgEOvbHdP9FLxA28QDYN0hCdRcLKM84qaJuAeSW+Pvufqgo
-	 GLabQcMNbmRODadEqV2BXumsDbAvlUQyprC9hFDRed5czXxAYv7OWQw9nJiJ1ubfty
-	 ez/JOOKkrBNqmdSclqyfyeKmqqjladWN2TaWZwVJlj+v3sYs+ojXKrAxWf4tolbFHx
-	 FAHOE/2BzomJw==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- mfd@lists.linux.dev, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-mediatek@lists.infradead.org, Benson Leung <bleung@chromium.org>, 
- Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
- Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, 
- Michael Hennerich <michael.hennerich@analog.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Marek Vasut <marek.vasut+renesas@gmail.com>, 
- James Ogletree <jogletre@opensource.cirrus.com>, 
- Fred Treven <fred.treven@cirrus.com>, Ben Bright <ben.bright@cirrus.com>, 
- Support Opensource <support.opensource@diasemi.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Samuel Kayode <samkay014@gmail.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- patches@opensource.cirrus.com, linux-renesas-soc@vger.kernel.org, 
- linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
- imx@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
- Linus Walleij <linusw@kernel.org>, 
- Thomas Richard <thomas.richard@bootlin.com>, linux@ew.tq-group.com, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- David Rhodes <david.rhodes@cirrus.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Tim Harvey <tharvey@gateworks.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Sven Peter <sven@kernel.org>, 
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Saravanan Sekar <sravanhome@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
- Matti Vaittinen <mazziesaccount@gmail.com>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, 
- Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Liviu Dudau <liviu.dudau@arm.com>, 
- Sudeep Holla <sudeep.holla@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
- linux-samsung-soc@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- asahi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
- Peter Tyser <ptyser@xes-inc.com>
-In-Reply-To: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
-References: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH v5 00/17] mfd: Use named initializers for arrays of
- *_device_data
-Message-Id: <179621905524.59988.15018570618278620920.b4-ty@b4>
-Date: Wed, 02 Dec 2026 13:44:15 +0000
+	s=k20260515; t=1796233220;
+	bh=b/L7E5X6jW0n//RekpGHtQmm1welonil8NkoiyB/Wjo=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=UypCVB7uTJfa2QG7AZcrZsWxeEODwe5tDBC2uLpdUo8Pgtq/vQvTuD4sUr17+Uxw8
+	 1gtnQcwUi+GsUiEw/87Uw3kj6Hk/4runh8XGk1QQ0YB+Fr2oUGB/okb1sjhYz+BdGR
+	 BZ9pGZGU2lKhOolSsLZihjF32QDm3Ohz7kLeajo5f7GgKuUeqrWke/ZcpTZx46yYmx
+	 hiyvr2zrTAQJiV6uDX4mKtGzY5itmTVMdt392SB1O44+FOakejMgXRJNM7L+UTscTz
+	 qppE+nedgE32JpwVYAcgq7wQQQLGAtl2C03fWatq2KYwpjLe38zSxG9YZGRWqc7l9z
+	 Ejmkyyj/xmqow==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 3F2CA3553AF5;
+	Wed, 02 Dec 2026 17:40:17 +0000 (GMT)
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -120,57 +53,51 @@ List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH v2 3/3] ASoC: codecs: Initialise PCM hardware
+ tables at boot for page size
+From: Mark Brown <broonie@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Ryan Roberts <ryan.roberts@arm.com>, 
+ Cheng-Yi Chiang <cychiang@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
+ Guenter Roeck <groeck@chromium.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Benson Leung <bleung@chromium.org>, 
+ Oder Chiou <oder_chiou@realtek.com>, chrome-platform@lists.linux.dev, 
+ linux-sound@vger.kernel.org
+In-Reply-To: <20261202031733.1704898-4-ericcurtin17@gmail.com>
+References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+ <20261202031733.1704898-4-ericcurtin17@gmail.com>
+Date: Wed, 02 Dec 2026 17:40:09 +0000
+Message-Id: <179623320980.888730.4776196005266774354.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=760; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=tAJkcIujjLOdmO75+zoLzxExQ6OUQFcTruSClRa0sxk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFIhhtPncaCu2ZrPYjJHjqk7PKfCV3F3Gps76RDptz2
+ HtlxYxpHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIFjOG//liiQVKtrYHf80u
+ SXnPrXIrfdHjWLe+Q7JL5N79XW6Za8Twv+x0eWCt9+Jv/99OPad+OO9aUsLKhSyVkU37ZnwvYrZ
+ t5QQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 23 Nov 2026 12:17:58 +0100, Uwe Kleine-König wrote:
-> there were two conflicting patch series with a similar goal:
-> 
->  - v4 of my series:
->    https://lore.kernel.org/cover.1794347059.git.u.kleine-koenig@baylibre.com
-> 
->  - Pawel's "mfd: use designated initializers for acpi_device_id"
->    https://lore.kernel.org/all/20261104-acpi-mfd-v2-0-64b9dee3baaf@thegoodpenguin.co.uk/
-> 
-> [...]
+> The snd_pcm_hardware tables in cros_ec_codec.c and rt5514-spi.c use
+> PAGE_SIZE in their initialisers. That is not a constant expression with
+> arm64 boot-time page size selection, so the tables cannot be static
+> initialisers.
 
-Applied, thanks!
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware, hw_param, {
+> +	.info = SNDRV_PCM_INFO_MMAP |
+> +		SNDRV_PCM_INFO_INTERLEAVED |
+> +		SNDRV_PCM_INFO_MMAP_VALID,
+> +	.formats = SNDRV_PCM_FMTBIT_S16_LE,
+> +	.rates = SNDRV_PCM_RATE_16000,
+> +	.channels_min = 1,
+> +	.channels_max = 1,
+> +	.period_bytes_min = PAGE_SIZE,
+> +	.period_bytes_max = 0x20000 / 8,
 
-[01/17] mfd: bcm2835-pm: Remove member of struct bcm2835_pm that is only used locally
-        https://git.kernel.org/lee/mfd/c/7654ec2d88fe
-[02/17] mfd: bcm2835-pm: Drop unused header
-        https://git.kernel.org/lee/mfd/c/4fde71ec5b9d
-[03/17] mfd: kempld: Simplify device abstraction
-        https://git.kernel.org/lee/mfd/c/f7a3792734d9
-[04/17] mfd: lp87565: Explicitly set driver data for the generic dt compatible
-        https://git.kernel.org/lee/mfd/c/4b57d265d7fc
-[05/17] mfd: mt6360: Drop irrelevant __maybe_unused
-        https://git.kernel.org/lee/mfd/c/58fd8eab11c3
-[06/17] mfd: rt4831: Drop irrelevant __maybe_unused
-        https://git.kernel.org/lee/mfd/c/df234b15e6f0
-[07/17] mfd: Drop unused assignment of i2c_device_id driver data
-        https://git.kernel.org/lee/mfd/c/cfe04a2e3580
-[08/17] mfd: Drop unused assignment of platform_device_id driver data
-        https://git.kernel.org/lee/mfd/c/5dfd85940708
-[09/17] mfd: intel-m10-bmc-pmci: Use named initializers for dfl_device_id array
-        https://git.kernel.org/lee/mfd/c/62323dda44be
-[10/17] mfd: Use named initializers for arrays of i2c_device_id
-        https://git.kernel.org/lee/mfd/c/24341678f6b1
-[11/17] mfd: twl6030: Use named initializers for of_device_id
-        https://git.kernel.org/lee/mfd/c/a4888eb36e82
-[12/17] mfd: Use PCI_DEVICE* macros to initialize pci_device_id arrays
-        https://git.kernel.org/lee/mfd/c/966e11d4a361
-[13/17] mfd: Use named initializers for platform_device_id array
-        https://git.kernel.org/lee/mfd/c/70bd8a4e7abe
-[14/17] mfd: Unify style of dmi_system_id arrays
-        https://git.kernel.org/lee/mfd/c/61973ca1c10a
-[15/17] mfd: Unify style of i2c_device_id arrays
-        https://git.kernel.org/lee/mfd/c/9cb6282f94d8
-[16/17] mfd: Unify style of of_device_id arrays
-        https://git.kernel.org/lee/mfd/c/148373786240
-[17/17] mfd: Unify style of pci_device_id arrays
-        https://git.kernel.org/lee/mfd/c/ccb0560566e7
+These numbers don't work for 64k pages, we have a minimum of 64k and a
+maximum lower than that.
 
---
-Lee Jones [李琼斯]
-
+-- 
+Mark Brown <broonie@kernel.org>

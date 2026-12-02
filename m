@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796187392;
-	b=d6QYrh7IFbu3e5r9h6+K7WQEtI/RPmUfOpfAw8DiZO2ZMNn1ZLiD6kgqF6QMzQ+ddifl
-	 SepAklgNxDhGpkjXaWgaTI/cv1zO0rRWOQ9YbUzGKm9tjyUZ9J267j0xPZMTeBXwjlodS
-	 zv6ENVI6vRFrnEVyMZUXmiDhdD7WBI1vdqprtM9iv/YVO0T933BF3HdS5Bq5sMYaCW0Qv
-	 cx7nIRDPkRPoLKvL6DRTfO1zgZP1pUFtPybwhtdKJSA3zL4nxWLyxCr+C5hejLOk2jvBO
-	 gguEzhhCu59QE8ccX/6RacUixYo8o+WxjWr6qken+0adj/zxr+G01RsiKSGggn5yCRg==
+	t=1796191811;
+	b=nY5x9vPaB0YNFmDuHqavVydzSOw9yTeGol7iw92xqRw9ZokRHy6Hl6N+JiVCNdAcy1Hm
+	 djsXwXtVqOuE63CpWvIBJAIibe9OFrv0Jg4c3tczMWTirqLYsPvgc5akcSF63CzanV2xz
+	 u9E6kBzG24/14hwCucZztVVA2FUM+Qk8h1xu1EHT0dTRf8bvZ0WkPCJtgKPBsxuObmWCR
+	 BsQO/DYIPsrWISYYgHIS9G/HIkL+ydblrwR6qpH8K7t25I3TLJchA9r3OfAnXFUSMxyso
+	 7TtN1/I2ONqAwNM6AvI3I0m6Ju4q6rOYzHambFxJrrCg+ufazMMdkSUeFIQTPi5yKkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796187392;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0qRs4gdrJS+q0EsYW1/fxnxOUds1P9eB4jaPCBTdXPg=;
-	b=sDbF2AscZCJ0agTtKNmrIXH2jSMw7rqJvJtWXENgE9fBFeUdx3XNI6MjdE3aGRy05tHg
-	 KhjIloO8HjpOzgYz3cSMBlYRCMtJOjLPwqQO/JTDpdVc+0YOLsA02r9FqBMbhirubK/4U
-	 X+vGmA5i4ledSpbDt8uBh8NE+XmDZTDLnJb7wacciEtu+P87w4oTyX7+ycj+ZEMMeaMUV
-	 kOpHsW2jGNyFi1mry5JASY82C4GTeeVK6AeaA3+e0mT8e7MvFikT77vANSS4Zjk1srIww
-	 nJYxE6CUL/SjF9ajY7JqrOljqyTEz1KyhIJ3zvFLna1YzXJl6pBtwP+FC6sTI9oktYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191811;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:
+	 Content-Transfer-Encoding:In-Reply-To:References:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=G8fu8mxhRvK5dqmavKkCQpJBIgIZ9LB0wIWu68vQo1o=;
+	b=FhF+G1vtSYMMoP5bvUtX5bVJzIt2KKv19OPt13n13Zsa091MEyvFc2yzH1IKCD2IpiNk
+	 r5KAsPQTVYlxta+LjbYu7AsY2I3MldPJ1l26ZWOORog06T7kjIscfQ6rXfJlEx5PBiEmP
+	 QxAhxZBagj/hbCXLWhyOCC05mh7iMBR7tQPi5PLg0DZv27t9EgHqv/xPTPkyptrCyUeZF
+	 jwSlGmfEwZff7zT92ceBG/b2Fvc77l48dOAsmtdQdtBNZUykZo538uIzM/obRcMl36xMZ
+	 yX2OIo/CNLHawbeooiavjfCp+lAiYNQ9Peza1tRb19GNjPR4t5EkF39+d3mLbrtqZCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBYH5WyJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=tkMbfz8B;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8255606A31A;
-	Wed,  2 Dec 2026 04:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A7B606A31A;
+	Wed,  2 Dec 2026 06:10:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A7B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBYH5WyJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604FB1F00893;
-	Wed,  2 Dec 2026 04:56:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796187392;
-	bh=0qRs4gdrJS+q0EsYW1/fxnxOUds1P9eB4jaPCBTdXPg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DBYH5WyJaT80v2ayjXOlen5nbWBNMckO4B8gdQ8SQpDC9Ts+BIRize/P6oEAYTCvK
-	 5D63C727ApOQmV5gomAYuaBjal1Gw/IJDPvd8YHbDfzpcUtUNkgewkY3IIokD9Q8ia
-	 Tm2jqor4KYnmHwUf+objIdhsstPiVKZYsv7dsCvfU/rI61kp9d5Tu1k3itmgVIx4nP
-	 EawpKDDwSPsQT9N9T3t3R7dAJ78olhPWe7Ww8LDFSZk2MPstNiMkYe2emar5XNPRkV
-	 ejovVmLFBglKcG9hVYNZY8gr5Q+/7aGSKSM8UZTrZ+EO6mFwqC3oIvjxXQsRLXRUWO
-	 8bUyCkPEOh0Fg==
-Date: Wed, 2 Dec 2026 04:56:28 +0000
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Ryan Roberts <ryan.roberts@arm.com>,
-	Cheng-Yi Chiang <cychiang@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>, Benson Leung <bleung@chromium.org>,
-	Oder Chiou <oder_chiou@realtek.com>,
-	chrome-platform@lists.linux.dev, linux-sound@vger.kernel.org
-Subject: Re: [RFC PATCH v2 3/3] ASoC: codecs: Initialise PCM hardware tables
- at boot for page size
-Message-ID: <aw-k_E-SolAz65Yz@google.com>
-References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
- <20261202031733.1704898-4-ericcurtin17@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=tkMbfz8B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796191763;
+	bh=G8fu8mxhRvK5dqmavKkCQpJBIgIZ9LB0wIWu68vQo1o=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=tkMbfz8BMK1LQbs3BadscXwKYQv3qs00VAZJj2mfn/hxi+NmZK0jiygQqWL0t352Q
+	 pZwnPKG9PsW+Zbsj86x0JISuU1vLaq510Dw2yxSluvQBfAWiyuUpXpI2M/MzoWyUEm
+	 ISllpZ57GyJgm9xwkJaI+Nl8KlkOz5j/bQafsQqk=
+X-QQ-mid: esmtpsz19t1796191758t654d0b10
+X-QQ-Originating-IP: 0k92JWbGxnnYt8HbGsIfeMv16pS1FnPrAD/eKPZOKg4=
+Received: from = ( [183.48.246.22])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 14:09:15 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 6977545265845611448
+EX-QQ-RecipientCnt: 19
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -63,75 +58,78 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202031733.1704898-4-ericcurtin17@gmail.com>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Wed, 02 Dec 2026 06:09:14 +0000
+Message-Id: <DNA0U4DLEMRX.26XHY3E3Z0Q3I@linux.spacemit.com>
+Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>,
+ "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Tzung-Bi Shih"
+ <tzungbi@kernel.org>, "Guenter Roeck" <groeck@chromium.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, "Sandie Cao"
+ <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>,
+ <chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 9/9] riscv: defconfig: Enable the FML13V05 EC keyboard
+ modules
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Wang Yang" <yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261118085742.1817536-10-yang.wang@deepcomputing.io>
+References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>
+	<20261118085742.1817536-10-yang.wang@deepcomputing.io>
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MShfLn39PbN28YYtqQKdnUCI4Xx19jxqdMfGwE7EjZyWrE4J/lNrZGU9
+	+/hqd9DYGNV05cgSDU2YhOTufbpcD/f1jzzu0TWaFuNzC36Hyt1WgjM+HIpRcBoVhJutc4a
+	RW64mpPNgp8xcvqFxdhHqdZQxT5u0w85yM4+nCTk1XEuUjhvYYZGqc1tGBJyLL+JtoWMPzl
+	H2LDAYXfSZgvfUCbyjNWdAhU95blL0swzky4/W0D9/T+XOyJsuGAxIlXoCXq1foATPN2GeJ
+	F6300w1CaoH/9ba+pCf2V6dd3Q5U435saKIGUeGlJB9P7VqrxPm7qsxpFFDZh/lW5mFjHBo
+	kMBWKfznA2zKiV79aGoRWbrvKDMWvUdPX1TUQC7+eO+jbxrFZ3FAEu3YRXnVc/mqBTMosMd
+	UroGLjv14ADiUq8uwsAA9a2bKvsUhMC9N8qQmQnkwzL+bxZUnATlvV8/R7uMLYQdUfs/0Fb
+	cIprqVx+WmM1twuVIA0y50ztZDfkX8uvANoSWDVsABttZfR+miZgPE52e/Va7C5GPp7X9tt
+	2XcSjdcv4zebvPS71wkysulcfYPAgbm3fAgocN7pU7OeBSiQcUSZ88HLM6rDK++MknBtO5R
+	wM/RYCYiHYGAdIOb8LB6nO18Ek7o1jGv0JHke2bN9jqlplwOSwU8pXGdAHh5WH1VTmoBC8b
+	knxgKfOvyP9+hjQ51rMsZNC8kDO7J9G0SARSzS3oQl/JvC5XLiMv8g0whfyOn4sFJee00lA
+	3oplSxuTuji6UlW3KqPr7X4uz2/rEtsxiPESSVfniQ8UjkHAT+BsRt41e4jztEQlNsGQ0Dh
+	BsOaISgb19541dn9jV8aY774TqkAfMAalaHWQPAqjwbPXnBgIhtdAc4rTycL9hEwJ/owUCi
+	uZCPshOjnIMUCQvriMWGIS1JBCQkYJjSzRz1uGp+xbZe6U/hyBkSe8YSasv0NPytZupUCMq
+	M3R76+ZthV8tOKFX2VUSUi0vaAt7BtOeD4OoSBlDh3yagidJyHizorOqldTJ2+1P4nViZGp
+	19dqXP36rw9sAmF2Y2ZTVYn/AYgrKMdET4aP8fsXAu8K5GXjrYIKIU7qEgsYA=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-On Wed, Dec 02, 2026 at 03:17:29AM +0000, Eric Curtin wrote:
-> From: Ryan Roberts <ryan.roberts@arm.com>
-> 
-> The snd_pcm_hardware tables in cros_ec_codec.c and rt5514-spi.c use
-> PAGE_SIZE in their initialisers. That is not a constant expression with
-> arm64 boot-time page size selection, so the tables cannot be static
-> initialisers.
-> 
-> Define them with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
-> normal const initialiser for a fixed page size and otherwise fills the
-> table in once the page size is known at boot. In cros_ec_codec.c the
-> table was local to wov_pcm_open(), so it moves to file scope.
+--31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-The cover letter [1] should be sent to the recipients of the patch as well,
-so the context is easier to find.
+On Wed, 18 Nov 2026 16:57:42 +0800, Wang Yang wrote:
+> @@ -145,7 +145,9 @@ CONFIG_MICREL_PHY=3Dy
+>  CONFIG_MICROSEMI_PHY=3Dy
+>  CONFIG_MOTORCOMM_PHY=3Dy
+>  CONFIG_INPUT_MOUSEDEV=3Dy
+> +CONFIG_SPACEMIT_ESPI_BUS=3Dy
+>  CONFIG_INPUT_EVDEV=3Dy
 
-[1] https://lore.kernel.org/all/20261202031733.1704898-1-ericcurtin17@gmail.com
+Did you use savedefconfig?
 
-> diff --git a/sound/soc/codecs/cros_ec_codec.c b/sound/soc/codecs/cros_ec_codec.c
-> index b6f7016a324a..f6e0395d47a1 100644
-> --- a/sound/soc/codecs/cros_ec_codec.c
-> +++ b/sound/soc/codecs/cros_ec_codec.c
-> @@ -874,24 +874,24 @@ static void wov_remove(struct snd_soc_component *component)
->  			&priv->ec_device->event_notifier, &priv->wov_notifier);
->  }
->  
-> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware, hw_param, {
-> +	.info = SNDRV_PCM_INFO_MMAP |
-> +		SNDRV_PCM_INFO_INTERLEAVED |
-> +		SNDRV_PCM_INFO_MMAP_VALID,
-> +	.formats = SNDRV_PCM_FMTBIT_S16_LE,
-> +	.rates = SNDRV_PCM_RATE_16000,
-> +	.channels_min = 1,
-> +	.channels_max = 1,
-> +	.period_bytes_min = PAGE_SIZE,
-> +	.period_bytes_max = 0x20000 / 8,
-> +	.periods_min = 8,
-> +	.periods_max = 8,
-> +	.buffer_bytes_max = 0x20000,
-> +});
+--=20
+Troy Mitchell
 
-If keeping it this way, hw_param is moved from function scope to file scope
-and needs a prefix, e.g., wov_hw_param.
+--31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> +
->  static int wov_pcm_open(struct snd_soc_component *component,
->  			struct snd_pcm_substream *substream)
->  {
-> -	static const struct snd_pcm_hardware hw_param = {
-> -		.info = SNDRV_PCM_INFO_MMAP |
-> -			SNDRV_PCM_INFO_INTERLEAVED |
-> -			SNDRV_PCM_INFO_MMAP_VALID,
-> -		.formats = SNDRV_PCM_FMTBIT_S16_LE,
-> -		.rates = SNDRV_PCM_RATE_16000,
-> -		.channels_min = 1,
-> -		.channels_max = 1,
-> -		.period_bytes_min = PAGE_SIZE,
-> -		.period_bytes_max = 0x20000 / 8,
-> -		.periods_min = 8,
-> -		.periods_max = 8,
-> -		.buffer_bytes_max = 0x20000,
-> -	};
-> -
+-----BEGIN PGP SIGNATURE-----
 
-Overall, I think this is overkill.  Replacing PAGE_SIZE here with SZ_4K
-would be the simplest fix.  At least cros_ec_codec was written and tested
-assuming PAGE_SIZE is 4K.
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaw+2CiEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+7zwD+L1usKt+P18wN
+WoDPlXJLDFbXpRnHQKWFao4gjV1AK0YBAJPwRBzx4J3ww0f/Vn3Y7Aul87SxoXjo
+sGBDbq1+JocF
+=yVtN
+-----END PGP SIGNATURE-----
+
+--31b18ae6a04501e4db0df57873ed3e2cc21fbd0205a36a0a6408b977840c--

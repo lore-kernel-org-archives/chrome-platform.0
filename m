@@ -1,53 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183023;
-	b=yAe0LsbsscMk2GK0qcGEQDx8klCld9FItin4c2OroztG8HakSXz9DI6641hXrdvPXzRY
-	 LVUkgYTSFzK7hHLkTFnbXzQz6A0yVXaYMB4i1xzAbrEUa+G5dLQ5QvL6JGBBgIgZiDIVD
-	 U5net+fcmcyhYXNRvezUTNq+bl34k1lUq0NQgytJiQnibYLFTDI1mS0o++JXmm7KdVi/a
-	 WEVv6pBVDyFXmb3YDMk/MHQS3K9XYIMcufa5AHbh6M8GUs07NxUZKi2bf6Qr3hkP4H5OE
-	 5ie62nmJE+jPQvsarDVA5WgJEvKnOb17Oc2u7F08GNem9vaxmhu77H3ptNu7BuHyofQ==
+	t=1796187392;
+	b=d6QYrh7IFbu3e5r9h6+K7WQEtI/RPmUfOpfAw8DiZO2ZMNn1ZLiD6kgqF6QMzQ+ddifl
+	 SepAklgNxDhGpkjXaWgaTI/cv1zO0rRWOQ9YbUzGKm9tjyUZ9J267j0xPZMTeBXwjlodS
+	 zv6ENVI6vRFrnEVyMZUXmiDhdD7WBI1vdqprtM9iv/YVO0T933BF3HdS5Bq5sMYaCW0Qv
+	 cx7nIRDPkRPoLKvL6DRTfO1zgZP1pUFtPybwhtdKJSA3zL4nxWLyxCr+C5hejLOk2jvBO
+	 gguEzhhCu59QE8ccX/6RacUixYo8o+WxjWr6qken+0adj/zxr+G01RsiKSGggn5yCRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187392;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8RMYVMs5Cq6jbt6x9G2hQEumWmpPTeXNOyDTz4sfe0Q=;
-	b=HHtRqrKWoYpN3qZUY+4vHodVtrci2wQTn9BKe+OnwCRQ6pWof6tF0PHryFlXxq7LrkvR
-	 8q3o2jt/bcVRpLyhc0ytdGbFXycS3Xa9GFe0S4zXC2d8vd1+WEnYUl9huPxH7Q9EDFZ8b
-	 Bz/uNyhj55BqLIYRdtyzAIV3DV16BhcwClUfND3/c1wOFEyMm3OdJm+YAuIWbqkZueTUH
-	 Ixtd8IBPdho7gYNn9rrrBY3FXVrtr1jctPLFJu16VmsSN8dlDup+0H832R+RZjygQez2G
-	 HBaStxxf2k86YKMtPg8JWXHxqeFQe6Ztj+MCrcX1wE8qQsgveW0MyZ22nAcUNJgksQg==
+	bh=0qRs4gdrJS+q0EsYW1/fxnxOUds1P9eB4jaPCBTdXPg=;
+	b=sDbF2AscZCJ0agTtKNmrIXH2jSMw7rqJvJtWXENgE9fBFeUdx3XNI6MjdE3aGRy05tHg
+	 KhjIloO8HjpOzgYz3cSMBlYRCMtJOjLPwqQO/JTDpdVc+0YOLsA02r9FqBMbhirubK/4U
+	 X+vGmA5i4ledSpbDt8uBh8NE+XmDZTDLnJb7wacciEtu+P87w4oTyX7+ycj+ZEMMeaMUV
+	 kOpHsW2jGNyFi1mry5JASY82C4GTeeVK6AeaA3+e0mT8e7MvFikT77vANSS4Zjk1srIww
+	 nJYxE6CUL/SjF9ajY7JqrOljqyTEz1KyhIJ3zvFLna1YzXJl6pBtwP+FC6sTI9oktYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lkjnqi6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBYH5WyJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0867606A31A
-	for <chrome-platform@lists.linux.dev>; Wed,  2 Dec 2026 03:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8255606A31A;
+	Wed,  2 Dec 2026 04:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lkjnqi6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953DF1F00893;
-	Wed,  2 Dec 2026 03:43:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBYH5WyJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604FB1F00893;
+	Wed,  2 Dec 2026 04:56:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183023;
-	bh=8RMYVMs5Cq6jbt6x9G2hQEumWmpPTeXNOyDTz4sfe0Q=;
+	s=k20260515; t=1796187392;
+	bh=0qRs4gdrJS+q0EsYW1/fxnxOUds1P9eB4jaPCBTdXPg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lkjnqi6ISbEhaKl2QjILTgRKsfdrD+0SOmrFWzVnR5HEEYAvXyjV5CuZHywbNpGEn
-	 BxzbpV6Oep9WgNdrkC4xgA2QbB01VhSMNM2yyO6zLX44GDL1/bNzUQ6OEwdRw96F0Q
-	 TYt1w1D0xjc6QVleGaWfgJUM6o7ZoEQy79LiY8yiKy6ipLayEdmU6+AF7ZPvYpBqUQ
-	 53pa22TdmObHnrVEpYbiJuz2aI+u1LnlDM1fdJYGp1ndToOOmn0UKoMFbdm3H3tFq9
-	 4UfaclESlFjs6hyJKdhKpK8d/6+zRV27qsxRQJT4BPl2rp74224aiC7p8xgdyJTGWc
-	 6cBIigmDTDU/A==
-Date: Wed, 2 Dec 2026 03:43:40 +0000
+	b=DBYH5WyJaT80v2ayjXOlen5nbWBNMckO4B8gdQ8SQpDC9Ts+BIRize/P6oEAYTCvK
+	 5D63C727ApOQmV5gomAYuaBjal1Gw/IJDPvd8YHbDfzpcUtUNkgewkY3IIokD9Q8ia
+	 Tm2jqor4KYnmHwUf+objIdhsstPiVKZYsv7dsCvfU/rI61kp9d5Tu1k3itmgVIx4nP
+	 EawpKDDwSPsQT9N9T3t3R7dAJ78olhPWe7Ww8LDFSZk2MPstNiMkYe2emar5XNPRkV
+	 ejovVmLFBglKcG9hVYNZY8gr5Q+/7aGSKSM8UZTrZ+EO6mFwqC3oIvjxXQsRLXRUWO
+	 8bUyCkPEOh0Fg==
+Date: Wed, 2 Dec 2026 04:56:28 +0000
 From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Masaharu Noguchi <nogunix@gmail.com>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
-	chrome-platform@lists.linux.dev
-Subject: Re: [PATCH] platform/chrome: cros_ec_proto: use KUNIT_EXPECT_MEMEQ()
- in KUnit tests
-Message-ID: <aw-T7ER7R4Lum6db@google.com>
-References: <20261202-cros-ec-memeq-v1-1-81835dd60eda@gmail.com>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Ryan Roberts <ryan.roberts@arm.com>,
+	Cheng-Yi Chiang <cychiang@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, Benson Leung <bleung@chromium.org>,
+	Oder Chiou <oder_chiou@realtek.com>,
+	chrome-platform@lists.linux.dev, linux-sound@vger.kernel.org
+Subject: Re: [RFC PATCH v2 3/3] ASoC: codecs: Initialise PCM hardware tables
+ at boot for page size
+Message-ID: <aw-k_E-SolAz65Yz@google.com>
+References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+ <20261202031733.1704898-4-ericcurtin17@gmail.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -59,24 +66,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-cros-ec-memeq-v1-1-81835dd60eda@gmail.com>
+In-Reply-To: <20261202031733.1704898-4-ericcurtin17@gmail.com>
 
-On Wed, Dec 02, 2026 at 01:20:22AM +0900, Masaharu Noguchi wrote:
-> Replace KUNIT_EXPECT_EQ(test, memcmp(...), 0) with KUNIT_EXPECT_MEMEQ()
-> in cros_ec_proto_test_cmd_xfer_in_progress_payload_4bytes() and
-> cros_ec_proto_test_cmd_xfer_in_progress_payload_gt4bytes().
+On Wed, Dec 02, 2026 at 03:17:29AM +0000, Eric Curtin wrote:
+> From: Ryan Roberts <ryan.roberts@arm.com>
 > 
-> KUNIT_EXPECT_MEMEQ() is more readable and prints a hex dump of the
-> mismatched buffers on failure instead of just comparing the memcmp()
-> return value against 0.
+> The snd_pcm_hardware tables in cros_ec_codec.c and rt5514-spi.c use
+> PAGE_SIZE in their initialisers. That is not a constant expression with
+> arm64 boot-time page size selection, so the tables cannot be static
+> initialisers.
 > 
-> [...]
+> Define them with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
+> normal const initialiser for a fixed page size and otherwise fills the
+> table in once the page size is known at boot. In cros_ec_codec.c the
+> table was local to wov_pcm_open(), so it moves to file scope.
 
-Applied to
+The cover letter [1] should be sent to the recipients of the patch as well,
+so the context is easier to find.
 
-    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
+[1] https://lore.kernel.org/all/20261202031733.1704898-1-ericcurtin17@gmail.com
 
-[1/1] platform/chrome: cros_ec_proto: use KUNIT_EXPECT_MEMEQ() in KUnit tests
-      commit: 7f6a0febc88dc88c5cd3f9d27b398eaff6043b91
+> diff --git a/sound/soc/codecs/cros_ec_codec.c b/sound/soc/codecs/cros_ec_codec.c
+> index b6f7016a324a..f6e0395d47a1 100644
+> --- a/sound/soc/codecs/cros_ec_codec.c
+> +++ b/sound/soc/codecs/cros_ec_codec.c
+> @@ -874,24 +874,24 @@ static void wov_remove(struct snd_soc_component *component)
+>  			&priv->ec_device->event_notifier, &priv->wov_notifier);
+>  }
+>  
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware, hw_param, {
+> +	.info = SNDRV_PCM_INFO_MMAP |
+> +		SNDRV_PCM_INFO_INTERLEAVED |
+> +		SNDRV_PCM_INFO_MMAP_VALID,
+> +	.formats = SNDRV_PCM_FMTBIT_S16_LE,
+> +	.rates = SNDRV_PCM_RATE_16000,
+> +	.channels_min = 1,
+> +	.channels_max = 1,
+> +	.period_bytes_min = PAGE_SIZE,
+> +	.period_bytes_max = 0x20000 / 8,
+> +	.periods_min = 8,
+> +	.periods_max = 8,
+> +	.buffer_bytes_max = 0x20000,
+> +});
 
-Thanks!
+If keeping it this way, hw_param is moved from function scope to file scope
+and needs a prefix, e.g., wov_hw_param.
+
+> +
+>  static int wov_pcm_open(struct snd_soc_component *component,
+>  			struct snd_pcm_substream *substream)
+>  {
+> -	static const struct snd_pcm_hardware hw_param = {
+> -		.info = SNDRV_PCM_INFO_MMAP |
+> -			SNDRV_PCM_INFO_INTERLEAVED |
+> -			SNDRV_PCM_INFO_MMAP_VALID,
+> -		.formats = SNDRV_PCM_FMTBIT_S16_LE,
+> -		.rates = SNDRV_PCM_RATE_16000,
+> -		.channels_min = 1,
+> -		.channels_max = 1,
+> -		.period_bytes_min = PAGE_SIZE,
+> -		.period_bytes_max = 0x20000 / 8,
+> -		.periods_min = 8,
+> -		.periods_max = 8,
+> -		.buffer_bytes_max = 0x20000,
+> -	};
+> -
+
+Overall, I think this is overkill.  Replacing PAGE_SIZE here with SZ_4K
+would be the simplest fix.  At least cros_ec_codec was written and tested
+assuming PAGE_SIZE is 4K.

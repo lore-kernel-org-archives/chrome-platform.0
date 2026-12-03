@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280414;
-	b=k7jHTI4H71oic6hVG+ikuk3WDS6cLY/1M9jqonHgedmbFb7uf5qNXwpccNYWhCJ4FrIN
-	 5JdY633oAUsx7ReU257MMNo36q8OAG839R7sr3J7cMAfBlo4GPLhuSj/MHOfemXiY2q3L
-	 N8uJMFTCvDTdtKhwxpL+D+Yyf6t3isN3YHMAKIw6FyJMbZge6uDlxnwuQ9ZPA3V0NJdDm
-	 IS2YcL0g88wpi2EZiT3Kl9uMHZz8mbIGQh0e5aMwoNQH8JYxTBrIo07U/HOkAzj00jRls
-	 RxGz4O71K3RwcXN/gmRqF5Ubdy+X43VBDm5Maz4NZDDk/R2IHLG6xzsLMl5dXQWUehQ==
+	t=1796280415;
+	b=q6YeRNGLbd0oFXawfDu5AOQExYeIi+s7prMBNThXUHxsrjT653qq8iS9WHQbUSJu+3zE
+	 ZIEbZRpvLOXH0iQDPOFHKWctfIonzJii3Cm1+Gf7qotxTCT8vW1QtsYr2E22ZFEoPu+b6
+	 zVgwn5u30/62A9zCTONddAUqT36IDLFw/4JpKRnJeIm8JuXp6R8DNzus5hwucLstTsj25
+	 tGCB6V/wm4J//jeGdFHBqw5FcM5mUj55nxuIBWK6IZBL3Suxs9Sf8u0BKa7ebezjkTVNr
+	 iJV1I+CifdLJPkPNRlmrbTLWQhTSKLwWdg4HbEKYuhF/GgJYWubMLg5/8x7Hsr6zDkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=HuTueccY3JHlyziIko0dMP4qs91lF1NRx+l4e7aSkuc=;
-	b=mlomRwYRqLrHJsgL9nIsUroNk1SklukQnjaPihSfM6Zv39FMk0BwyCFepivTRywlA9fZ
-	 ECz5XQVZJiwEdZ2jSRLFPpgFi9SgIJwQHy0jBeBX8rzCYhkyhR5GFq/7fu/Y0+yp6F/5a
-	 NJhVd3ELNAnWgC29HPg1nXKQXIRpx+Iye4//+XVhfc0fi3thMFCBcuT7oePEyY9l/dD9A
-	 NjxvQr5RIOznu7SpIZtgxzVgKaG0Mfk1pO9Ab0EZwcHm4Z6fWUov58dUEiFIxyyHggqYV
-	 l9HWBcO8KILEh8me9SvuzlhtbKGYJXPRoXp56L5Cv3JiGbQzvxscR5sk5hF4ZJpMVgQ==
+	bh=PWUQKzbdaz7siun0HwbRmIPOZ8Gswe5zpfEn6ncMsBo=;
+	b=N3pIuQ//kMAx3eCIE/2ZXU0gC2Q7BShsXVaNzREgbHA3kPO/PlD+aOAw4kAcL5gPqq0C
+	 UOFYzyzWlPtu25iQCnKQuI4vlHVyAJjPmZoHLEHfp67BjWhOnl/D3Zr7O5TuKUzFHO3a6
+	 Qr2erat8YhqcFd6Vm4nlsuyX/aE9QHG//sgRtDCd2mpvdYDtyhCCuK9f86KtZBlpEPxo7
+	 ZZyVXdJig8bja0OdD9xsgwb5x7Uh4iVPQ96oGpAEhHJc/43Zugx+tii16BDMu4UmP7h5g
+	 vWdEbHXx+Cip6r6+YfSOcfwuTobuOYTKP3E49RAwSr2HOBu14VJU0n/UXJv6d7a9aQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIrXdrqD;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QKyjP4Uj;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1CF606A334
-	for <chrome-platform@lists.linux.dev>; Thu,  3 Dec 2026 06:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C1CF606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6020606A333
+	for <chrome-platform@lists.linux.dev>; Thu,  3 Dec 2026 06:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6020606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MIrXdrqD
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so8909247a12.0
-        for <chrome-platform@lists.linux.dev>; Wed, 02 Dec 2026 22:46:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QKyjP4Uj
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b413997581so9490286a91.2
+        for <chrome-platform@lists.linux.dev>; Wed, 02 Dec 2026 22:46:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280413; x=1796885213; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796280414; x=1796885214; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HuTueccY3JHlyziIko0dMP4qs91lF1NRx+l4e7aSkuc=;
-        b=MIrXdrqDfxN+DQlyWKKsUTA1XHdw0SLbjHVxUvcMIx5QMTY0SDpyy9QRnbsMW3nMcY
-         9N3ovK69GFTq1csA6miDtUpYD6cQhBI4U3j94FKGGGjTO+DSa66bghK+HnXRzvii+Luw
-         bn3h+Jc64TJkHlIWwCNhIiQkk00bKoMSVG2B3rklW7sI5eS6yxDyEkAeE3U/I8aMUcpO
-         K/5mX/+B7MIiVmZenzruDhnJ78uTl5R35Q9Rsn9ZwH/JDcbSCT0SuP/ZL41BuAGbig+0
-         6FVH1XZn3amMCFBC8TH5B3zlNF8+cibhXSWkrTfcFHC2Ltnbqy2eq+JjhPOJyujYvLy+
-         UARA==
+        bh=PWUQKzbdaz7siun0HwbRmIPOZ8Gswe5zpfEn6ncMsBo=;
+        b=QKyjP4UjsJVbE9ElXIxqDJYRSJyaHe1AecfM7vL7Lzd33sTsQ0g9FNPysT8nzgMce7
+         OxIsZfnA73/YyJe1UtXLacXaSiSIfgqYGq/s8PZ2iurvzH42rv6sAXOy+Q0NT+KaHfuy
+         e64OT6zLP+fv0xirYimA1yGhKVgsu1tp+ZHiRxnNwLuixSzKlgVQGmtEtjOW4oCnZSzL
+         jYeofuwgC/FWGdj5FJted6AounSgkDxxldUkAr4JxcCKruqqSYTkGIUwuZmIzsh0mLXY
+         QFHJOFmXs1fAdVFO4zJW5jugY5LhCO9p7YfnesHR73bp86iN7LcvH+tiIjTtxe6rInyS
+         yztw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280413; x=1796885213;
+        d=1e100.net; s=20260707; t=1796280414; x=1796885214;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HuTueccY3JHlyziIko0dMP4qs91lF1NRx+l4e7aSkuc=;
-        b=femWpcaihiAi11sZAgMc9gwiJovrQ47Al9zQYuooVKv3EPEd4MyOA54HWgS5yvlbvC
-         6MmUo4D8M9JOXVyW+m51fS+sCvrzAJiT6xeJpSi4yuQm2yJludwY0BKPZyZefrLPVew2
-         jf9GFsiPQkmMlPXksj9GI6Lw3PVRSvMLCfjem7nVGWFCWd9ZEFyuVzZRYG4++00F1bj1
-         dpIzA7CeW0gxcFGiN/MviMIzJa3yT6fKVkJ8+ARAQSGvRGHt8W6uwdvu6iuTrIYqhyFV
-         3B+9VBE+culGfLS9V77O1U+PL1gpCYzNQWL0KdYRFT4VwxMJCOFqID5G/mWGIWeDIxlz
-         OQlg==
-X-Forwarded-Encrypted: i=1; AL+hErGLcWXQjP0bCN/orJyf2HQg9GXAn9eA3r1y4eVYGMvaj/ZO5G1gfZMk6RuSMwZHZh3d+sYy5NJWV9Q8MsiJfvA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z98OLKnfOZo5DdmicvM0UFUgeTlFZLz6PpYG1hf34+Zi5d/kn1Q
-	0ZCg7xryLXfzxgZgRzykf7CPTAOW30AX9eUSg1Xri7IxxE1DP6ELAoov
-X-Gm-Gg: AZFdTZeI4pUvA/bqtJJQTu5ZCZuEYjfeTHhIQFZQts41DVAtIEYta5WbgBWYRpgjpVO
-	rsNAyZ+WU0O/5qPyhKasz0lqPPKlAZCGYwWkHuBho6jvvUSBCPWtS9o4bO014ges7fdtq8ndRi2
-	BXywDeXM5exL9QQYnF9pLnF6VxiONEoFF9shf9HBNLdPImPOcZ3WXiTZTespVGqr5A56zuHyLPT
-	I03nmDRUsAKeH/ZPqpNbJipRbzpmKHyvXU6O+I0zoZq5QV1/GrjbUdvIRh+WAw7p0JxaW0d8QSr
-	aF4DkYH67n6VBjZav2wYn0nMxajW82V5oCJKMZSpEVduVUc2BGm5aS8yIIiUKku0kwycdeJFRv7
-	fxDmQ09cAwdpASEaqsbWdXOeNSlye+23g8qVM0rqkTy+F2oewQvqV48jY5+NqjVZjq+KbVqZcqN
-	1i6CxrdkEVMVsz9myF0/XMuAOlg66vQNLZGFYl+xZvRHElJKaDz4q9e1y3LE62wKb28oHVaxs48
-	u1SO1tlKVXZqVnj4XPkzT3T16Rw7ChUxeC7dYgkhAHIgBn6C2X6Ob9pXEq0gE1q3QXAr6J1ev8I
-	i081NCmaP56EtHeshjungrg2PK5Uq+5XORFPwKpvaDP0sjVbhx7Vp5EgJfJzHYvZ7nBC3Bb6i4e
-	pvAc2JY5SQ3kWPTWm
-X-Received: by 2002:a17:90b:5745:b0:3b5:35eb:5e89 with SMTP id 98e67ed59e1d1-3b535eb5fc5mr21892493a91.37.1796280412611;
-        Wed, 02 Dec 2026 22:46:52 -0800 (PST)
+        bh=PWUQKzbdaz7siun0HwbRmIPOZ8Gswe5zpfEn6ncMsBo=;
+        b=1QK81qbDdjwShrFji16VJ8Y6VPAQwMd7K6QsLdKGSUtI82bDs/eMBgArRNfkYRXlQR
+         hvmFicTVu4b6pU/Gml+GYpop+L960OPRyjDccOWBwUIbKFyHC1YORCwnLM5NrIRTfomo
+         F1qUiGzgEnTlJQRL0sJHda9b7lPXFrn5oRwz47fg8kGZVwF8MF32NrT8jy523d+xHoZl
+         41nXl0/JyCSNl2L9U6X4BIeyZXuLyN+cbbU65V4rxMbcc2TkPCd3BoVPjHgTm+vLW2Hn
+         h/3NPGiLnu+59mg1eIFMZmC13WJi/qcBiFqc4WK5UO0Id3Nxqa1V7JWcHdt5wpBRQD+Z
+         /jSA==
+X-Forwarded-Encrypted: i=1; AL+hErH7xCFbbOIX3wMfVjHmt5rjGmto5jRlr8ZG56pdLb+6o25ct7AnWVUvkAAb2KD/qoS5OR/1K7XXFuOGh/fFa5A=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/uAaS1ccYRgV7gaTisua22YEbEtJOS70yeT4JzWWg0e7sdIfoC
+	MOy5uQn1UTH2wLN7o1MUMQAwHWPCxYvX/kXFlmk1ABKSL2UDUhAAxVWQ
+X-Gm-Gg: AZFdTZf61me2jmxaG/AR7sjr4tIE63CDl6KAmtU81HuVneQp8QpWJS+BM2KQ7P8T0Vl
+	nGqAiOTdjOlo6DKaPokLa9+dpGy7qylgCNi2ZW1lbVd8EBn5BsVTqvGBcPb0eOTFXCeQQPnZajQ
+	8TBVLAUsh0wMHyYabjHZBbwMHhJWJOcLl73wIvO4FDx+Flt8L4CvhQe6mFvOz9aHmsdlR1LvH1O
+	3NW7Ko9zEBP4ylWM1POmhUhust7t6IhNV0xX6sGaWdmY7N0/bSreQyXXNhrVeoo7/meSmPvQ3VR
+	+oOHyivTXrWuK1V8OvuY/MlnLXdgeKWVo/GJr6cnpNfqLZTM24Ua0ZOsfml+QtD+JeU0Nmhd7jH
+	9oANBeJlZDy6XPKsMfug8OXdmoqNvmUUesKbc6chWclPdnos8MIDhB3tQurLHegkBPlDRlzyv3D
+	UO5I9qu4bzvtZHQpC0PUpcQowtzRoOEnd+P7Z9OPyiZgt4+yYRYtyIMC3Cry3mD25iDFS6Mwk/c
+	JQ3QDHn8TPoPEqqJboK6HqY2xMvr71/jwPtwyUzoQOInf1OMe9B3wUp6Shq4xLn0OZWHQ+WpPNQ
+	iKnkz6qzQiqqOeK66GQRq4qIOS0HX1f9TRxYNEPzpujnj/7h3qxteqlS/Cc1ZR0SzUEhGuZj0oj
+	9qUow2mf+DgjJHGov
+X-Received: by 2002:a17:90b:4d10:b0:3b1:b66a:c05 with SMTP id 98e67ed59e1d1-3b41c8e0c5dmr37156915a91.14.1796280414142;
+        Wed, 02 Dec 2026 22:46:54 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:5b9e:6509:7a57:220])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c799ced0sm2761147a91.15.2026.12.02.22.46.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c799ced0sm2761147a91.15.2026.12.02.22.46.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:46:51 -0800 (PST)
+        Wed, 02 Dec 2026 22:46:53 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Wed, 02 Dec 2026 22:45:46 -0800
-Subject: [PATCH 1/6] gpio: arizona: Fix firmware node reference count
+Date: Wed, 02 Dec 2026 22:45:47 -0800
+Subject: [PATCH 2/6] gpio: tps6586x: Fix firmware node reference count
  underflow
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-gpio-arizona-fwnode-fix-v1-1-3899179bf9d1@gmail.com>
+Message-Id: <20261202-gpio-arizona-fwnode-fix-v1-2-3899179bf9d1@gmail.com>
 References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
 In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
 To: Linus Walleij <linusw@kernel.org>, 
@@ -107,7 +107,7 @@ Cc: patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
  chrome-platform@lists.linux.dev, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-arizona_gpio_probe() attaches the parent MFD device's firmware node to
+tps6586x_gpio_probe() attaches the parent MFD device's firmware node to
 the child platform device using device_set_node() without taking a
 reference. On teardown, platform_device_release() drops a firmware node
 reference and removes any attached software node, underflowing the
@@ -115,40 +115,40 @@ parent's reference count and prematurely tearing down a parent software
 node.
 
 Pass the parent device's firmware node directly via gpio_chip.fwnode
-while keeping the platform device as the GPIO chip parent for runtime
-PM. This avoids mutating the registered platform device during probe,
-preventing re-probe reference leaks and platform_device_set_fwnode()
-warnings on software or secondary nodes while remaining backportable to
-older stable kernels.
+while keeping the platform device as the GPIO chip parent. This avoids
+mutating the registered platform device during probe, preventing
+re-probe reference leaks and platform_device_set_fwnode() warnings on
+software or secondary nodes while remaining backportable to older stable
+kernels.
 
 Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/gpio/gpio-arizona.c | 3 +--
+ drivers/gpio/gpio-tps6586x.c | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-arizona.c b/drivers/gpio/gpio-arizona.c
-index 5a6182ad804b..a84360014a16 100644
---- a/drivers/gpio/gpio-arizona.c
-+++ b/drivers/gpio/gpio-arizona.c
-@@ -153,8 +153,6 @@ static int arizona_gpio_probe(struct platform_device *pdev)
- 	struct arizona_gpio *arizona_gpio;
- 	int ret;
+diff --git a/drivers/gpio/gpio-tps6586x.c b/drivers/gpio/gpio-tps6586x.c
+index 072557390cb2..cd2d13ac20db 100644
+--- a/drivers/gpio/gpio-tps6586x.c
++++ b/drivers/gpio/gpio-tps6586x.c
+@@ -80,8 +80,6 @@ static int tps6586x_gpio_probe(struct platform_device *pdev)
+ 	struct tps6586x_platform_data *pdata;
+ 	struct tps6586x_gpio *tps6586x_gpio;
  
 -	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
 -
- 	arizona_gpio = devm_kzalloc_obj(&pdev->dev, *arizona_gpio);
- 	if (!arizona_gpio)
- 		return -ENOMEM;
-@@ -162,6 +160,7 @@ static int arizona_gpio_probe(struct platform_device *pdev)
- 	arizona_gpio->arizona = arizona;
- 	arizona_gpio->gpio_chip = template_chip;
- 	arizona_gpio->gpio_chip.parent = &pdev->dev;
-+	arizona_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 	pdata = dev_get_platdata(pdev->dev.parent);
+ 	tps6586x_gpio = devm_kzalloc_obj(&pdev->dev, *tps6586x_gpio);
+ 	if (!tps6586x_gpio)
+@@ -92,6 +90,7 @@ static int tps6586x_gpio_probe(struct platform_device *pdev)
+ 	tps6586x_gpio->gpio_chip.owner = THIS_MODULE;
+ 	tps6586x_gpio->gpio_chip.label = pdev->name;
+ 	tps6586x_gpio->gpio_chip.parent = &pdev->dev;
++	tps6586x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 	tps6586x_gpio->gpio_chip.ngpio = 4;
+ 	tps6586x_gpio->gpio_chip.can_sleep = true;
  
- 	switch (arizona->type) {
- 	case WM5102:
 
 -- 
 2.56.1.915.g69d5ec7298-goog

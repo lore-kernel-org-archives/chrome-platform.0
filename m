@@ -1,89 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280421;
-	b=NGO7pGFvWQnXEAgx6WEAHhW5cdIWb4WsRuEzftpYnvQUyGdbGsXfAsgjsgFT6vonFHWx
-	 Ridp7UHiZBVl3J9wcxK3lmakZkxLh8VH34MYQ7KI3gnXekI3pUg438aB4VzaPSPvp0r2I
-	 pVXrd1VJcqTxHMNfRNHXRGLl6Zr3hTDc+K6rYvHxc7gqhqGLLhDXDbB8l62g2ZJhgD1SC
-	 +jXxJ2+2iFSDcJe+M73jgMAWss1Wb8BbHBBziw3DcGkpDUMdzU8Trskckta9amqTI7dwV
-	 aBAv9lTM5WxN1npbvRWhIx9GXmmTCom8+PhwJKO0yIoHzj68lvSB7DXZ1IYW70Haisg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=uPQkCEoQach04X8eCuJ55L5ZP/JMfjnJDD4ekxkwAj0=;
-	b=f3JQrxKIw+yA2fZmukBUXyRTVs9++ceNOHjPPypBwRzxvGN9b7e/F+sNSDUJHmphVJ8k
-	 Sn2qPeTd288KXqETzgSyHaah7RBvkAOp0Zm7aT5uLMzV10LUIjMW+Ar7y6Jjf7i1KakK8
-	 MI8vSkakj/Ctl53fBVeQnFjUk5Nzvy7o4KWBke6/NgzmxLEtLdtR7/K5opjQWSAnbWo29
-	 Ec07hBGE2r48vKpDiHk2bdCvMT7h8fDMEzDpXjpkxWvGZQ8e8KPBmvUAf/I+ePk1873vz
-	 N+m4MkioP2M1fk2Z9MRFz5F99dL9rolPyH9dHZE+Knso8/9yO1HITnB4wCDiIILNUrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvYCbP0i;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796297350;
+	b=rlP7iuypKfceW0yPJ3iXC3hW870eV1onaCS/6+xykMwIe0UulS/eTYKSnY+KiHRtGEjk
+	 MsH8SvEn5p9tsEnvyfOMhsA6Zt0Z8uAAgyNGCgLzG6dBDTD4TM/z4sn+Tr+0aXl8RoCgn
+	 0DRq0kFDtXo6+Hh3wdLp8pWXZ7ambfANPgsY6v9vgaPIEH34n+0eCzXuB/FRJXk1KS/pW
+	 xeQismsc+JrNe2mhVErsFhbDP3kioKFVZ80PHIx75Yyrm0SBbO4+wnzzITpe56VdudxQD
+	 ijCrYud+7lufZW0F5sY1SSpZubWoTuRGHRE/aOOcznnv6eBz2T+MZQceeE1GE2IF7QA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297350;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Reason;
+	bh=n6EcMIgeu/rUEETyU8g+Gi8FuvzRYr+idBfF8AT22yQ=;
+	b=ZJUfgdmods1jtuI4nR+ev1QKMeUwH5zwi2h0AL+lEbw5zHxFzNCuWt+80ZzqEXTkPm6J
+	 SA08DdoecPzXfLXB2eIoYDJWvTL3VQSEeYf2DmK6EcSSiXXsB741ikGyWcOQ0pwx/dBe/
+	 e6yZXbzTO+Tpn0xXOHKiT9zI7uqSKzkDirYvi8pPKCE3k7Zg2mYxFnej19+mQdfkJEah4
+	 kA6NSD9b6X/5JZN/QNEjh3Ebgtkz2O6XUTinGoCej8xsBjQfVZdFehqwUmp9VNKm82hla
+	 nWsTWdxP3q6kTB3xjORk4HjndM5AUqlgtBlXvihpjjzfGOXjBqgS24dBTlA7E58ZO/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=R1lZ83TW;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=TqTzxp9f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23153606A32C
-	for <chrome-platform@lists.linux.dev>; Thu,  3 Dec 2026 06:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23153606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0650606A322;
+	Thu,  3 Dec 2026 11:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0650606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvYCbP0i
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so6027749a12.1
-        for <chrome-platform@lists.linux.dev>; Wed, 02 Dec 2026 22:47:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=R1lZ83TW;
+	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=TqTzxp9f
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B39QEfU2666858;
+	Thu, 3 Dec 2026 05:28:59 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PODMain02222019; bh=n6EcMIgeu/rUEETyU8
+	g+Gi8FuvzRYr+idBfF8AT22yQ=; b=R1lZ83TWS0BBBANwcXLLj4reVS4H/gg8Vw
+	Ol0GlBjdy3zgF4U7vlOCgKzRdte26xJoBERvtZ5dtXv5wQJi8WY45dmNdWJBZ5PM
+	+TWbDLaPPNAvKpU48ZJNmXg+iG+Ae53V6c/Am9O1aTGYeP0qfXChADNuVwPHJphy
+	rFTzkG+LCb+hUk7zz5w/Y+Chw7hBA+YgzLxLIH1HwlQC58IbTOL5veMxz1lmjJ/L
+	twzZ586bkdFW0PGi3ZM5VL7Hjw39ItEVFgFnMeevHgWtTAaearqUZymrRW2HInsH
+	TctqArmEUl/nMx1eliyyyYNufAp1Na7QvDNak3FfdN4WijsbuGUA==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020085.outbound.protection.outlook.com [52.101.193.85])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81fjhgb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 05:28:58 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iLxsvY9AzUr2ZgnocdmUaGFAfD463ImxGhjbh8uXVbXVKAPVDV/Yxtvw6HnZnkckB2TI8/O6kA777Bf8nXnsndlB8LPPw6gFZJmuV62kUrBkJjDfk60kRPEAYh47IpN5InPmoddakcm9TaDZEZ7faVL062Ti4gkDS21GtUax7Y9MrYmOvSz3T5lc74AIfPLQ5bc8vMwmpFBgS6W4K3wjEoT3qk5jx5u6/11P57dWQKC7fsy+1b/wewejdzLgsFs8DmFKQQbEqHyvwLgIHfAQfrl8AuyGja14SBDdzym0E8h5pCE8qaC76Sf7B+uvZwCTF28Oit42/4AkSELZ8nVUqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=n6EcMIgeu/rUEETyU8g+Gi8FuvzRYr+idBfF8AT22yQ=;
+ b=CMMYvo+9nv5MYhdamxA2UBs6dDOiOVxwLymVBdZdKgzrtDTTTFxu4VqN+hYiZZ+3xqCyuOffUBzE0VlQKn7PUCR7xktq+8R+FLsAJ+WPPwBO3dmawtHKbSbE3bbB60b8n9N2MoxNDJ0XcQ7CYsiBeSVnDiy3okmuCdful2vrUEUZHngEzmov7QdA0uHc2NQHWLXIQWT1PPu0L5zsal/rrv8DSAEpcMjwf6FDNfI1gn4zRNSwekSQj1xKpJeORMm4I35zRm89ua020MNMiki5BoLjiJzU9P0KIunu+h+LtSn5qCR9F1a7PE8o9gsrLSph0bhUsTiS/GItlkfRXEeq7w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=chromium.org
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280420; x=1796885220; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uPQkCEoQach04X8eCuJ55L5ZP/JMfjnJDD4ekxkwAj0=;
-        b=bvYCbP0imlXtOY+xRkyEmcZo+jySgnovJUbh8KsSFCofNwiUIiV0VSe5Q2UMr5I0R2
-         kzRYn8ikV6Epy59mWIXnF0WDuWPqy9c79ZEUgommOwjozfD0yeSC19Ga5Jmp5U5kDRRA
-         uhQ4ICed3KlLH5MESAubdbP2mx4UIUswpjaJEfsZ+tD8+shYxVWwIFnsrDwVRVzqHfnG
-         Ee59LHX4FLvUeBVPXLlDfgrRucOU12qE9tGngoxqvWzOMoGwlWB7PcQNvwMPvX/R9F9R
-         Hs57WLTW5kfJAlDhb0TpxcnUq7jznXZmV5t0VjcTrn2vTexLp4oEi7Nt2P5ceQlW3eH7
-         5AWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280420; x=1796885220;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uPQkCEoQach04X8eCuJ55L5ZP/JMfjnJDD4ekxkwAj0=;
-        b=R/ecg/a3a+Upeu7u3ZlDQBcfK1RmLhsaARmLb7TnSEPsy6Q1z4UCe8c4+CrvuDBYFE
-         Nkdwowoc+Eekn1Lu0cpm5KvPszXcKcQ5gaMClbmp49yRqaY3NLSFhyoUYHQ8e83aWXi+
-         puoKPcr9geEx2Gz5sRiEGL/RJYP/ioaCRQHYI4M2aciOG8lBsQDYox6nxvmjtwDhWiXh
-         9mq350lOw81sA0lxleRpvCMlJveg8ycWFs+/hPt92TiHNTa8qzpnuvyNyinKZDMc/bcw
-         uYaOK6lg+y2FZeHbKmippOUp8HxuQ/Hd3qmSidMmgeqCaVyYE32QHgP4vq+hqcHtfecO
-         UPgw==
-X-Forwarded-Encrypted: i=1; AL+hErE5LMNulmAB/lg657Elh1iYYziWwpFBoYFrXUt7tQqrMraL8BOJ7KpMemjFPiMkuHNCSrRI6HN0if0KgRi/+yI=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9fcArkkzP05mzLhAE1M0Bg7oVDr/DI9a5oHML2OIn5zT/kacJb
-	qbGR5n3wPQLVtTSK2/EYrXsbtLIhvxkX4+BsaiaMaBldO8PaZWJ5Ji0u
-X-Gm-Gg: AZFdTZfbR79QFpigMrT/LV1gCekCVUpIHFKyV7BDJXZpoyzhMNVjZCH12a+yKq3BeRs
-	ltuJQtUqCeedKoDIZPOkTDckbqcV5Y2IGkA9S2PGYW0gtGBG5O88zp1OV/jhuKqRYqNxut42qvF
-	oD7LCaZ33jQ7NDqHwR81h2/wDfPu4WIqSJpIkAdwC0ox3ttDscMZ3CfpouH1NNX2vTIv34QucW6
-	7mwV/H7EaGHjntxG0Xg7pZ1bvdzD3Ud19E6ajYBd/q31glXpc8M53a+4VCRWs5usx61WVeJsa/z
-	nUKrPMOCsDhgigm8pHCIZ/7mu828r0jAKUQZTFXaDfWQUraTA/umxKicNHLzPl7xld+N9F9zsTI
-	KZ5SfPGx8GZBfTt7CI8AUV2TONvyWHq9PBEjOGiPPHkRFSDTDsqjwa9xrGIgJG91bpEVDB3iTpH
-	mP+A7LKpSrlBYHnQun/qFsiJbMo1Bxt75yhVsX6b5gp0OuOoYAiqeXrYGBxF6TeOLKUAHS6cIW9
-	NXHYVYrmgo9DDQFwgv0phB2BbsjadlFQ2DkJwo5oMNzXTB95Hf4SB+E9SyakPhMvRbQ3TAcYjFv
-	aq1yc/s8/CeJw+zSoCEfk7SHf5BEU+ajHoYZJBWSNAr7tsCyeTKQsIbe5xjTeVrjG6/X9pkCNLU
-	3b69tyBsQu2VoKz51
-X-Received: by 2002:a17:90b:578f:b0:3b5:175:5aa8 with SMTP id 98e67ed59e1d1-3b501755ac9mr28660485a91.11.1796280420372;
-        Wed, 02 Dec 2026 22:47:00 -0800 (PST)
-Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:5b9e:6509:7a57:220])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c799ced0sm2761147a91.15.2026.12.02.22.46.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:46:59 -0800 (PST)
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Date: Wed, 02 Dec 2026 22:45:51 -0800
-Subject: [PATCH 6/6] gpio: cros-ec: Fix firmware node reference count
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=n6EcMIgeu/rUEETyU8g+Gi8FuvzRYr+idBfF8AT22yQ=;
+ b=TqTzxp9fZTQCjrDP6m4q/kXgkME6QB73rNQbmAMXZGk5YSGCJrXn5onrzg3VqrY1HqtfxRTQA/xdLQmJwZ6Uj672kETS8XvXT35+U7/8CrD9RTGjf7joaecxMgdnAUAyECGAeFIuREU6+RClsi8A0wG64CzTQhGK2Dp2jr+WOJE=
+Received: from CH0P223CA0013.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::30)
+ by LY0PR19MB297037.namprd19.prod.outlook.com (2603:10b6:404:223::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 11:28:54 +0000
+Received: from CH2PEPF000166C0.namprd04.prod.outlook.com
+ (2603:10b6:610:116:cafe::58) by CH0P223CA0013.outlook.office365.com
+ (2603:10b6:610:116::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 11:28:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ CH2PEPF000166C0.mail.protection.outlook.com (10.167.252.10) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Thu, 3 Dec 2026 11:28:52 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 07759406540;
+	Thu,  3 Dec 2026 11:28:52 +0000 (UTC)
+Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id E9EE882026C;
+	Thu,  3 Dec 2026 11:28:51 +0000 (UTC)
+Date: Thu, 3 Dec 2026 11:28:50 +0000
+From: Charles Keepax <ckeepax@opensource.cirrus.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        Benson Leung <bleung@chromium.org>,
+        Guenter Roeck <groeck@chromium.org>,
+        Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
+        linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
+        stable@vger.kernel.org
+Subject: Re: [PATCH 5/6] gpio: wm831x: Fix firmware node reference count
  underflow
+Message-ID: <axFScjriSoa94Xty@opensource.cirrus.com>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+ <20261202-gpio-arizona-fwnode-fix-v1-5-3899179bf9d1@gmail.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -93,102 +136,79 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
-References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
-In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
- Stephen Boyd <swboyd@chromium.org>
-Cc: patches@opensource.cirrus.com, linux-gpio@vger.kernel.org, 
- chrome-platform@lists.linux.dev, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-5-3899179bf9d1@gmail.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C0:EE_|LY0PR19MB297037:EE_
+X-MS-Office365-Filtering-Correlation-Id: 27f1c4c0-06b3-424b-117a-08df51309c4a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|61400799027|36860700016|376014|7416014|11063799006|4143699003|261009223027099003|22082099003|18002099003|16102099003|10067099003|56012099006|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	+iQ4bCNDzQoBI4NSSgeJXyQCCP/55vrzxPaIpWuoKcC+dt81jaH+40VyrqLsAT09WZXxTuP6hSRyV0nhIfvBfPO2O8ArtKFZih1v4WYqIParLAaPe8vHiM3JkRp+QFtSdYrLVEwCNQjFUxBQFJ6Cb8U/haJHSIPA8MHqRxk689VUCzRu4/kARh/r5SfXHypl+yiwDdVPL9J0fWzWTyNLp6zNBingow/pbQBv13H5h5YCJ38TDnlIbcOBaQ3U4xsE/Ca8yBo1Sh5/DhSdzoHtSTh0/7T0t/ZhcatEWm0zB6AfKlffVbRZ9DIBIY681Nx4VgQM3KYfQgU8qN3D/q0+HHB/ETHWHpHW4Fcswb2zvAcrldI0gYk9CoAfsh7/hTHQpl6OpJujJZZw/N4KcuqkG58B1dUQP1aOk03uGlmyldCM2RhPRI+r07VPAr/e3C5pDGF2MFgg+ANGmNeyqHfhrR3FaA5RmZMgiq8uGnDsKTXNmY5pu50H/PHdU7uf3p2G98QQNX/HJwp68KoB0ZToerDXLmF3NJFWT9csCQHQykqwPp86YAQnTgI/GAIbEz9QLO5L9qYhHMncHgkLHyrV+Eg0VY8hNAiBhL3RB32sl54N1mRKWhFFWCWibDcnyI6gheW5sX8MvH0eDMKs81/1CgPH98950Jhrz7Uyy/2zfUCJqM//ZPOc2tWpmy5MYSSkqAJVMSykADBpjdjd0lUYmw==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(61400799027)(36860700016)(376014)(7416014)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(16102099003)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	LMSr0TN/jYPq1msmnUYjIGMNqWnpMoxlIj3EtFe2xAbJLaHEWOJmpZcqOAb5h9Nhu7t6ajDk7kKxO2d96PSP30AtSR0tawciUyQCEQrXF89d5PLt3QbvKpNhnin20K/msUltiM3fzjlJSVVeZ53lOYhsH1cxA7CoyIajN2EHNfT9uuL5uMdxSpxWidN5bNRfShUegEatoW1pKJhtymvjKTO5NbxYGAi5pTnvqSFBwq4+QkiebTAuU2mQdt0DvbnKaDiNti10tbV6UL54VQk+97KnEqpBVbipOOBLo3R8Z9m44S0tfj0C/VGdAj9nIN5n3t8mI0+nOwsOFM8n8pL6v8ELdcumCE17uZVklqDcV3CBQmlWwV9Soj0LyctJMctot8r+jR/CTm+qIFK0L49P9wdNOZbWJsPYbgaFrJ4jQNbCTZgVyeK2BTB8IPRyoVR6
+X-Exchange-RoutingPolicyChecked:
+	b1R+So7FbG7O8LVlHmWMQi/x4AJ9Kk2YQOXMeXPjOTnGDuKpQlPbih2PTHUi/F4uzu5aAz5zI8H46VeUZQZYA1qXl/qQoJHG//Vcg8nxbc+vQMO2VuyHQrrSd9prtEycMGL80Ev0AFvZI51DfRftcyHHFl7WU9EfPbnQcDckYj64J0/aDWIKLAe4VHgiXBXgupYQWu/6Fo3BSvrbO9LWk6SnDlVEWclqommDheVg7A2UGETeIaQkHKU+IIsSrVJGEQeJcBjAx6B6gUDdxy/ftwPB+dC9hi7DaJhPwQ0Pxcmr53FJ+1mJjx9/IUmfnfta8KiyM5epklgHI0psEiXC9g==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:28:52.9917
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27f1c4c0-06b3-424b-117a-08df51309c4a
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CH2PEPF000166C0.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR19MB297037
+X-Proofpoint-GUID: j9ZXq6tHX238RSwI0p91bfULk9Htbe1c
+X-Proofpoint-ORIG-GUID: j9ZXq6tHX238RSwI0p91bfULk9Htbe1c
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NSBTYWx0ZWRfX5Qf7sNyRDvj5
+ LMwTuXuIKuxe8eP2KkuxgeEoXudhOV+wZbgYxUbXJdN/O0YCItK/r2qpUneiud4OxaW6gitP65P
+ MnomrnLFe6nz0wRHqkMMvRY9fbAWKtU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NSBTYWx0ZWRfX1imoUE4NhKJt
+ 5CGQWsV54D52Ma0JtN2MK6nPH9W+uVd/IUAZLB7h4DlTxhnAnP9obpe2ENvDWWgilqip9VV/Ulc
+ Rw42peyob9TtVOfqv7FOvlKIuf980zZ3WIs4YxIR8/Da17Xp1ztf2NSYUOhUNUpbDp7XcFdpWlI
+ YN2eCrm9uqde4atwc7iFMcZdXF31l7jVdf7J8tOqHZ6WQZkQZwccWZP8J7xE9/tdyYLEGenOh96
+ ZpuVuk5jmOov1C7mK2fJMKuOIFsapCrnRZWd2yTuVuFHpk4TMCcFxFP2jK4ekKLZ35FI1ZdkqKC
+ gw5tCRmFOIsCz/IG/gxzoKZMZTTRC4fxLicvmeJXObo3gFkQ9la47iaKuirvZoy7ecPxdjGdXYp
+ RESHn7EcZqfBW8kBndBrDCZhSkpqkrjH0FOpjV1f7UfUreawTreVFkxSj5Luye6lswshHm4Em3s
+ uqfM6awZqxMCSwd5dhw==
+X-Authority-Analysis: v=2.4 cv=S7xMU4sP c=1 sm=1 tr=0 ts=6b11527a cx=c_pps
+ a=wRTyfpdww9+IwBZk8xkLjA==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=w1d2syhTAAAA:8 a=I-16gi9tQXVJybUoeoYA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Reason: safe
 
-cros_ec_gpio_probe() attaches the underlying EC protocol device's
-firmware node to the child platform device using device_set_node()
-without taking a reference. On teardown, platform_device_release() drops
-a firmware node reference and removes any attached software node,
-underflowing the protocol device's reference count and prematurely
-tearing down an attached software node.
+On Wed, Dec 02, 2026 at 10:45:50PM -0800, Dmitry Torokhov wrote:
+> wm831x_gpio_probe() attaches the parent MFD device's firmware node to
+> the child platform device using device_set_node() without taking a
+> reference. On teardown, platform_device_release() drops a firmware node
+> reference and removes any attached software node, underflowing the
+> parent's reference count and prematurely tearing down a parent software
+> node.
+> 
+> Pass the parent device's firmware node directly via gpio_chip.fwnode
+> while keeping the platform device as the GPIO chip parent. This avoids
+> mutating the registered platform device during probe, preventing
+> re-probe reference leaks and platform_device_set_fwnode() warnings on
+> software or secondary nodes while remaining backportable to older stable
+> kernels.
+> 
+> Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> ---
 
-Take a reference with fwnode_handle_get() when attaching the protocol
-device's firmware node if the platform device does not already have one,
-and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
-before devm_gpiochip_add_data() to clear the platform device's node and
-drop the reference. Because devres runs in LIFO order, the GPIO chip and
-acpi_gpiochip_remove() on the parent device finish before the node is
-cleared, and device_del() unbinds the driver before
-device_platform_notify_remove() and platform_device_release().
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-This preserves ACPI companion attachment for acpi_gpiochip_add(), which
-inspects the parent device while cros-ec-dev does not propagate it,
-while gpio_chip.fwnode is also assigned explicitly.
-
-Fixes: f837fe1bffe6 ("gpio: Add ChromeOS EC GPIO driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
----
- drivers/gpio/gpio-cros-ec.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpio/gpio-cros-ec.c b/drivers/gpio/gpio-cros-ec.c
-index d06d74bd86d8..4a77ff3acd54 100644
---- a/drivers/gpio/gpio-cros-ec.c
-+++ b/drivers/gpio/gpio-cros-ec.c
-@@ -155,18 +155,39 @@ static int cros_ec_gpio_ngpios(struct cros_ec_device *cros_ec)
- 	return response.get_count.val;
- }
- 
-+static void cros_ec_gpio_put_fwnode(void *data)
-+{
-+	struct device *dev = data;
-+	struct fwnode_handle *fwnode = dev_fwnode(dev);
-+
-+	device_set_node(dev, NULL);
-+	fwnode_handle_put(fwnode);
-+}
-+
- static int cros_ec_gpio_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct device *parent = dev->parent;
- 	struct cros_ec_dev *ec_dev = dev_get_drvdata(parent);
- 	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
-+	struct fwnode_handle *fwnode = dev_fwnode(cros_ec->dev);
- 	struct gpio_chip *gc;
- 	int ngpios;
- 	int ret;
- 
--	/* Use the fwnode from the protocol device, e.g. cros-ec-spi */
--	device_set_node(dev, dev_fwnode(cros_ec->dev));
-+	if (!dev_fwnode(dev) && fwnode) {
-+		/*
-+		 * Use the fwnode from the protocol device, e.g. cros-ec-spi,
-+		 * so acpi_gpiochip_add() sees its ACPI companion. Clear it on
-+		 * unbind so platform_device_release() does not drop a parent
-+		 * reference or tear down a shared software node.
-+		 */
-+		device_set_node(dev, fwnode_handle_get(fwnode));
-+		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode,
-+					       dev);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	ngpios = cros_ec_gpio_ngpios(cros_ec);
- 	if (ngpios < 0) {
-@@ -180,6 +201,7 @@ static int cros_ec_gpio_probe(struct platform_device *pdev)
- 
- 	gc->ngpio = ngpios;
- 	gc->parent = dev;
-+	gc->fwnode = fwnode;
- 	ret = cros_ec_gpio_init_names(cros_ec, gc);
- 	if (ret)
- 		return ret;
-
--- 
-2.56.1.915.g69d5ec7298-goog
-
+Thanks,
+Charles

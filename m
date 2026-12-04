@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338046;
-	b=ORwiyoryBMgw2nKb5dPJJt97OYkjaq6wGu/DzB8Zvd9WeSTFYc5sMtPXv+ScPMEcLja+
-	 2nU3GV93bZohvA38fmjcN22OIur8Irnt2pNSUKP1qWgC4Si9sJpD8BLeUCLzujv/fFmoq
-	 SZiQkhSh7Y6datJyZVgfiNBfUX+p0YlOStdcRlXTksH+K7KlNKj7F8156+UlcEyr2aK6J
-	 zLWbIbUCirZw8mY393gUPa+dqS3QCFOUbU+0uJn5OLgPcvD2ShFZ3wsMC/7Hxw3rX4Uo9
-	 PVnruqXy9kSiNCfKA9TXS9fkBYvVrW8hqRw3B7G9FG8snkAEpQXv1iRC8C27QEVJgIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338046;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796344951;
+	b=wE2kf3INlO6q8PCe1TeGJROMoMyBPq5a+T/TKnR7mQcTMpnN6dEo1AtzsI5CsEdu9hmC
+	 0H9rNyID+kGpYrgpHbIYZzLBV402cZaA3qWT10OlZKu6SU/Vl1efV30+J/J0e5haUzfqX
+	 0vO0grAeYk14MbZ+Infp/sUzseLpjj56YphrJyqYI55vQOuDzBpkydnjDk7lWe2Rb6VKp
+	 qzQjpgYYZdXqSruKhiVDvNNMXGE0TRWBE4BzONIJHwrpztns/0UgIOwCpK51yQHdEaGcw
+	 IUoqNLwVOZS9PgEN+uUwtSqx2bpzRQBTsOiTZvyzi3vIEa1yZXxZR9ANtAniT+jaVug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=LYvCvtvpZJ5QnysVwpqLyrZ0PRmLnl9w/dkUUyD0p+M=;
-	b=wJBKhC9h0kOoxjcNfV/R6gqp2Sb+GQMtQS/r1podEZErTDGU7E4gFVXrNrkqrI2Lxcoc
-	 Wi5zfFZhUu/afLiH41wbIqqER4yrTrva/Q19Rp7eOb0xABu7Qh1alS1/HeygwbmmUFWPP
-	 m1F+dbs7eKTKXTVOc8ZLX8lb7P1ugiid8W2olTyOO/rzQzM6tAvYmW78D6KV1ppLCrNTX
-	 DzMZ/Lj8zJIDecWC03B00AxJq3vy5Tiowd8td96OgObfLfgeRQAiWBigCdl6MeD+ilPM4
-	 ZbI9MLHyawgK2EMsf16jNjh7/pu4slN1X3psFwTKp07v/93y1UCGxjdjZLFjFnzW5jg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eaf1UaXhJrasCex+YN9HvZvH3YpXpewDQLRhKLBgcAs=;
+	b=HNj14lgZF07CAvQndpOmc+cg6wdqY1ZyCUeSWctfUGSJ8XCmQl6PfyEM7ydPY5rUH+5X
+	 wdogkYngfxXPTPMC47fe/B+uN0sce6jZjEOY5lZ9cBGYajSScKgS2tQKelmEtg76iK4Sp
+	 igHZRPw3NP6NMU2yK8nl3lVjEdOklHmuzXwvEDmf6mOWC6S4JRGScTliRGm2XuA/ZvJN2
+	 M6Hv+D8X0LK2qtJL1qsAUayhSz9NjbDEEe1uYGV3zuHjqISn+urmzYmmXOG/39q/C0Y5a
+	 Tb22obX1EUBE3hc6PrHjlRORNIxY7z52Xuv/Vb7sWkVoNh5OvH1K/hodv98ZQquN5/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--mattedavis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ai/l/a1n";
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="V/iQw0ZL";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1740F606A322
-	for <chrome-platform@lists.linux.dev>; Thu,  3 Dec 2026 22:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1740F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B4C606A32C
+	for <chrome-platform@lists.linux.dev>; Fri,  4 Dec 2026 00:42:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B4C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--mattedavis.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ai/l/a1n
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso406616eec.1
-        for <chrome-platform@lists.linux.dev>; Thu, 03 Dec 2026 14:47:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V/iQw0ZL
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so3704535e9.1
+        for <chrome-platform@lists.linux.dev>; Thu, 03 Dec 2026 16:42:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796344950; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jW3LT61j0fdhO87/F0UJIPpcq069RLHd7Mg27AdpsmNpqZ2hFGB49xZJbU2bq2zVN0
+         YWalZKdBGsjNlWZRnZKiVaEXzctumI8LePIYY9RIU+xGgssPbpCjFK6P6TvwBB0fcmht
+         yQ9sRF696QcaIkZEa9s9SovdhP69Ax9UnxVMZVL1KK4osK3T/AmJ+1mV7wabTbDsdGNu
+         OK7hed+rg1NWjqnj+nw6WOvt8fxYtyCZ2cWSrRoiZgoBrewJwWLnuZBY3SE3Gwsrv0or
+         ocxWkdgJHRWxdXZ6gn7RTTvSfWyl+h28HJxmXca2yqXY5HsWiwX8PwtRKUIkHCtb/ffx
+         wLUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eaf1UaXhJrasCex+YN9HvZvH3YpXpewDQLRhKLBgcAs=;
+        fh=Sjn7YDjR3B/Fv1ZTrGHZ7qgxgRcX0sjz5CM20WDFHus=;
+        b=ALI5jf8nQdD/G1sY+bkJGsaI/RM4clyVch1UWLpZqtloxemGKr7gH6fr5TGIUxRt1a
+         271yfnxuI2O+0/OftA3PTXW/ZdSQ6HaDJG4ZczaNUdNhwcbslC1gVfS5WX/6QhT5zsLm
+         c8JFrYJCw3hSR7g6wkFZMD7FICV6Y4mntbI70a+68o0/KeSMNzM+nfhel82vSDBWWwau
+         WU8IT3DHl0SfBXkZa9bbKALjsfNXBi0SYiY6N404xYDMgT3EyhcfGLvBJIDCUNwaDp0J
+         No1eZSPQirQ92fZBMI46Ho4eyWu5AmkHUK5Tu3JjVmOSbK1xe3ql+dTIm77MOhQo/zEW
+         oong==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796338045; x=1796942845; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LYvCvtvpZJ5QnysVwpqLyrZ0PRmLnl9w/dkUUyD0p+M=;
-        b=ai/l/a1niSQ1tFVGXqtDNRP1wU9f2d4A0cBGW8ViixTr5anKufVmSRee5HOWFU/JVA
-         mfJs+qMoEibcVWfY/ghYNH2/wFUPgDo3udAVFe6AWn1FhjPX/feSR5El/d8WAlUe7G07
-         x2x0uhATzrRhkGaIqeSp37c82UQsfqodA7WwQfc417fMZqSAZW4MxrelCOEPr6nID2Us
-         hR/qco00ue/pVHCIMGQDSRrESI7+E4+MJXziOPrHZ8+2LOjXyXHyGP55lPvwR70ouYV1
-         jEHBmKht9J6XBVJpoJUSht/NIzjYSXcQj0vSaVW+2vf3bKOHqoE3pLyvwanhmvsso8UP
-         jnyw==
+        d=google.com; s=20260707; t=1796344950; x=1796949750; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eaf1UaXhJrasCex+YN9HvZvH3YpXpewDQLRhKLBgcAs=;
+        b=V/iQw0ZLuEEMQiQz8jGeNdRerL3E1v9kJogwK+gqDQToKQGkWF2lup8Ih+FH61Suej
+         awXbPRoeiiUX5XZMhBYoqd+lEEefq2DYPw9eVGdUwMSsT2UzARoH5k8/pyJHUxhowq3h
+         4nX4QKRNBwx2AtNLhoV97aQVYEMpMAdrrCypQ8v+zG9PmnXobKgK2cHKzGqMQ2nFKfOs
+         CjzYvNYmQO030qlS3ShL4D0Lwd++AIp2ibOpHiSBasAFdfZZSn22+7hihI6/SbKj8dw0
+         pHDKFmi8FzyrTJKy0crPqneAk5qw9szIAf/5MsyXK2+lLJ0V7Ky0/TotwoNKAe5u4/kY
+         XlAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796338045; x=1796942845;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1796344950; x=1796949750;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LYvCvtvpZJ5QnysVwpqLyrZ0PRmLnl9w/dkUUyD0p+M=;
-        b=XB7WsBx52WDijrzDlEo0xGdpYYOo6KBvm0aK6X4kS/R5nMhZEPHtbv38Uwkp96/4yh
-         WEJ4efuEwZM11Pez5iq6sGkg77PdQOlel0fu2ZYFPo0oPFVyixJYKfrMdfMORIUQNdnP
-         xcKNeXFbx/RRCOG+P2yJ/CegzfTzNwHRy36Mf1wrs0wGD070VfGIQ2pohb0NIaRi3bXW
-         TDBW8pCEvvUmxqAj5BwvdwpZJaKKVr9oC5whyaQJw7ARw1xwM1gAsE/oEGl3FXj72foS
-         6L5CEON5VHHCcL5lq7r19dRCJyvuNKtQaqLnOgm5YS59T6ez8Gj7SaXvKkmYZS94rRnA
-         6bjA==
-X-Forwarded-Encrypted: i=1; AL+hErE0Q6k67YJfvIyK31IyLcIiTnJ11ThGtCnVQQ2NIfa9lqbMQTZmxD24nffhwHfyH/aS9BdnxLiGvRg9HHBA0l0=@lists.linux.dev
-X-Gm-Message-State: APuU4Z85zw1w6Y/BR2hZpEsIldWARdyq4H98FrAlSAhs1jRYuQNA1LGp
-	gQ1r/BNKE7yaANTVL4Yl/PhV2FS+4MMQuiebGcCjffdCoiKUVf20ZXFObtBGrxYWVM6HoujkFMb
-	HNc39GDszX/2nh/mV94eZWA==
-X-Received: from dybvu13.prod.google.com ([2002:a05:7300:f80d:b0:387:48a0:a074])
- (user=mattedavis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:693c:2214:20b0:386:548e:e533 with SMTP id 5a478bee46e88-38752107004mr227193eec.18.1796338044890;
- Thu, 03 Dec 2026 14:47:24 -0800 (PST)
-Date: Thu,  3 Dec 2026 14:45:44 -0800
+        bh=eaf1UaXhJrasCex+YN9HvZvH3YpXpewDQLRhKLBgcAs=;
+        b=nv43DGtqlhDqfR1RvG6jlD5jDxhakRqmbAQk+s/Hac4ORvy+aIo2h4LB8UcuC1+WBu
+         3AmoKThaVT5xNOHUawGt1PpiCiH73j1qmaEMpzyRyNGV6VdxNrbwu+xT0ja1UNuXpiBu
+         J+ZtP3NpfkBGnoXy5mSe+zRYs11iXL7Gmgb6cvStoOO29MXnx2EdIuYWpXCvqXEBI+fb
+         Sc80jluBnUO8hRyy2beY5LEzCjdAN4rczCKCpFIR8ZRi0M6f2EFpSLhsHb2M072KQELy
+         2TvdfRWLk9aPfcK45YtrkN+keWCGSA4AS20YNrGn0paNSBOHXlubqJNqbx8HGwQbfqGo
+         /+Dw==
+X-Forwarded-Encrypted: i=1; AL+hErE9AA6CGy7QOvfK+NJtdfwROM0B354Kb2zfBjsr60qLIgOm0yF+pXfGhGR5Mt5gG6vmFDqpFK4CCP3sgwnaTlc=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/T55vot2a0rHu3ijMv+de3boo3+beJtndgx9IUJVAUEYaIXnUD
+	g2TkBSHYBPEMouCHAuPAUNYgRRvg95xU6+Io085e/BUv/KmGBG7fzfWDrA76DfNm9OtJfmU5BZt
+	wroY0bxW1z51OeyryrCOq/qWYG3jWOQxhKU88ebq4
+X-Gm-Gg: AZFdTZfRDAVrYYONiJeHM7SuTnA0dQ/NXR3omSMTpI19ibRdcItW1Bm/xLSqCuhAojP
+	3qZ3f4bv3QhM/ronNkqah1a4YgxvWKHxyQf37zS/KNwrw1RRCe4R8w3IaYtGZmL+RtpnJemiTJI
+	YFBAGeBfFrSx+UAgaAJlxozDa1eYFeRVxD/Kz8BF1JP2ZVZ4O9aQ5/9zEiIHcUxuPw5uznMBgX8
+	YtyUYXuSXUmGckJN7KM4vrFQlItz4ww5fKs3n+DY8rBfHu6VuuRDEbps1jVDaYGmRxcfog4dWDH
+	DrPGOHVh6DykkyjzvJsmRql92qK4flqj/AC9E4EMXuyfIqOMWExVGZziiNRiU3GY8qemGPTMOeH
+	KVmlJMp367roEv0uYIhdJlca+g3++RPxrpZzJDRhv9ZaA/78vNk7TqlUdndQMMq3/D0M=
+X-Received: by 2002:a05:600c:45c3:b0:49e:65f2:db64 with SMTP id
+ 5b1f17b1804b1-4bbeb851340mr6232835e9.5.1796344949201; Thu, 03 Dec 2026
+ 16:42:29 -0800 (PST)
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -75,44 +103,32 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203224544.3225503-1-mattedavis@google.com>
-Subject: [PATCH] usb: typec: ucsi: Defer cros_ec_ucsi probe until EC is registered
-From: Matt Davis <mattedavis@google.com>
-To: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, 
-	"=?UTF-8?q?=C5=81ukasz=20Bartosik?=" <ukaszb@chromium.org>, Jameson Thies <jthies@google.com>, 
+MIME-Version: 1.0
+References: <20261203224544.3225503-1-mattedavis@google.com>
+In-Reply-To: <20261203224544.3225503-1-mattedavis@google.com>
+From: Jameson Thies <jthies@google.com>
+Date: Thu, 3 Dec 2026 16:42:18 -0800
+X-Gm-Features: Aa3M54q2jHbq02ehiTKEPiEQR8wOEsQI4bEVvuWZ2e8vUBGrhOzIXqhVWLWQnLY
+Message-ID: <CAMFSARd+r=2B7pYqbe_wgH_52tPTGQ-kuko-xjcFHHR_tkeB=w@mail.gmail.com>
+Subject: Re: [PATCH] usb: typec: ucsi: Defer cros_ec_ucsi probe until EC is registered
+To: Matt Davis <mattedavis@google.com>
+Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, =?UTF-8?Q?=C5=81ukasz_Bartosik?= <ukaszb@chromium.org>, 
 	Andrei Kuchynski <akuchynski@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Benson Leung <bleung@chromium.org>
-Cc: Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
-	linux-usb@vger.kernel.org, Matt Davis <mattedavis@google.com>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Benson Leung <bleung@chromium.org>, 
+	Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
+	linux-usb@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When bound via OF or ACPI, cros_ec_ucsi can probe before the parent EC
-driver sets drvdata or finishes cros_ec_register(). Defer probe until
-the parent EC device is registered instead of failing with -ENODEV.
+On Thu, Dec 3, 2026 at 2:47=E2=80=AFPM Matt Davis <mattedavis@google.com> w=
+rote:
+>
+> When bound via OF or ACPI, cros_ec_ucsi can probe before the parent EC
+> driver sets drvdata or finishes cros_ec_register(). Defer probe until
+> the parent EC device is registered instead of failing with -ENODEV.
+>
+> Fixes: 40b17a345d3f ("usb: typec: cros_ec_ucsi: Load driver from OF and A=
+CPI definitions")
+> Signed-off-by: Matt Davis <mattedavis@google.com>
 
-Fixes: 40b17a345d3f ("usb: typec: cros_ec_ucsi: Load driver from OF and ACPI definitions")
-Signed-off-by: Matt Davis <mattedavis@google.com>
----
- drivers/usb/typec/ucsi/cros_ec_ucsi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/cros_ec_ucsi.c b/drivers/usb/typec/ucsi/cros_ec_ucsi.c
-index 1a052524ed83..1e7bd832ad39 100644
---- a/drivers/usb/typec/ucsi/cros_ec_ucsi.c
-+++ b/drivers/usb/typec/ucsi/cros_ec_ucsi.c
-@@ -277,8 +277,8 @@ static int cros_ucsi_probe(struct platform_device *pdev)
- 	else
- 		udata->ec = ((struct cros_ec_dev *)dev_get_drvdata(dev->parent))->ec_dev;
- 
--	if (!udata->ec)
--		return dev_err_probe(dev, -ENODEV, "couldn't find parent EC device\n");
-+	if (!udata->ec || !cros_ec_device_registered(udata->ec))
-+		return dev_err_probe(dev, -EPROBE_DEFER, "couldn't find parent EC device\n");
- 
- 	platform_set_drvdata(pdev, udata);
- 
--- 
-2.56.1.915.g69d5ec7298-goog
-
+Reviewed-by: Jameson Thies <jthies@google.com>

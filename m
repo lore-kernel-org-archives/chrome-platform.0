@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358098;
-	b=soniF5NcZR1nKoYQxVHpwmryRd8XQFKGjOGE4Sx0f2mBS7itDkMRmy12hn+rPIGjyC8z
-	 Dr+7vB4VhKmKtmtLLac6Dq7d5oHzW3n9TgmAACTlrJvmaYMpzoxl+HSgZe4etlsL0bPs6
-	 yOrRnOFoUmH9V+saMbrzProj+sORXoY8/72Oh0csBrTvf3+KK3IA0BgsSRlkphnsBCNku
-	 tRJygTH9DRQMeQpUmREPTAswEeorV0HEmpDHq5ENBnCAFluV8vpeeAsQ+ImcDDBixJPKi
-	 5jSi/l0IOpkyd1KnxKU1QkQ6BLFlB0V3PiaBkOpbEPJ2TWvp0P062nS7LI9p8zq9Jdg==
+	t=1796358102;
+	b=byaJp4dArmPhTxN0g1t6PBDCJsDt2QwqrgXdB3mRMbh9ox6TtDjx/FmSw4mXT12cEMz8
+	 dv3jA/+0HLGzRdYN5Ic3wJmz9B3mJ1tTxYkXzBTMX5L8Bh/VSUUBVE7YX1pr93ol+KshU
+	 ODjSn6yZVqr0feOcdc7uAusDAjSUyZcOceCikuiHQK3zHoTc9ff456t5UTcMUfGu0L7Mi
+	 Ak7TAP8wcmD6E65eTwCdi3LJ4/ujcLo8KRVIBdgBMDdfTR7gXhNzy2RunA8lqbfpzLqkG
+	 5tT+qm4PIy8GxHV1XCPtjeRzppU5nAj328PTEjT4s0zH8leRHLTPNQSsBdzbveJqFvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358098;
-	h=DMARC-Filter:DKIM-Signature:From:References:Content-Type:Subject:
-	 Mime-Version:Content-Transfer-Encoding:In-Reply-To:X-Original-From:
-	 X-Mailer:To:Cc:Date:Message-Id:Received:X-Lms-Return-Path;
-	bh=rQ3+wNJXyIjJehAQj8kqC0Lr0zVnDuJnR9iDbyUmLZw=;
-	b=YDYYI2xwRP9hyIr5ah4WdXGTk0u16rixTAi7PlVLrvGop6zGPWa8EmIcS9nPs/CcEb0a
-	 LTwBrSo92lxOSGi5+NXag5/tzZstbkCzC4gqAbV5vOr3xJaEdD/Fmgaxx9VTmFTNjz7vk
-	 0pYXFNmyXaqzyV06hF6CwQDqBA0PKUHn0w0TXEEbUPw7rGzJMCwukB6N35nJVyNW36GQp
-	 FZNEvKVVayi1T524LsXW/sf1j8GZC9LF+De22xpCfqejXk8eED+KH10WEGFQz1QtuIfib
-	 3tQJ1rCSwH6ILSo9tECgXlq5q3LVhXp+lePgo0wCrrJirVREgpHcLmWUvy+rwp/ci2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358102;
+	h=DMARC-Filter:DKIM-Signature:Cc:X-Mailer:References:Content-Type:To:
+	 From:Subject:Date:Content-Transfer-Encoding:Mime-Version:Received:
+	 X-Original-From:Message-Id:X-Lms-Return-Path:In-Reply-To;
+	bh=D1gQBL25dFSV+ASGA4UzZTXSCoOFWNj1U2zsQ4BDgSE=;
+	b=TForvltfZXd8GUnuf4yBSAtPonap+DhiBFWe6WhnEhx/V9MWYi3mPjaEwwBrVBiyWXcL
+	 /6WJ9wIMxwg0Fbt7a1WDMPY0bPsnoHt2m1Q0osOz9W4S1o1lYUfGIzlbiftRykLYCTxE3
+	 Ig6RDyGsupqdVxiMK3H/c9F2E7W2TGa1BhMxo2LPLHMyD3hwQ4VZK2DjMHI/aKCtabLBA
+	 OVd1/Lv9mV/tvavL9lNki0zdnuuZI6Ge9s93cEAbMR+Xp3MfMNWWeRJf2bGF+kG1muaFq
+	 5DhUOivZM2QdKwLQB3I5yxPu4NFg5tJcWik8v4PaYkqTPiOsYrkh2pTHsHdOREUJWyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=deepcomputing.io;
 	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=lFzy+Cp9;
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=r70VRAMQ;
 	arc=none smtp.remote-ip=209.127.231.37
 Received: from va-2-37.ptr.blmpb.com (va-2-37.ptr.blmpb.com [209.127.231.37])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2F6606A333
-	for <chrome-platform@lists.linux.dev>; Fri,  4 Dec 2026 04:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2F6606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA2F606A696
+	for <chrome-platform@lists.linux.dev>; Fri,  4 Dec 2026 04:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA2F606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=lFzy+Cp9
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=r70VRAMQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358090;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358096;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=rQ3+wNJXyIjJehAQj8kqC0Lr0zVnDuJnR9iDbyUmLZw=;
- b=lFzy+Cp9SuxwpNmZyp/vojRTtzvmCx2IeuqFPXO/RpP7eDkUFRtuc2fSHaODvJSRH73nKI
- S2X1A4baWP9n9DzRwygVWASRIDk5Vk4RKguuub3vgKd1LA8Uoz+v8DKzpDiCY7CY1U1YmM
- vHja5H3UgglyVbp4eHoe8lgfDa8dm6eQ9/RpF8492fEM0mMkCneqwOWfovkuGVbXi4HPb4
- 2OpHMPLdWcJXixfDViEMVcdQcH2Vtk1n9mb+lCdCE0Tpie51MUEOQkQqwOk8GEoktMEHGB
- oBjgDqu/0hAFetRtHlb6yIGWUr90gBHhlSLAQIZ+MrtYNu64WndpQdFbtsmuIQ==
-From: "Wang Yang" <yang.wang@deepcomputing.io>
+ bh=D1gQBL25dFSV+ASGA4UzZTXSCoOFWNj1U2zsQ4BDgSE=;
+ b=r70VRAMQue2zibLK9jKSG0nnON1MDuIen2S8oxWEjzJDsBejgMfwAn77edxHmSLjXNcsnp
+ gqmsrsyvC/tpSNEe6f901yDk30mhYCmni+vqRYijlRix/LWct4SqjANRkaQQqkN54Z0VOr
+ DnTa8xkDiEkZNnvCU53CG/SexHCQx/ZweGXTnTSOMnfMFuTcwGI3B5cDy4tR8w0ff460NL
+ DlMLGpemrB0H+HbhL1qWi3f3dxZGxjNon91pMkUXmX/RmXWgO4ubRGFUh9X1SGdYQLkgvE
+ kf5GEy0FTxgTd7adirFjL+MFPFzjuN8ejt9mFIdeGoFpy5WdoVlXHMNo+A0olA==
+Cc: "Benson Leung" <bleung@chromium.org>, 
+	"Tzung-Bi Shih" <tzungbi@kernel.org>, <chrome-platform@lists.linux.dev>
+X-Mailer: git-send-email 2.43.0
 References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
 Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v2 05/13] dt-bindings: embedded-controller: Add SpacemiT K3 EC window
+To: <linux-kernel@vger.kernel.org>
+From: "Wang Yang" <yang.wang@deepcomputing.io>
+Subject: [PATCH v2 08/13] platform/chrome: Allow ChromeOS platform support on RISC-V
+Date: Fri,  4 Dec 2026 12:21:06 +0800
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -56,118 +62,34 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:33 +0800
 X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
-X-Mailer: git-send-email 2.43.0
-To: <linux-kernel@vger.kernel.org>
-Cc: "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, 
-	"Benson Leung" <bleung@chromium.org>, 
-	"Guenter Roeck" <groeck@chromium.org>, "Yixun Lan" <dlan@kernel.org>, 
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
-	<devicetree@vger.kernel.org>, <chrome-platform@lists.linux.dev>, 
-	<linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>
-Date: Fri,  4 Dec 2026 12:21:03 +0800
-Message-Id: <20261204042112.2985112-6-yang.wang@deepcomputing.io>
-Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:28 +0800
-X-Lms-Return-Path: <lba+26b123fc8+ea7065+lists.linux.dev+yang.wang@deepcomputing.io>
+Message-Id: <20261204042112.2985112-9-yang.wang@deepcomputing.io>
+X-Lms-Return-Path: <lba+26b123fce+50c6f0+lists.linux.dev+yang.wang@deepcomputing.io>
+In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
 
-Describe the K3 non-linear peripheral window before the controller
-binding references it. Reuse the existing keyboard and I2C tunnel
-schemas. Keep the Google EC binding unchanged.
+Allow RISC-V boards to enable ChromeOS EC and its child drivers
+without selecting COMPILE_TEST.
 
 Prepared with OpenAI Codex assistance.
 
 Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
 ---
- .../spacemit,k3-cros-ec.yaml                  | 77 +++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/embedded-controller/spacemit,k3-cros-ec.yaml
+ drivers/platform/chrome/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/embedded-controller/spacemit,k3-cros-ec.yaml b/Documentation/devicetree/bindings/embedded-controller/spacemit,k3-cros-ec.yaml
-new file mode 100644
-index 000000000000..fa9343e3ebf7
---- /dev/null
-+++ b/Documentation/devicetree/bindings/embedded-controller/spacemit,k3-cros-ec.yaml
-@@ -0,0 +1,77 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/embedded-controller/spacemit,k3-cros-ec.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: ChromeOS EC on the SpacemiT K3 peripheral window
-+
-+maintainers:
-+  - Wang Yang <yang.wang@deepcomputing.io>
-+
-+description: |
-+  The embedded controller implements ChromeOS EC host commands through the
-+  memory-mapped peripheral window of the SpacemiT K3 eSPI controller. The
-+  window uses a non-linear LPC register layout. Offset 0x00 provides host
-+  command writes and status reads; offset 0x01 provides host data/results.
-+  Protocol v2 arguments and parameters are at 0x10 and 0x18, protocol v3
-+  packets at 0x100, and the EC memory map at 0x200. This programming interface
-+  is distinct from an EC connected to an ordinary SPI controller. Child
-+  functions use the common ChromeOS EC host-command interface. Devices on
-+  an EC-controlled I2C bus are described below an I2C tunnel child.
-+
-+properties:
-+  compatible:
-+    const: spacemit,k3-cros-ec
-+
-+  reg:
-+    maxItems: 1
-+    description: EC peripheral memory window, at least 0x300 bytes.
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  wakeup-source: true
-+
-+  keyboard-controller:
-+    $ref: /schemas/input/google,cros-ec-keyb.yaml#
-+
-+patternProperties:
-+  "^i2c-tunnel[0-9]*$":
-+    type: object
-+    $ref: /schemas/i2c/google,cros-ec-i2c-tunnel.yaml#
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    bus {
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+
-+        ec@0 {
-+            compatible = "spacemit,k3-cros-ec";
-+            reg = <0x0 0x1000>;
-+            interrupt-parent = <&gpio>;
-+            interrupts = <1 11 IRQ_TYPE_EDGE_RISING>;
-+
-+            i2c-tunnel {
-+                compatible = "google,cros-ec-i2c-tunnel";
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+                google,remote-bus = <4>;
-+
-+                battery@b {
-+                    compatible = "sbs,sbs-battery";
-+                    reg = <0xb>;
-+                };
-+            };
-+        };
-+    };
+diff --git a/drivers/platform/chrome/Kconfig b/drivers/platform/chrome/Kconfig
+index 2c11eb4ec95d..2e4fec3820f5 100644
+--- a/drivers/platform/chrome/Kconfig
++++ b/drivers/platform/chrome/Kconfig
+@@ -5,7 +5,7 @@
+ 
+ menuconfig CHROME_PLATFORMS
+ 	bool "Platform support for Chrome hardware"
+-	depends on X86 || ARM || ARM64 || COMPILE_TEST
++	depends on X86 || ARM || ARM64 || RISCV || COMPILE_TEST
+ 	depends on !CPU_BIG_ENDIAN || COMPILE_TEST
+ 	help
+ 	  Say Y here to get to see options for platform support for
 -- 
 2.43.0

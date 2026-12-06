@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796512898;
-	b=SSPTNfHSw43ZaUet6Wnf/KK68FxhQCismnGzT3igpBUp4i+1/x4WuxyUc69QeeUtGFth
-	 LZoXI1oc6Lp2yWjaJKDPwbTjpF3ajocmggFQ24YSXZz/NzchhjEI0vN6oqud5BD+1qLJn
-	 msktMgCO5WaIdkDmQFLBFxKmhFQFlCUJPm3z4EPJzdgiprBEJdOCIi9m50o+qfyP2vklr
-	 rE+geJw/53wtjO90zAmWCC6/cOKPWUSJqwrwqO7tGLL7SWCdGBf9NkqdKlHTehHtBW42/
-	 v1fVEznoi0DjC5TYY36FLZtVWeq7BdHI5G8pajT8reM/0Eq7ZiJIsXpFdLOqsxAWQhg==
+	t=1796577632;
+	b=WKlfCFF3cy92G3UA07h+hTePCXudENqMYSz8Tfi1DJ/y2zzcHORhSqap0yI6KtTDqECz
+	 zmLjqnKSWynzmBQbtrsaHla9wy1Zz9uEtnWk2S7vcylndDhJd8PwU0NdSXA9pX3vAAKrb
+	 QSl0EvbPCT6vuA4MdYfCpsyTqoOovAtwgYe/ReWgy5IH21Kc0pjg8F9963pnPvWNEZQN6
+	 tOuMc0N0jJNUs0ctqKgwSHGozk2OSAQlEwrZtxBIRXGvQyMg4/EcRKRNzr7iA/gy/tDxD
+	 3/M3UbRPcqvPJV0hB1bZ6r/L0uR7oxJXFuVUwnEfnZAzBPQgj04m/dA1Wa1Jn84M2Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796512898;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6NxvjbUfastBM5I/5KoZSW8HsGXWRLElv66CMeZV1hc=;
-	b=hHg/nc4XXmHVvpjKvs5M/xF3qLjmp5StJu43ww88F+0ng1m750q0T86QMqrbvdM6q47u
-	 LW5FpJWZLnsXSZy6hlpySKr/9eumzsG0pji2cbF+BM/2o4bziEcy9PEL3/rPIV5HBOaQ4
-	 t+y7OC5OuoQB67Vtbyi7a9Vw5gX4aozZBqEk74shTARr0Es48m3ShJ2ZfUHWZx0nOBf5O
-	 IR4LdYzxfjL2pPPWHuVkuuyJ0Cl8Q6dANGigFDwckuwPcGZ42ZIvwnZtgQGBNub1HqEhh
-	 xXiLoTyKqzRHs3iuIPeAuWm2m0AeIdY/nIEFf8tGof6zrpYe94cW2zxVKoNhgwdeZdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+2ViDHpYKBP8FM0iUo3YUuGbPEzBbP7sxxnkhYpR46k=;
+	b=H63lRhCz7yVgly+1tUOgsDsEQHnmIAR3xwGlNJKCbN7IqommgrKiSa5OuPoAbYaUbQRY
+	 TshbUIEaE1GNC8hP/Y5m8Pw0t8cay9Vse8KPDbhTxQDne+ylzVDmnLsJS7NOuXPguEI7j
+	 tji67Nj6ljxy3miNsAcYVWZuQC7/9ZrrzbgjaBJDhQXpRiwE/TkgdtZvCyEkffEK+3Wdt
+	 Lx7GfHdLiKkPxv3lVB7FbliRcUkhG6YuOELAptXSK8pWVe4jnjszsmcjtF6AKfpJMWgRU
+	 ZJdHNy4D/mfCLamjBMUmeAC/xBnugQlWTrdvBiE/O/s/3sVWIEv01KxeB8RhpZ4mcmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEGIa1Vi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M6kDUynC;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942EA606A31F;
-	Sat,  5 Dec 2026 23:21:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE36606A326
+	for <chrome-platform@lists.linux.dev>; Sun,  6 Dec 2026 17:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE36606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEGIa1Vi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5851F00936;
-	Sat,  5 Dec 2026 23:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796512898;
-	bh=6NxvjbUfastBM5I/5KoZSW8HsGXWRLElv66CMeZV1hc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fEGIa1ViQ6YYLPOs6+sQmf19U3oxLatXt940Oj/1UJ7kHeRC9LqgHQlCF5stqLeHP
-	 YsOVJu5DbYBwfkDn0SyoQ7pVaMswoZSCEnQUE1DsEW/MMfxrH+JLupNi53nJDcGXlc
-	 usbJnZTRcXpa0qbWscexWGSIL+YsPqZFpqvQraw+7BmbG38ETxeJ2UFvTtgN80X8p3
-	 PUgZiktuZF2B0rwOVsYFqMGpLk3u9g8BgGiFOSHQkND1cfBm9dirkLRSRUkJWEz4or
-	 p+a+/knZt2allVMTSMEhHtC9xyMCjPVc2Z9fEkjHPTfe9RwVY+/ZoPe+zqUGx++zYa
-	 mrj9KY9NMsiqw==
-Date: Sat, 5 Dec 2026 23:21:30 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, Guenter
- Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>,
- mwojtas@google.com, linux-iio@vger.kernel.org,
- chrome-platform@lists.linux.dev, mfd@lists.linux.dev,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, Tzung-Bi Shih
- <tzungbi@kernel.org>
-Subject: Re: [PATCH v3 0/2] Introduce cros_ec power monitoring
-Message-ID: <20261205232130.64a8889e@jic23-hlaptop>
-In-Reply-To: <20261130201635.3600292-1-dbalint@google.com>
-References: <20261130201635.3600292-1-dbalint@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M6kDUynC
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-387504b29bfso8013061eec.1
+        for <chrome-platform@lists.linux.dev>; Sun, 06 Dec 2026 09:20:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796577631; x=1797182431; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+2ViDHpYKBP8FM0iUo3YUuGbPEzBbP7sxxnkhYpR46k=;
+        b=M6kDUynCjarukkSv4yRTFm6LZ3O9xU4FCoHSoqxfd+SBLD746S3Ck2fY54LsKu3OIH
+         QmsF4jPY8wZvKW3O+Jk+wHDtk6cNdT0D23cWbrhuqEatO2zVru5PQqyowkCc/Gh5gJ9U
+         eI9ix1IJdQy94OFiIZL+CdqTE3P/foE6cU+MI3cQsVMSlMoB983nzTrV8M/jtgdLbTeK
+         U172BKV2gPp/T1wvFQ/mjKiY5Fm8/mRwoJBlLUBTYfWEu2QkKqEps8lmkjXqD1t9ffpe
+         P5WDXuOfxW8qhfhuwRvKwF9s2VX+4qVHaRYiFsGZSk/KFHPtwW8KpaBOJnwHVsnpujV0
+         R/Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796577631; x=1797182431;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+2ViDHpYKBP8FM0iUo3YUuGbPEzBbP7sxxnkhYpR46k=;
+        b=Z0yUyHhJIkMcimEz15gFDtk4fxJHxcGSFw7GPZPhB/BFIjUaFwI9H0gCTOZxk3cIGF
+         bE9Y57EPCjjQ2x1MlBo23pGp4k5OZIv1pXBdLmrEk7b6Z8rVFb06AD5ODadtet22n4D+
+         ZmUSyfPj2M46ogDH4edNAVTbyORK3Co73anDurUUBcWdobgDj6AKJeY5V3osa6JtM2/0
+         leRBAf8pwxD7IYGEfWqC3lGUqDiEuY1T5cT9W203uvnh4vkwtGEMvNMEZGrsFoG4d9k8
+         lDd6ohgOivIrW3Xnk4cNSvIJCnjcf0sTxq6ZZGUPG/OfnCNCtDSFDx/umrlJtl41fsLY
+         DMYA==
+X-Forwarded-Encrypted: i=1; AL+hErGYXTaqoS4W8tOQkgTU1Hd5YaG1jzs4iab4k6UYcbsvZ0cMPJfv1TN53t4ks0IX6p7JPAmuMbTsPQ29MOCApp4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHRmYsULJj8UjJ4knegifUgCrlwjS7qB4b+i67RaEfO6ArrAtho
+	T2q8xwegwtMy3vR7Zp9zV4f54sBW+7CTx8z5VuJvisAPWMcOziPhq4UtEu38yUJr0smGHa2CpqV
+	blcCO19R7AQ==
+X-Received: from dybmt11.prod.google.com ([2002:a05:7300:d58b:b0:378:1191:3e95])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:3697:b0:387:3032:8cfe
+ with SMTP id 5a478bee46e88-38752153c3fmr8200195eec.25.1796577630686; Sun, 06
+ Dec 2026 09:20:30 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:20:28 -0800
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -62,230 +75,70 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261206172028.3905272-1-irogers@google.com>
+Subject: [PATCH] platform/chrome: cros_ec_chardev: Set .owner = THIS_MODULE in chardev_fops
+From: Ian Rogers <irogers@google.com>
+To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 30 Nov 2026 20:16:33 +0000
-Daniel Balint <dbalint@google.com> wrote:
+cros_ec_chardev_probe() registers a miscdevice using chardev_fops. When
+userspace opens the device, misc_open() calls fops_get(iter->fops),
+which executes try_module_get(fops->owner) to pin the owning module for
+the lifetime of the open file descriptor.
 
-> This series adds the ChromeOS EC On-Device Power Monitoring
-> (cros_ec_pwrmon) driver to read onboard power-monitoring ADCs, such as
-> PAC194x, wired through the embedded controller (EC).
+Because chardev_fops omits .owner, try_module_get(NULL) silently
+succeeds without taking a module reference. Although
+cros_ec_chardev_remove() deregisters the miscdevice and uses kref plus
+ec_dev_sem to drain open file descriptors across device unbind, nothing
+prevents rmmod cros_ec_chardev (CONFIG_CROS_EC_CHARDEV=m) from unloading
+the module while descriptors are still open, causing subsequent read(),
+poll(), ioctl(), or release() calls to execute freed module text.
 
-This looks good to me, but I'm going to let it sit a while longer
-in case any of the cros_ec related folk have time to take a look.
+Set .owner = THIS_MODULE in chardev_fops so misc_open() pins
+cros_ec_chardev.ko while any file descriptor remains open.
 
-Added Tzung-Bi who has been reviewing some stuff for the
-iio/common/cros_ec_sensors/ folder recently and may want to take
-a look at this.
+Fixes: eda2e30c6684 ("mfd / platform: cros_ec: Miscellaneous character device to talk with the EC")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Context:
+  Following the Linux Plumbers Conference discussion [1], the __must_init
+  attribute (wrapping Clang's require_explicit_initialization) has been
+  queued in driver-core-next for v7.5-rc1 (commit b8a53320a885 ("Compiler
+  Attributes: Add __must_init macro"), alongside its initial user on
+  struct kobj_type::release). This bug was found while auditing .owner
+  fields across kernel registration structures and miscdevice/chrdev
+  file_operations ahead of follow-up __must_init work after v7.5-rc1.
 
+  [1] https://lpc.events/event/20/contributions/2392/
 
-Thanks,
+Notes:
+  An AI coding assistant helped scan call sites, verify Kconfig tristate
+  eligibility and Fixes commits, and draft the changelog. Build-tested
+  as a module with LLVM=1 (x86_64 allmodconfig) and checked with
+  scripts/checkpatch.pl --strict; not runtime-tested on hardware.
 
-Jonathan
+ drivers/platform/chrome/cros_ec_chardev.c | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/drivers/platform/chrome/cros_ec_chardev.c b/drivers/platform/chrome/cros_ec_chardev.c
+index 18763947aaa7..87b2f693f4c9 100644
+--- a/drivers/platform/chrome/cros_ec_chardev.c
++++ b/drivers/platform/chrome/cros_ec_chardev.c
+@@ -412,6 +412,7 @@ static long cros_ec_chardev_ioctl(struct file *filp, unsigned int cmd,
+ }
+ 
+ static const struct file_operations chardev_fops = {
++	.owner		= THIS_MODULE,
+ 	.open		= cros_ec_chardev_open,
+ 	.poll		= cros_ec_chardev_poll,
+ 	.read		= cros_ec_chardev_read,
 
-> 
-> Several ChromeOS platforms are equipped with onboard ADCs connected to
-> the EC via I2C. The driver interfaces with the EC via the existing
-> EC_CMD_PWRMON host command API and EC_MKBP_EVENT_PWRMON events to manage
-> ADC accumulation and expose per-rail accumulated energy through IIO
-> energy channels and a triggered buffer. The driver is only loaded when
-> EC_FEATURE_PWRMON is advertised by the EC.
-> 
-> This is a borderline case between IIO and hwmon. IIO is used rather than
-> hwmon [1] because userspace queries all rails (up to 64) together as a
-> coherent frame -- for example, to compare per-rail drain contributions
-> across device-state transitions (such as screen on/off triggering a
-> snapshot) and to correlate fine-grained ODPM frames with other
-> timestamped system diagnostics for off-device per-process, per-rail
-> energy attribution, where relative deltas across channels are as
-> important as absolute values. Since a single EC latch and MKBP delivery
-> takes non-trivial bus time, latching per sysfs read across 64 files
-> would introduce significant inter-channel skid and redundant EC work.
-> While driver-side caching in hwmon could avoid per-read latching, hwmon
-> has neither an on-demand trigger ABI to force a fresh latch nor a
-> timestamp ABI to report the actual latch time (or expose whether a read
-> hit cached data or crossed a mid-sweep cache expiry), making IIO's
-> explicit trigger, latch timestamp, and single buffer read a cleaner fit.
-> 
-> Reference to detailed v1 discussion:
-> [1] https://lore.kernel.org/linux-iio/20261120091022.1459658-1-dbalint@google.com/
-> 
-> Changes in v3:
-> - Used IIO_DECLARE_BUFFER_WITH_TS() for the scan buffer in
->   struct cros_ec_pwrmon_state.
-> - Replaced scoped_guard() with guard() in cros_ec_pwrmon_notify().
-> - Switched devm_kcalloc() allocations to devm_kzalloc_objs().
-> - Re-initialized struct ec_params_pwrmon and initialized
->   struct iio_chan_spec entries with compound literals in probe().
-> 
-> Changes in v2:
-> - Dropped v1 patch 1/3 ("platform/chrome: cros_ec: fix alignment of
->   ec_params_pwrmon"), already applied to chrome-platform/for-next
->   (346739bcdf65).
-> - Replaced custom multi-value energy_value sysfs attribute and its ABI
->   doc with standard buffer-only IIO_ENERGY channels (.read_label, scale)
->   and an IIO triggered buffer with IIO_CHAN_SOFT_TIMESTAMP
->   (CLOCK_BOOTTIME); selected IIO_BUFFER and IIO_TRIGGERED_BUFFER in
->   Kconfig.
-> - Replaced wait_queue_head_t with struct completion.
-> - Grouped per-channel state into struct cros_ec_pwrmon_chan, and used
->   aligned_u64 scan buffer.
-> - Switched EC host commands from legacy cros_ec_cmd_xfer_status() to
->   cros_ec_cmd(), which manages msg buffers and cleanup automatically.
-> - Dropped redundant st->ec and st->msg fields, used local params/resp
->   variables instead of casts.
-> - Added an event_size check in the MKBP notifier.
-> - Fixed signed/unsigned energy integration and channel counting for
->   duplicate/out-of-range MKBP events; returned -EINVAL for missing
->   channel labels.
-> - Switched probe error paths to dev_err_probe(), clamped channel count
->   with min(), hardcoded indio_dev->name to "cros-ec-pwrmon", switched to
->   devm_blocking_notifier_chain_register(), dropped direct
->   <linux/mod_devicetable.h> include, and used named initializer with
->   "{ }" sentinel in cros_ec_pwrmon_id[].
-> - Capitalized "Load" in the mfd patch subject.
-> 
-> Daniel Balint (2):
->   iio: adc: add cros_ec_pwrmon driver
->   mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-> 
->  MAINTAINERS                      |   7 +
->  drivers/iio/adc/Kconfig          |  13 ++
->  drivers/iio/adc/Makefile         |   1 +
->  drivers/iio/adc/cros_ec_pwrmon.c | 377 +++++++++++++++++++++++++++++++
->  drivers/mfd/cros_ec_dev.c        |   9 +
->  5 files changed, 407 insertions(+)
->  create mode 100644 drivers/iio/adc/cros_ec_pwrmon.c
-> 
-> Interdiff against v2:
-> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
-> index 685a713dfee2..a477b1790394 100644
-> --- a/drivers/iio/adc/cros_ec_pwrmon.c
-> +++ b/drivers/iio/adc/cros_ec_pwrmon.c
-> @@ -53,8 +53,7 @@ struct cros_ec_pwrmon_state {
->  	unsigned int results_received;
->  	bool collecting;
->  	u64 last_time_ms;
-> -	/* Buffer for enabled channel energies plus 64-bit soft timestamp */
-> -	aligned_u64 scan[PWRMON_MAX_CHANNELS + 1];
-> +	IIO_DECLARE_BUFFER_WITH_TS(u64, scan, PWRMON_MAX_CHANNELS);
->  };
->  
->  /*
-> @@ -79,17 +78,17 @@ static int cros_ec_pwrmon_notify(struct notifier_block *nb,
->  	ch = cros_ec->event_data.data.pwrmon_data.channel_id;
->  	val = get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
->  
-> -	scoped_guard(spinlock, &st->event_lock) {
-> -		if (!st->collecting)
-> -			return NOTIFY_OK;
-> -
-> -		if (ch < st->num_channels && !st->chans[ch].valid) {
-> -			st->chans[ch].latched_power = val;
-> -			st->chans[ch].valid = true;
-> -			st->results_received++;
-> -			if (st->results_received == st->num_channels)
-> -				complete(&st->comp);
-> -		}
-> +	guard(spinlock)(&st->event_lock);
-> +
-> +	if (!st->collecting)
-> +		return NOTIFY_OK;
-> +
-> +	if (ch < st->num_channels && !st->chans[ch].valid) {
-> +		st->chans[ch].latched_power = val;
-> +		st->chans[ch].valid = true;
-> +		st->results_received++;
-> +		if (st->results_received == st->num_channels)
-> +			complete(&st->comp);
->  	}
->  
->  	return NOTIFY_OK;
-> @@ -242,7 +241,7 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
->  	struct device *dev = &pdev->dev;
->  	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
->  	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
-> -	struct ec_params_pwrmon params = {};
-> +	struct ec_params_pwrmon params;
->  	struct ec_response_pwrmon resp;
->  	struct cros_ec_pwrmon_state *st;
->  	struct iio_chan_spec *iio_chans;
-> @@ -265,7 +264,9 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
->  		return ret;
->  
->  	/* Start power accumulators */
-> -	params.cmd = EC_PWRMON_START;
-> +	params = (struct ec_params_pwrmon) {
-> +		.cmd = EC_PWRMON_START,
-> +	};
->  	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
->  			  &params, sizeof(params), NULL, 0);
->  	if (ret < 0)
-> @@ -277,7 +278,9 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
->  		return ret;
->  
->  	/* Get Channel Count */
-> -	params.cmd = EC_PWRMON_GET_CHANNEL_COUNT;
-> +	params = (struct ec_params_pwrmon) {
-> +		.cmd = EC_PWRMON_GET_CHANNEL_COUNT,
-> +	};
->  	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
->  			  &params, sizeof(params), &resp, sizeof(resp));
->  	if (ret < 0)
-> @@ -287,30 +290,34 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
->  	if (!st->num_channels)
->  		return dev_err_probe(dev, -ENODEV, "No power monitor channels\n");
->  
-> -	st->chans = devm_kcalloc(dev, st->num_channels, sizeof(*st->chans),
-> -				 GFP_KERNEL);
-> +	st->chans = devm_kzalloc_objs(dev, *st->chans, st->num_channels);
->  	if (!st->chans)
->  		return -ENOMEM;
->  
-> -	iio_chans = devm_kcalloc(dev, st->num_channels + 1, sizeof(*iio_chans),
-> -				 GFP_KERNEL);
-> +	iio_chans = devm_kzalloc_objs(dev, *iio_chans, st->num_channels + 1);
->  	if (!iio_chans)
->  		return -ENOMEM;
->  
->  	/* Get Dump Info (Names) */
->  	for (unsigned int i = 0; i < st->num_channels; i++) {
-> -		iio_chans[i].type = IIO_ENERGY;
-> -		iio_chans[i].indexed = 1;
-> -		iio_chans[i].channel = i;
-> -		iio_chans[i].info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE);
-> -		iio_chans[i].scan_index = i;
-> -		iio_chans[i].scan_type.sign = 'u';
-> -		iio_chans[i].scan_type.realbits = 64;
-> -		iio_chans[i].scan_type.storagebits = 64;
-> -		iio_chans[i].scan_type.endianness = IIO_CPU;
-> -
-> -		params.cmd = EC_PWRMON_DUMP_INFO;
-> -		params.channel_id = i;
-> +		iio_chans[i] = (struct iio_chan_spec) {
-> +			.type = IIO_ENERGY,
-> +			.indexed = 1,
-> +			.channel = i,
-> +			.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),
-> +			.scan_index = i,
-> +			.scan_type = {
-> +				.sign = 'u',
-> +				.realbits = 64,
-> +				.storagebits = 64,
-> +				.endianness = IIO_CPU,
-> +			},
-> +		};
-> +
-> +		params = (struct ec_params_pwrmon) {
-> +			.cmd = EC_PWRMON_DUMP_INFO,
-> +			.channel_id = i,
-> +		};
->  		ret = cros_ec_cmd(cros_ec, 0,
->  				  EC_CMD_PWRMON + ec_dev->cmd_offset,
->  				  &params, sizeof(params), &resp, sizeof(resp));
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: 966f215f53d656dcba12a732318ffa81f727cb40
+-- 
+2.56.1.915.g69d5ec7298-goog
 

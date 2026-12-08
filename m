@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.71
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730966;
-	b=hUKRxSyLULEzJ9k76K1rLDC+tMVwntWsg1Rfh6b7KL4sf805nOObPJIQWtNBiPQZ2NzR
-	 axNd8nFhQeLQDIXvuzURgNPhj6SAvuj95APV50PIMyN1P/YaNAHrZV5THlh9iQYptgSH0
-	 zIv94hs1wT0Xxd1ExZL/x8oCHwtmX9Kcp+HcnOJAS5wC0GoJuxxZtLJcg8SHgOnNr9ktT
-	 PwaXDynhJSzRquW4JpOLy6SARqn7+U9eQb+319e20BVREWyNDEDwiYKZLD/wiFW7OT4C+
-	 /KPpa4/xnDlcvDgANP13Y5r2qfM9fdmeJ4Lp3efwU7Yz/u6058fW3c0OXBNNyYudUsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730966;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796736045;
+	b=Q/Qy6RtRT+/zH9k7VMLyGxfzuqqp8PqjCSqETC2/Kaj7NfjNnVC2pcS5pvbwd83BNm10
+	 Q2JrxgymsvIGI70Tee4y4E2JSn87G1LJbY8HvedU7I36nlzoLp915vcTmdni1x9y9CSPT
+	 WFlaqH+AVL+tjGQALADjRauMmq0pNeZncxBwO9Ii7hhg/s02eNtsy4a9iw17gRz86IQN1
+	 06hlwuzD3GIeIrMhQHH/ARjeoccrQshwuGh9glCQhr55hi5ZtR74nlSvMkWUsZOd9/2vD
+	 9mroBwbqO5CJ8AGFQ+viOaMBl9g1JGiTwMh9DxxQvHbsw3FGuPCAuCOp6D3K3KTFoBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-	b=QB5z/Q2JX0b7hptwzzaJ6QhaPff1BGzBgbxghCG+fHIulCqV7rrI5cmjSiuMhrzdLfWK
-	 REZzLTXhPqYgojOYjMlrE4ydxYE7uM7kjR31OQ9J8g3N5eAjGVz4lA06bxdTZWl0IFumq
-	 4fQ6S79oE4Ypw+fCKIBh2yxmEpFQm2UOZrSTZOmEN27dcYyVB53nktXvC1WBJtmDSjvkG
-	 SWOozab2y8Z+AN7knWVRvHWRJji7LJDElgaSihpz8Y5Uvmruw2ml/ETlVPM25OL3bUWVK
-	 MSpeGxKTpx7Db7vRinBlXFnDF2BLyNzR3Cxp2ZtOHgFu3CUHHnRcoTobpVfQFsyVFTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MurYCBX2;
-	arc=none smtp.remote-ip=209.85.167.71
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com [209.85.167.71])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MYBu6PyM7P/IJL0hQf9z5jCW3fAY4t/nYteDNpObflo=;
+	b=RVld6m9b6KLj6Sn/sgLAYnjdofBEgW/TM2FYo4Hkl9qg5kTsgDVTHX5pc7E0E+c1AHOX
+	 IH24LiJddGGie0gX0l8PsmZtQTUIYGlYaOuKqVaD1QpG6Tn+B2QIKwsxsoD1f9X45e6z3
+	 ckU0POaNsgd1sYhurEN9oYFzrrF7xEU4qxbEhG8AGLf81gIxxbt1a/fBwrl821R26Oqmk
+	 ylopI/9CduYE6DXC1gRxXfpd5PasW2qevkejWMlWzXVl/L5cyN98p4yiwrPI+8xO2RLID
+	 DSusPGYNDOqPUbUiGB/vsBJrucZ1oC16Sd5qD9Nw1xw2kW1VD6QWv37243M/sT7tCPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eqONyRYY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B5B606A68C
-	for <chrome-platform@lists.linux.dev>; Tue,  8 Dec 2026 11:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B5B606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4A8606A32D
+	for <chrome-platform@lists.linux.dev>; Tue,  8 Dec 2026 13:20:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B4A8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MurYCBX2
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c3a4483731so793804e87.3
-        for <chrome-platform@lists.linux.dev>; Tue, 08 Dec 2026 03:56:05 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eqONyRYY
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so1493337b3a.0
+        for <chrome-platform@lists.linux.dev>; Tue, 08 Dec 2026 05:20:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796736044; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tyh4juTteFht0PTBURgj+kfNLh9Db+lEkISa3iqwz4hqPCGFK2eIL8hZ90/TK229hE
+         Ks8+4pUjTnhYrSPrfGkKO09gTwR0GccoOSiyDdYY8HsYbFsbgURPeVYleXETG94pJ2kD
+         lVqdAIfFx+fjywiZU0L1jcWWzUvFlTtMMtoafWcWKK0kbLNKItJJ/cCELz1IOkHSVaFc
+         ANJkbX/Jye6IYDeHa2Vr/epy9snVOvaj87v1yZhuk7UpiL727QQOfZZoObWH6g0H/x6Q
+         wzDtoI6L3Gsdm0uplwE5nyp8b5y6KwFbL+eszuB2EzRO2/Qb955qzSidJnxuaMhik7TP
+         Csvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MYBu6PyM7P/IJL0hQf9z5jCW3fAY4t/nYteDNpObflo=;
+        fh=E5VY5nrRMHFQBUB3eZaLp6UTvTUosEki4XIfb5xKMBw=;
+        b=KmD0Flmi3mE1q1aOxGKlIH+p/auc7TafV4WM80BluaTF8mB2Iiryd7g6LMLQxPOvHo
+         7Op4tPotYFBXWPccJ8MzqgWDpgYUoZQDiqJLxqrPDUBjxKMefhm0AtdcxtR0dWgOjf4e
+         YhiUW3gEZaenVZZr1eOxkQ6TInwHixs2wfaBSKQhbqjxQ5htxBgaZNIerGwAjfnM2Nc1
+         vMT41j1Ore+8oprn2Rzkge/8bHOTDIQO9i/uWW0m829V4iPIrEbjela0En1MJUi8gPtF
+         gY1l2Jz09iwceDTr3bwG79ni1Zi2YYS85cCaocTZv2D4D12JT5+3Sbf3ks3lZGNzj42b
+         y+vw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796730964; x=1797335764; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=MurYCBX2Gt3rU25Uiw0EJbW6xGa2hVRxW0t+45Bs+ShX6z4VWm19A81bBmh9GQhdvo
-         qfLcAwnB6Str5x08ShwGb6HZhvouRfWnrVOrJHqoRL9dOqfPLriatwKgKhDuv8/RPzye
-         D0ZEYOHXANzWog9rV1s6RGMz+x8rCDjv5lPTSMXejKNhYdackju8SMPsoaYEv8p6mKt7
-         y4ze3K/a18Kozl3xdjUi39tGXt6d0B6TSRNQsUmz6B3WmBSeBODeiRImCd3UwkqEgTZ5
-         XjqrdjzJRrcQtw4QXtaaoRDwgDQHIj5NFrwZ3Pb1GBWae/8P8t5wpLfs1Y5yh893gKK9
-         081g==
+        d=chromium.org; s=google; t=1796736044; x=1797340844; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MYBu6PyM7P/IJL0hQf9z5jCW3fAY4t/nYteDNpObflo=;
+        b=eqONyRYYlRmx1rjJdPUbiMmVJScDTooxX+oFtijtL4ymh4Y7b/4irmYt8Jva9rsyUB
+         UYBkgJGNKrO4b2JUVc1oXwk904g/Gw2KqRKD8VR+CUCPevw199DAR8TSffjB+qXhNZb+
+         odqVPkVkqdxKO74cwb9uB6s/rB/0MF4OYc9og=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730964; x=1797335764;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=LvIf857cqIaehkOjAKuc25Xw2jPAkvaenKaDGyl44mO93WvkH8EI1t0UTpY/jv7GwH
-         3FcB3AZrYNP5rsMkAq2nrWmX+Gsd01SeF8hTiCtu8M/fEwjDrhEJJauqj37N+QiLCXEh
-         +cTkuEOgi201966EfUpFgGxEg/E2BM1Vm1eHXnhL6Pdn4lbRGouVBuUWXT9ZLJK9C6EG
-         9k1yYFftQ2JWhHXJYW7lbLxPNHUALL8di2N1d7ZjLGDEwVVVN0l2arF0fmiuGRXb4g3V
-         sdhmYFnZx1khjXSpsHohI9fnyycRVHPEJCtNL04OCpCZOkI6tAb7T3xxzweFjCDpRraV
-         s5Bg==
-X-Forwarded-Encrypted: i=1; AL+hErH5Awf1jm4tiAh/PDnGww5la5IrAsPcEeMfva8QVIQUEefpJ0ftJGeqaAmGWnJXQNHGj5s8O3trMXuwzmApGuk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEWporFsvxf+9H4RVuNUdNLH9ehHEbPluI1sNZXlOd5pG8gn9Tr
-	bRmD/A6WPdNNB8E6sfaOKKk+wO4084Ie7hHeKhU1kEXj/sLPCySPnh4HjM+FUVJcvfvamIUeI5h
-	R7eeXvpdjXg==
-X-Received: from ljgk7.prod.google.com ([2002:a2e:9207:0:b0:3b0:38fa:6bb2])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:1112:b0:5c1:57b9:90cf
- with SMTP id 2adb3069b0e04-5c385f40d3dmr3289387e87.3.1796730963408; Tue, 08
- Dec 2026 03:56:03 -0800 (PST)
-Date: Tue,  8 Dec 2026 11:55:56 +0000
-In-Reply-To: <20261208115556.3427527-1-dbalint@google.com>
+        d=1e100.net; s=20260707; t=1796736044; x=1797340844;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MYBu6PyM7P/IJL0hQf9z5jCW3fAY4t/nYteDNpObflo=;
+        b=sQgq65J7kn8Eq6H/HgJpo857AjWI71H4dxtPUD1JGODbtz5/F/CNR4KYB2KtZ65tB1
+         AZc6ADYZ2siEtkwc/ExXhOcd+hnwayuDmEM2xDfaZ28UthQRuJlSc2yTTXmHgkHS13Iu
+         FLy/nK0zBysJepO0DMigBaP8sIktIwVSmMTon0hZojAMapF6sDc5VbNwtsQxkR4YPjHe
+         6rbLPlOGf18wmeJ4fqEY301C/xQhT4pDlLrRBmfmRS4+L2LEpVgN3VKc0yxE0ARd2kNO
+         Oex/6UCP6VSr+FZ/CDR3afVIK4MY8NII7UdOc6/4HGzm1ZRT2A64vNXrfQ+I1F3fDZ40
+         K6TQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0DiI+dIn1MMIJwB8TjqlHElQyHDgjep+7gEqwfoh5xPUkcZDAypZlwXbUacUdQ9CgseoNP1UAJ6QjzmoB8n4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFYt7NtDS99vwPy4u+et8uGJHe2oL4xqXnDk8BOtyBFNxBrweO5
+	p3vTKnCkZq6t/IDG07oniG8NtsmsaJ4I4SAgG4cSxIEtjTS0I6eNp5u5f3VN5aw7UsLElRYNtyH
+	/6Rx9j+U0FUNtB47caPpj7X63DjUQj5k0q4TvHxFz
+X-Gm-Gg: AZFdTZe4BIlC5D/QZgfZWbjwSFVP+rvvTsEECvgirvzlj4x0doseaIG4RLB0kvJNDiI
+	jNMASLmym24pJgWzVGxFOCdtRwlo8s/CqJI15z6oqKcMtQqn+JYr/8kUPQuthDa1/+YEWiwG4O1
+	RTOeiwg09JFRPW3clq63jWU6MQJQ3XPV5znWppkibBMeDtNbVc8nbXGJNYOSzjgt9zYi/BmKQX8
+	5QRS2jkBSxlD19+fJtnrlgdnS88VZoJJ/RJzbvmtlPlF3DtYK62GGtMu2mLAlZGe29N5JkL89Wb
+	8ZxArjizXPcjvpjPZQI1/3XekDtqKCzSUaVz/M3sdqBqIc3YmtsSkNnYKA525fIexb4dJifnvuW
+	k21qWybefMm2Sy39zgwKsIHiycsutfkAp9lo0A/Xd6HIK/xDfVKM6+Sv26Ki+iZcJyfM=
+X-Received: by 2002:a17:90b:4c0a:b0:3b3:afdc:2e5 with SMTP id
+ 98e67ed59e1d1-3b5e0622a72mr12287145a91.30.1796736043436; Tue, 08 Dec 2026
+ 05:20:43 -0800 (PST)
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -78,55 +100,89 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208115556.3427527-1-dbalint@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208115556.3427527-3-dbalint@google.com>
-Subject: [PATCH v4 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-From: Daniel Balint <dbalint@google.com>
-To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, 
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Daniel Balint <dbalint@google.com>
+MIME-Version: 1.0
+References: <20261207105439.380-1-luob87709@gmail.com> <20261207105439.380-2-luob87709@gmail.com>
+In-Reply-To: <20261207105439.380-2-luob87709@gmail.com>
+From: Andrei Kuchynski <akuchynski@chromium.org>
+Date: Tue, 8 Dec 2026 14:20:30 +0100
+X-Gm-Features: Aa3M54o6lzpqYQLWlEofbPcVFXwWX2YbyDwXGuoBPILCHlDmfFDkrv2b_bdn1yA
+Message-ID: <CAMMMRMcw0tdrGQMHbmjV3AHXzMxPXBrOGv-Y9qOOfc6ke=J6-w@mail.gmail.com>
+Subject: Re: [PATCH 1/3] platform/chrome: cros_typec_altmode: drop lock before typec_altmode_vdm()
+To: luob87709@gmail.com
+Cc: bleung@chromium.org, tzungbi@kernel.org, abhishekpandit@chromium.org, 
+	jthies@google.com, groeck@chromium.org, chrome-platform@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-EC_FEATURE_PWRMON.
+On Mon, Dec 7, 2026 at 11:54=E2=80=AFAM Bin Luo via B4 Relay
+<devnull+luob87709.gmail.com@kernel.org> wrote:
+>
+> From: Bin Luo <luob87709@gmail.com>
+>
+> cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
+> which invokes the partner altmode driver's .vdm() callback (e.g.
+> dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
+> holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
+> typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
+> &adata->lock.
+>
+> This creates an ABBA lock inversion between &adata->lock and &dp->lock,
+> caught by lockdep in QEMU KVM KUnit testing with typec_displayport bound:
+>
+>   WARNING: possible circular locking dependency detected
+>   kworker/3:2/60 is trying to acquire lock:
+>   ffff88800a577cf8 (&adata->lock){+.+.}-{4:4}, at: cros_typec_altmode_vdm=
++0x2cb/0x650
+>   but task is already holding lock:
+>   ffff88800a5774b8 (&dp->lock){+.+.}-{4:4}, at: dp_altmode_work+0x96/0x7e=
+0
+>   -> #1 (&dp->lock):
+>          dp_altmode_vdm+0x64/0x5b0
+>          cros_typec_altmode_work+0xd4/0x270
+>   -> #0 (&adata->lock):
+>          cros_typec_altmode_vdm+0x2cb/0x650
+>          dp_altmode_configure_vdm+0x144/0x1f0
+>          dp_altmode_work+0x60e/0x7e0
+>
+> Snapshot header, vdo_size, and the single VDO word (when vdo_data is
+> non-NULL) under &data->lock, clear the fields, and unlock &data->lock
+> before calling typec_altmode_vdm().
 
-Signed-off-by: Daniel Balint <dbalint@google.com>
----
- drivers/mfd/cros_ec_dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Hi Bin,
 
-diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 529a23b804f7..9cf85636b7f9 100644
---- a/drivers/mfd/cros_ec_dev.c
-+++ b/drivers/mfd/cros_ec_dev.c
-@@ -115,6 +115,10 @@ static const struct mfd_cell cros_ec_charge_control_cells[] = {
- 	{ .name = "cros-charge-control", },
- };
- 
-+static const struct mfd_cell cros_ec_pwrmon_cells[] = {
-+	{ .name = "cros-ec-pwrmon", },
-+};
-+
- static const struct cros_feature_to_cells cros_subdevices[] = {
- 	{
- 		.id		= EC_FEATURE_CEC,
-@@ -151,6 +155,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
- 		.mfd_cells	= cros_ec_charge_control_cells,
- 		.num_cells	= ARRAY_SIZE(cros_ec_charge_control_cells),
- 	},
-+	{
-+		.id		= EC_FEATURE_PWRMON,
-+		.mfd_cells	= cros_ec_pwrmon_cells,
-+		.num_cells	= ARRAY_SIZE(cros_ec_pwrmon_cells),
-+	},
- };
- 
- static const struct mfd_cell cros_ec_platform_cells[] = {
--- 
-2.56.1.987.g2ec0ab4260-goog
+Thanks for the patch.
+Agree, there is no reason to call typec_altmode_vdm while holding a mutex.
 
+>
+> Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support=
+")
+> Fixes: 3b00be26b16a ("platform/chrome: cros_ec_typec: Thunderbolt support=
+")
+
+How does this patch fix 3b00be26b16a?
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> ---
+>  drivers/platform/chrome/cros_typec_altmode.c | 22 ++++++++++++++------
+>  1 file changed, 16 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/platform/chrome/cros_typec_altmode.c b/drivers/platf=
+orm/chrome/cros_typec_altmode.c
+> index 0d06fb2..a93f80f 100644
+> --- a/drivers/platform/chrome/cros_typec_altmode.c
+> +++ b/drivers/platform/chrome/cros_typec_altmode.c
+> @@ -41,18 +41,28 @@ static void cros_typec_altmode_work(struct work_struc=
+t *work)
+>  {
+>         struct cros_typec_altmode_data *data =3D
+>                 container_of(work, struct cros_typec_altmode_data, work);
+> +       u32 header;
+> +       u32 vdo_data =3D 0;
+
+Could you treat vdo_data as an array of length VDO_MAX_OBJECTS?
+We risk a stack buffer overread if vdo_size is ever greater than 1.
+
+Thanks,
+Andrei

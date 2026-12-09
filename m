@@ -1,124 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825629;
-	b=QY+oXVUcaSX4tuR8rsTgTinvxclJki7d60SifwqaizrLRMwk6iunFy2K4vpwIzfnMTab
-	 sbcZ75OnSOmJGZeIhR+c+ywzII7KsQmiQF9zS4DIwbODYMCwoubbX5rKmznh1QhJCExAE
-	 NbqT2gnHHPrsaxrHGvaGcEqd2DT/LFcIn7A/p05E7HDTwIObxw6nn3C9ZLGKSeJmLKXMB
-	 U4BBnay52h36Smpc7uLSjgyfO6gnpbuceDZwYdPj2xmy1ziSRkDlT6RenLbVLJ1eRTWsZ
-	 ElGSS1ZLXozKug2hJoodqeeEOI3F+tX65xjZp8pLhJH/XveO7DpCwIYRXmgkg62sCog==
+	t=1796826001;
+	b=MFDW1yP+vAAL3zNOCCGCK4iPOOzHekjZHj7duGvOg17bz9rIBgBJL1/65bbwD3s77IsJ
+	 kYGcZ37+x/KTi7RVBU/jbuzNk5DmsbOe6Peqekzm3tw6gukqjehVGYjZCeFg/XbD7b6gN
+	 xwP8gEzwirhaR3aIcquFMi56iTR8lBJ1AqTFpKKnUTUuxis57tF3SOXvKW5O7RUN+Yrt7
+	 QNA77pBbeiBLqo8eZgA1ZAr4jrUotCHN6HaoAqSenSb4WJX+pcfZgezKJjLiOktO5edkN
+	 wJ9cpnACkLAv4stYSjCVVGBRFNNN/yw37jgptFMKr7M+tvte899aAQKoY5inWIdf3mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825629;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826001;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=xMUx3I+NuzDNv/3RdAD1q9vy2zRe8cipWUumBs94/GA=;
-	b=RN8X9Bd/1CZxr0sTCQua9YCOnBCXMvhSMUxyloFCGI/fXJl88dm8gI6ry8u0hWQu8KMr
-	 rnY2VUp8mEpYMLQK9ykgfd+3Gy+DyhK5/1GI5FukMTMnpdIgG+3hetKlsgYdR6qSKkosi
-	 1VgihHwx4Sst4YfFutzJUD1hQ3WTZuLcO9H0JgtM1yt5VyjJTdEesSDz9GvS/1OsWlsCd
-	 xN722PLOxUu3+3uravdtvE4T7cqfefi5OHPYYL2o7wvjruGUU7pIVkB0+rJBuw9EmUHol
-	 liX1FxfHlEpBofk8bl93oRR2czKakR4evXroBuLR6ZOznG33qVZ5WL5QKW1pgvLde1w==
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=W4nA5tLvCUcgrMPUagCypqsx5Rza9uiUI7vV1v+Ol20=;
+	b=Faj7hvxEbkPi5uplG8XA3YEs4+PChJCJLDwZQTJpwSixT8FQonDzivYrWhpWcRKrYVJ2
+	 umKUJS84os8QQrTew78Zx2nm7yyNmD8WFdFOpgbp3thJQC8kpUTjgu0VYKYjFt97zbwQj
+	 /NYDUwMMwrwONT/zyQTu9z/pz9NxJ2fofpL2oSvJBgO+XxOkmWC7DBop3cwN3h2nXsbGT
+	 x3lZsoS0zAXRfLCgq4Snk4AyC7Bg49tVoACX436IiVc9ZNhtXv9ie4K+YXhEmFCBzU/84
+	 GSM3S4J/Gl5u458/N0clfAy25UXwm/94Y2IZRVBTXZGA4SAiwmx7BROLzVmcNRLBPxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o5En8B5x;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="WTAIQ/jh";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=J2LOM8jz;
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E61606A32D
-	for <chrome-platform@lists.linux.dev>; Wed,  9 Dec 2026 14:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E61606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E696606A31D;
+	Wed,  9 Dec 2026 14:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E696606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o5En8B5x;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WTAIQ/jh
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASMc81498682
-	for <chrome-platform@lists.linux.dev>; Wed, 9 Dec 2026 14:13:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xMUx3I+NuzDNv/3RdAD1q9vy2zRe8cipWUumBs94/GA=; b=o5En8B5xDmJiIfiq
-	++n+zhzwS/ox2guvQrg49mQQvdNSrmraUdnzGmMYRJNiMYem+Okjjpm0xw+sKW4G
-	G8Mf631Kimou+fPo/Ats1GWZRICCxNqIEF8Tu70MNlcPjYEpE3QgU1qyIHF0PmAF
-	qs7yC65XAhwNmDpo/BD4oGu3PNQjeLesmNYlZVyXDrp4XCpiKcpPjXuYpBikb/Xp
-	xDsA/mHgrYxtaGUpwlwPfENFGhvc+hbYM0SEXyrB0C9/geQYPMIq5XTWs5OhmCct
-	zJvuSX7Wo3euUt/RxhzCKakcOPc5Kb9J5oVRLkCZPQL5dhoYZE0SoZd/9O7BZPMC
-	aR6nJw==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1c1dy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <chrome-platform@lists.linux.dev>; Wed, 09 Dec 2026 14:13:47 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f033ea9894so242439e0c.0
-        for <chrome-platform@lists.linux.dev>; Wed, 09 Dec 2026 06:13:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796825627; x=1797430427; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xMUx3I+NuzDNv/3RdAD1q9vy2zRe8cipWUumBs94/GA=;
-        b=WTAIQ/jhJBiePqIGIiNl3XMpi67lOA0IABrmqUKxsh1dBk7YLswsMOuirncAsqWw5e
-         gYhikZ+n87jFr2AuYU6go2KuWNGap8V0o7lCItqEnjZwUjvfXwIDwWPAv+z1Fv8YhpeR
-         BznIAMfFhPwQzA1wREORlpiZiETizk2BhMfIXd0yIAzxWChJf+bOKwgzUc9SPJM4qnma
-         moLhu0CNTyDZej2OZ7Nt3YQ3iQzaktFCAixF/Ewv1m0dXg2aVNDSswWugdq3bAVe5mPJ
-         5f7JPNddFQ+uhteT4WDAR0ibyI+hzchr9xiJx32SSODFLQA2NGWIjlx+sYQSCB+AFlfy
-         8cFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825627; x=1797430427;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xMUx3I+NuzDNv/3RdAD1q9vy2zRe8cipWUumBs94/GA=;
-        b=e9TijgFHsUAc/UjpmNCFO7Ai+IrbD91HL8X3GS+VC3jG8RFank3H/Oul1HEboCt2j1
-         Ft1X5/WxLug4yuQlQ5ZaCFZ3ZT6hyaYIIqMxTTHE7Ypp57uBKhU+IJ4k+WOXk4v1cqyr
-         ZG/TZCtLAe3/fogoHVHZqvesLC9rdTuQs9E3ugHChCygzvJuP70Pqk5lgJdx+6c9Ug5U
-         Aq+yDtSsQGux+ty0rG0rURT6AHOQxBcANz82H7tlFYtbSxBK8FExDRtJ2/pakr+J9IeJ
-         27BuHprmB4yXKbcR0GB4Pl6h55M0lJqN5+QEuTsLtOr7Eoxq7vkNzasoAgAbiTCJYvxQ
-         j3nQ==
-X-Forwarded-Encrypted: i=1; AL+hErElY5u78w+UnpzT8HCIuoPcWu5SSRWriagTcviQSu5Yz5mKT28ZonwOTtnCEA1nUjJgjp6MLxG4Ah8ZSpgxl0A=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF98bGf4DNqhg7xvyctxtpV6H+bmDnlR3+vhTepod44CAX3GJ3r
-	QLvpCLKVlh6jtpZ+t/EbWb0iydBNBNHaX3bcs/6UkG7+tXcFcM5v5UydfHGdF6qLKfNAE+NEGUa
-	EKERJQJx2YYULVRBsw/mCOw2Thfl7UCoFdiXJAsPgyB+0/o2ZN5adXFicEGe0iN7gJ0GJjCU=
-X-Gm-Gg: AZFdTZfiPZ/7FlzjnSrmEWhF39yNuwXE5kVM0XSz/cPd5zbwIXSnkFZzHaKWmuznsM/
-	tFxHb4MxfeOV/+nqUtGKsCPO9Ro2UGVf12QVQYvfO9/xWXHnARgWFWGcyScToJwSpBHy1zjFKxd
-	lVe8DvOe8TpQ64EcZOtyw/9wo5jDQrPTWQda49vPLEvLIV0u3VUT2sy0Y1zMiuzZOndgWnelvDx
-	KHxV0v8E03bXu+/mGXpgecMwKep3XciZqCRu+0lKWZIntDyXVsr+A6+GRaYkvI5h0BXjkcbVwKF
-	VKscZg3og2UelhgwfY6zTwUBmZ+wW5Qt8Jv7T2QOxtuiMqJLa/SDxyABAP+l67ydBVy7gfz6kbf
-	TJoFGcsS9JOIkYxzRKxBVZvsZew81lUuJnZPeXgnL+O34lms70YJB6PMfTTw7c73GriHfls4hEk
-	wMS36iSqqUVynGRfGimKOuHiuHIx+p/lGOeMqWXrtx42El3ItwnmMK8c2winaj7A==
-X-Received: by 2002:a05:6122:7d1:b0:5f0:4c45:79f9 with SMTP id 71dfb90a1353d-5f0532b4cd0mr903583e0c.5.1796825626671;
-        Wed, 09 Dec 2026 06:13:46 -0800 (PST)
-X-Received: by 2002:a05:6122:7d1:b0:5f0:4c45:79f9 with SMTP id 71dfb90a1353d-5f0532b4cd0mr903530e0c.5.1796825626199;
-        Wed, 09 Dec 2026 06:13:46 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006aa2sm6932756f8f.37.2026.12.09.06.13.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:13:44 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Benson Leung <bleung@chromium.org>,
-        Guenter Roeck <groeck@chromium.org>,
-        Stephen Boyd <swboyd@chromium.org>,
-        Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
-        chrome-platform@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
-Date: Wed,  9 Dec 2026 15:13:42 +0100
-Message-ID: <179682561941.60750.11879208105143838005.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
-References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=J2LOM8jz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796825965;
+	bh=W4nA5tLvCUcgrMPUagCypqsx5Rza9uiUI7vV1v+Ol20=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=J2LOM8jzXI1ICubP+UZdR7yuj97Hz5WeGqiX3uBmjLXl1m6/PcRujkpke20K9s3tw
+	 FHhU+fPzNYQu5QIBQ7ylAfa1WrzdheP9hM7pbBx3TSKfjyZImLxV6/4txUkYDs5Use
+	 CPbSbN54D+2qubDEP7qpJOesuzo18VgtU0QYmLrk=
+X-QQ-mid: zesmtpgz3t1796825963t542bcf41
+X-QQ-Originating-IP: 0VK9kuBCwRDVNOVNR8W5hB12m9V2sAri2TkA1sa6Et8=
+Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 09 Dec 2026 22:19:20 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 16740004421753303775
+EX-QQ-RecipientCnt: 31
+From: Gou Min <goumin@linux.spacemit.com>
+To: Krishnamoorthi M <krishnamoorthi.m@amd.com>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	Mark Brown <broonie@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>
+Cc: linux-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	chrome-platform@lists.linux.dev,
+	linux-acpi@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org,
+	spacemit@lists.linux.dev,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor@kernel.org>,
+	Aurelien Jarno <aurelien@aurel32.net>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	YH Chung <yh_chung@aspeedtech.com>,
+	YC Hsieh <yc_hsieh@aspeedtech.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Akshata MukundShetty <akshata.mukundshetty@amd.com>,
+	Maciej Lawniczak <maciej.lawniczak@intel.com>,
+	Wang Yang <yang.wang@deepcomputing.io>,
+	Yixun Lan <dlan@kernel.org>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Subject: Re: [RFC PATCH 0/4] espi: introduce eSPI bus framework
+Date: Wed,  9 Dec 2026 22:19:20 +0800
+Message-ID: <9FBAA501C911673B+20261209141920.770591-1-goumin@linux.spacemit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260804115259.4065638-1-krishnamoorthi.m@amd.com>
+References: <20260804115259.4065638-1-krishnamoorthi.m@amd.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -128,64 +97,192 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: DvgWu3PoDuyWQotZF4WuwJTSRtDyfh_H
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b19621b cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=l1JXMoQDoIAOFqskHboA:9 a=QEXdDO2ut3YA:10
- a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfXwEXCTRvjN+tm
- O3i4koDdUzns56lARhyHFeWtAOanH6F5owUIvEZYRqiH95OMLMYJ/rK+rbMNywU39R7EBKBHSPM
- vNtkCF/scPzYuZwh5xMx+RQrraFdY4ABQ3zZlt62vOVNzyU7kiAYGvH9YtEpif677DeOeq6iS4c
- f1EA40A3ElKDxkib121bUDrvc1vf+s4oZveFrwStIwvPIbYfN+7TP0Krz/uq+96tyxVbDfj6r/o
- 8dcObkIxK+cL6TfJtYO9201AQ301AteSFq5u5NU1586AMjMjdFsKvL0tqpZoqQhpArdWvjrs+dr
- 2spUiqgmxD/pvUBWVQ7KD7qpjZ2R/zz/dMVHfln/QRbQH1z4tl2HqGEBMnyCp/8F+vfc7sNlSO/
- 6XVDBDC+FIG/lTJhaTQM5z5x3RYabzf9/OxR4f13eRrkdQ8vcmmyK2geR9eLAnP1YMDqhKcFDDV
- GS7DZZGjSht1Pr/1U7Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfXy8NrLf1o8Vko
- pH8xMRHPa3uAUxRwFzPIQd+TvA2sUCGGKdyU+vBZZkEXdBAytmPqdHaG1pz27aveJNUpjeHzk3d
- Kmzc6Mhv8EKNMb+8Gk7UTLhEEvujDGs=
-X-Proofpoint-GUID: DvgWu3PoDuyWQotZF4WuwJTSRtDyfh_H
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1011
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090053
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: M97/F4U2QmVQHypbC1i8pIWGC+VeaAIE+FixYxncir5xaf+nXpcVrJeS
+	m9dGAJefczPL2k14eHiFSSNafo0ayrwUh7QRkX0mTsk3kAHplkoSdvSqvynkSnw0sT/y1Ut
+	hXx2sEwoGv8km+VI6r5KQyFouqkPDGeieMFVUVVwaSaqqW2gFWufVLQs7XNx50Or0u+nUG5
+	RckjeG4kuxBocDvwluLXQzjjmsInWEhTm3pyhFDM0xmuSSV7SA+KRfgXiJS9gf4x82hbL0X
+	kbjYNIib+xRr6TdOTrIUyUwF0OuQIaoiknd2XlTZScGRRfQwrgxgubPM4M5rFxcYnoCypmS
+	mDnEMXarSOR/gj/qsHzsd4ypB1IeS/7H1fW/0xguU0Gx9UKDt17OjHqCnWebzpNq8Lwm1RI
+	uOjWpw9IA1Hfszq0ADLjzdjpQIy4oXGx0RYAPsokN/4U1vHUtepRr44DhPDTRnEJD4aIo+f
+	71rUXQwe9Gtq6VjdE27DLMF9Vj6dP0DBYqJcOgTizYid2QwCZuq4+sls0sfh6F/Yf+iI1Nd
+	nghQRlehHvqMMm/fo2lxdZFDJu2QP9NbEa3oeqs46ohhnS44rooYeC5VTY20jBTtrp1HR2J
+	vCMPWJGXmgpsoB+JWdgHa2QCZH1bMuVtym+932K9JLnuGPJjKTjVzZ++G7Wn9H1z8vv3AHG
+	CxGYuNIk8QCnk5lMNRtPPNBIern/0pY0IOIdJFDmpbsiytR3XZJ+hsHJ8t58GM+q5s4Kkpi
+	jgUSmXlfab3st/tbaqddfkPcZA/8AAFSYlN3Vp/OJBCbYcwmjWBgfHSI08rIZn/j7EwJLWt
+	LgAr4NqTLxIVfrvZo/vMtmuSjU/MA2XWfpaeMr9A1y0LZ/b31D5PW4nfZO7TPZ0Wi78HHeW
+	1ph1NTcrO2+uAm4laXlsV94rMwhbyBR1NXXIecmmGSfwZhwkZUjbK3o+eF+R0KFbs8KY8jH
+	vRhtphscIkFfaMfeYLDvwDNsYekW9L2if3tHnXPvJJOFOPew+rFdqb8DJ0fCrDvHH98qGwv
+	AOk1cobavYkX0r/NVGgGVCxPXPUH8VEYXX3FoPxb+r9TcUVPlPICBeYuxHoQ3ZzacNy4wws
+	k84lDJ5a4LiXi4cJQKQyWizCkhQEgbVi3jK0QPapSQO
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
+On Tue, Aug 04, 2026 at 05:22:55PM +0530, Krishnamoorthi M wrote:
+> Feedback Requested
+> ==================
+>
+>   1. We chose a dedicated bus_type for the reasons described above
+>      (capability negotiation, four independent channels, asynchronous
+>      ALERT#). Does the community agree this is the right direction, or
+>      is there a strong preference to extend the SPI subsystem instead?
+>   2. Is the blocking notifier chain the right mechanism for event
+>      delivery to slave drivers?
+>   3. Any concerns with the ops table design or the -EOPNOTSUPP fallback?
+>   4. Naming and structure of the public API in include/linux/espi/espi.h.
 
-On Wed, 02 Dec 2026 22:45:45 -0800, Dmitry Torokhov wrote:
-> Several GPIO platform drivers attach a parent MFD or underlying protocol
-> device's firmware node to their own platform device using
-> device_set_node() without taking a reference. On platform device
-> teardown, platform_device_release() drops a firmware node reference and
-> removes any attached software node, underflowing the parent or protocol
-> device's reference count and prematurely tearing down an attached
-> software node.
-> 
-> [...]
+Hi Krishnamoorthi, and maintainers,
 
-Applied, thanks!
+Thank you very much for posting this drivers/espi/ bus framework RFC.
 
-[1/6] gpio: arizona: Fix firmware node reference count underflow
-      https://git.kernel.org/brgl/c/8edce2e7f1d290d35a51655346ac688586626085
-[2/6] gpio: tps6586x: Fix firmware node reference count underflow
-      https://git.kernel.org/brgl/c/50bba14282a4310dee292d6d915454bac4a94825
-[3/6] gpio: tps65910: Fix firmware node reference count underflow
-      https://git.kernel.org/brgl/c/00fdbd466ed9d96d7e4b3443cf616e222118bc34
-[4/6] gpio: twl6040: Fix firmware node reference count underflow
-      https://git.kernel.org/brgl/c/c34e9d5ef37bc50fd37dbb4667c6314140ce8336
-[5/6] gpio: wm831x: Fix firmware node reference count underflow
-      https://git.kernel.org/brgl/c/6c1b116560b1173598d32418526df872fc77c861
-[6/6] gpio: cros-ec: Fix firmware node reference count underflow
-      https://git.kernel.org/brgl/c/f4ee27857a15981315d22368eada361cc21a988e
+I work on the eSPI support at SpacemiT. During recent community review of
+the EC keyboard series for a laptop built on our RISC-V K3 SoC ([1]),
+Conor and Aurelien kindly pointed us to your Host-side RFC as well as the
+ASPEED BMC Target-side eSPI series ([2]).
+
+After reading through the threads, we would very much like to align
+SpacemiT's upstream support with a shared community framework rather than
+maintaining a vendor-specific driver under drivers/bus/. Because an eSPI
+link typically connects to a multi-function system companion (such as an
+EC, BMC, or Super I/O) spanning several existing kernel subsystems, I
+wanted to share two real hardware cases we encounter on RISC-V, note a
+few practical differences we saw when trying to map K3 onto this RFC, and
+ask for your guidance on three questions.
+
+1. Two practical use cases on our RISC-V platforms
+--------------------------------------------------
+(a) Client case (SpacemiT K3 + Chipsea CSCE2010 EC, Host Linux owns eSPI):
+    Alongside its configuration and command registers, the K3 eSPI Host
+    controller decodes Peripheral memory and I/O spaces in hardware into
+    local CPU-accessible MMIO apertures (with hardware rules such as not
+    crossing 64-byte boundaries in a single transfer and strict access
+    alignment).
+    Above the controller, we have explored two upper-layer paths:
+    - Device Tree path (on the public K3 Pico-ITX board and the partner
+      FML13V05 laptop): running the ChromeOS EC protocol and feeding
+      existing mainline drivers including pwm-cros-ec (cooling fan),
+      i2c-cros-ec-tunnel (smart battery, etc.), cros_ec_keyb (keyboard),
+      and cros_ec_dev MFD cells.
+    - ACPI path: exposing the same EC as a legacy PNP0C09 ACPI EC (ports
+      0x62/0x66) and PNP0303 i8042 keyboard (ports 0x60/0x64), handled by
+      drivers/acpi/ec.c and the input/serio stack.
+
+(b) Server case (SpacemiT V100 server BMC model, firmware owns the link):
+    On our server platform, low-level platform firmware completes early
+    link initialization and hardware decode window setup during boot, and
+    UEFI exposes standard IPI0001 (IPMI KCS) and 16550-compatible virtual
+    UART devices directly as pure MMIO (QWordMemory) resources in ACPI
+    tables, while display runs over independent PCIe. Under this setup,
+    Host Linux does not load any eSPI controller driver and simply uses
+    mainline ipmi_si, acpi_ipmi, and 8250 over MMIO, while the peer BMC
+    chip runs its own independent OpenBMC Linux stack on the Target side.
+    We mention this mainly to note that a generic framework would ideally
+    allow such "firmware-managed link, no Host OS eSPI driver" server
+    platforms to coexist naturally.
+
+2. Practical differences seen when mapping K3 onto the current RFC
+------------------------------------------------------------------
+Comparing our K3 controller and upper EC drivers against the structures
+and espi_controller_ops in [RFC PATCH 1/4], we noticed three areas where
+we were unsure how best to fit them into the current interface:
+
+  [ACPI EC / i8042 / SIO]   [Generic CrOS EC]   [IRQ / GPIO / MCTP / MTD]
+     | (atomic inb/outb)      | (sleepable)                |
+     v                        v                            v
+  +------------------+   +------------------+   +-----------------------+
+  | logic_pio ports  |   | Window / IO API  |   | Shared alert / status |
+  +------------------+   +------------------+   +-----------------------+
+              \                   |                       /
+               v                  v                      v
+            +-----------------------------------------------+
+            | drivers/espi/ Host core (controller / device) |
+            +-----------------------------------------------+
+                          /                   \
+                         v                     v
+          [Command Host: regs + FIFO]   [Window Host: MMIO aperture]
+
+- Hardware MMIO decode windows vs. command-register interfaces:
+  periph_mem_read/write in the current RFC primarily targets controllers
+  that issue each transaction via command/FIFO registers. Window-based
+  controllers like K3 translate CPU accesses to a local MMIO aperture
+  into Peripheral cycles directly, subject to 64-byte boundary limits and
+  becoming inaccessible while clocks are gated or a link reset is active.
+  Handing a raw MMIO pointer to upper drivers would neither work on
+  command-based controllers nor enforce boundary and reset safety, so a
+  lightweight controlled-access wrapper in the core (that does not block
+  background link reset recovery while an upper driver sleeps awaiting an
+  EC interrupt response) may be helpful.
+
+- Coexistence with existing drivers on other buses behind one Target:
+  On Device Tree builds, once a generic drivers/espi/ exists, ChromeOS EC
+  fits naturally as a SoC-agnostic transport reusing the shared
+  cros_ec_lpc protocol helpers extracted in recent patches. On ACPI
+  builds, however, PNP0C09 (ACPI EC) and PNP0303 (i8042) are already
+  enumerated directly in the ACPI namespace and issue atomic inb()/outb()
+  calls with interrupts disabled. Beyond binding dedicated espi_driver
+  modules, espi_device may therefore also need to act as a background
+  resource provider (supplying logic_pio port mapping, irq_domain, and
+  optional gpio_chip resources) without duplicating devices already
+  enumerated via ACPI.
+
+- Shared alert handling and post-reset re-negotiation across channels:
+  When Virtual Wire interrupts, EC events, and future OOB/Flash traffic
+  share one Target chip, status registers often carry read-to-clear side
+  effects, and IN_BAND_RESET or system suspend/resume resets negotiated
+  target parameters back to defaults. Coordinating single-point status
+  reads and post-reset re-configuration in the core would make multi-
+  driver operation much safer.
+
+3. Three questions where we would appreciate community guidance
+---------------------------------------------------------------
+Since our familiarity with other architectures is limited, we would really
+value thoughts from maintainers and patch authors on three points:
+
+(1) Follow-up collaboration around drivers/espi/:
+    From our use cases, converging on a shared drivers/espi/ subsystem
+    makes upper-layer reuse much cleaner than keeping vendor controllers
+    scattered under drivers/bus/, and we would be happy to test and
+    validate the core on RISC-V K3 (window-based Host + EC) as a second
+    architecture. How do maintainers view continuing in the drivers/espi/
+    direction? Also, Krishnamoorthi, do you currently have plans for an
+    RFC v2, and would it be convenient for us to collaborate on top of
+    your series?
+
+(2) Coexistence between espi_device Targets and existing bus drivers:
+    Earlier discussion in this thread explored creating four per-channel
+    child devices under each chip-select Target. Given ACPI platforms
+    where PNP0C09, PNP0303, or IPI0001 are already declared on existing
+    buses rather than bound as espi_driver instances, does allowing
+    espi_device to act either as a parent for sub-drivers or purely as a
+    background resource provider (while keeping Host and BMC Target driver
+    models separate, sharing only wire-protocol definitions similar to PCI
+    controller/endpoint) seem reasonable, or is another model preferred?
+
+(3) Supporting legacy I/O ports on non-x86 ACPI platforms:
+    On ACPI platforms without native port I/O instructions such as RISC-V
+    (where mainline CONFIG_INDIRECT_PIO is currently ARM64-only, RISC-V
+    ins*/outs* helpers bypass logic_pio, borrowing a real PCI0 I/O window
+    risks low-port BAR overlap, and an ECAM-less virtual PCI root bridge
+    fails with -ENODEV in pci_acpi_scan_root()), getting legacy 0x62/0x66
+    and 0x60/0x64 working cleanly seems to point toward enabling
+    CONFIG_INDIRECT_PIO on RISC-V and extending the indirect-I/O host
+    matching in drivers/acpi/scan.c (currently used for HiSilicon LPC
+    HISI0191) to cover eSPI hosts. Do architecture, logic_pio, and ACPI
+    maintainers view this direction favorably, or would exploring MMIO
+    resource support on the driver side be preferred?
+
+These are just preliminary observations from our hardware bring-up, and
+any corrections or suggestions are very welcome. Thank you for your time!
+
+(Note: For anyone interested in more detailed cross-subsystem background
+and diagrams, we also put together an illustrated companion note at [3];
+all key points for discussion are included above.)
 
 Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Gou Min
+
+[1] https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.io/
+[2] https://lore.kernel.org/all/20260313-upstream_espi-v1-0-9504428e1f43@aspeedtech.com/
+[3] https://github.com/gou-min/linux-espi-architecture-notes/blob/main/linux-espi-ecosystem-and-subsystem-notes.md

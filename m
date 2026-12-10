@@ -1,53 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893937;
-	b=0TPIoeoJHtRIOiYWKUGWYvN4sHaJOFqHJviX7ACOOuHlQemuFCeP1bSUaDnjOSjbd//M
-	 trpxhcEhOOw46TJgxWNyi9FtP0K5KcskZt7C/72qkQz8+LWDcnxPgZC+vSIVvUYZ+7O92
-	 bsCkDhYOraqNqfCcV7+nAg/vIsYJl7inFCOXJtxTfBrjRJt+QQGkpTkPLLnT+KJcYqkJd
-	 gWC9j1Ag/9ngMONwPYDipq2Rnh6QM0e89cBjxnLXAi2dO2iyzAo50OBAmlXM22EKn34kQ
-	 mKxdWiwn0KR53aJ77aiK0GTn6cdRepnVi9ml/808voqgtiMM/L8VU5oGSZHyDME6VGw==
+	t=1796899321;
+	b=vlbdAFQIKhHr0xKyPUAvdzb+jMIHo2xXceIyhV6J0iRtlr+/NteqiM87IMBNbCVvFgg7
+	 jRWDWXjt+bq1M5Vthh9y3R2GBl3+Kmgdj0lKIMbOYkeOOGZeo8Qj/BsfPS8mmTRn9mDmA
+	 IlVoQG5LFrvFn7f9BSJ93OIEZwj3D2/AiNOBfUP6BAgE9jdY3kBjO/LAp4cg2qzKh6VQa
+	 apd8MW9Bw3GiifQYSpre6BMMCRKKyirDVD5avleTgbttvZH2bwYS+qTi5zd/jG2xEqW1G
+	 6GKX2ax59eS9c9ejZ1Koly3spAl0Y2ayTgpJ87jDNJ7s6yjrAj8FMIeg8IKg07PtAJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899321;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QZacQng0OBtDLmMWlKSbEQjy/rNHjH8jlZiaNaAwzyQ=;
-	b=l6KJI+1vX8qjCYHG8zB9C2afEU24nc2sirdEacI2evC+qt+3xOUyPnLcf6vfGEqc3wm8
-	 OntNPq+uqJbzcl/ihclpA244OgNFl9fswSQAUNVlwTyJpmTnZuy1UNNybpAkEwnHzYHOw
-	 2r28+9IoldNebS/mdSgSYTjC7idVIgIzBkBS86FFI8ERT8qAX/K4zDeRbsWGnzzuf8rjv
-	 q8x/qAx1kJ6qWKtuqbgWqLZ1pBKPCwexYaXwqr3K3q09UJVvGkgk8ffdBRbh4hCx3ekFs
-	 TCZ1QHZ2KDjfWpmZZj9Nq86bZI3LsZrLV2+0Fc3KXskuUAt0WJhFxScXA0xMijfXNFQ==
+	bh=3C23xm1T4A6UtZPrNQD9vom32I78WEOmWSEz1A3e5qU=;
+	b=5dMRUkdLF4+rtnkFkgdq2j0fuRuL1OGetcDg/fUn7O4AAXA96UhNX4lT0i7PCKtSgNRu
+	 Ulm5ROPOEph+6iAGjlT77R3KbwHt+g1FKrdMw5JVhq4QvKFYGjojG8jppCAnX5MlTiYhq
+	 vUogGAvm+biOcl9Sn2wZC2yYHN5JvCwhPFS34ROLBcq7ZoMKif1lyPKefxL/bj/DGS7mw
+	 NrSNOFpG+W3D6vTc29rfBju6TVSbEo6mqsmpb5al9mF/YFaVVIpkreA8NtNWCcvgAijJY
+	 0Xs9Uz+vg8qUKbqAAOaSO8f7sNTCgRgbfCNOnRdXk3mfXe6OjoAyWYEeqyjldtUjlmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fd8zXGB0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgXzFoPF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE29606A31A;
-	Thu, 10 Dec 2026 09:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED47C606A31A;
+	Thu, 10 Dec 2026 10:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fd8zXGB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BAD21F0092B;
-	Thu, 10 Dec 2026 09:12:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgXzFoPF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7581F00A06;
+	Thu, 10 Dec 2026 10:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893937;
-	bh=QZacQng0OBtDLmMWlKSbEQjy/rNHjH8jlZiaNaAwzyQ=;
+	s=k20260515; t=1796899320;
+	bh=3C23xm1T4A6UtZPrNQD9vom32I78WEOmWSEz1A3e5qU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fd8zXGB0iTIGuih/Iwm4UZ2xTuCCVrq3X+1zrqkq2BOYEYGuHFdETmabs3LQzYdZO
-	 Z7WKjiyy/uXNHt5ruwAaCmmazVsPpSpCmameXPkwZw9Jeoydi1f2w2d1G6ZSQm/4dq
-	 ndmaEJ2IfMexZEFH0h26N69hmFt/zsRJIN6doN4AZPUTpXKUpZJAs8+eQ33wS4XHSR
-	 Cf/ryj4rqVPTBABxOyO/t3Hrm5z+DStDuuL9ZOmMEJzfCdnT8K/vnP3KYjvccLd9lx
-	 eHULAF/MAu58dSBs5sA6g85WW2PH56lGQvQ2bYqhqwszLEVO3riJLwIlcVL7CmZZQm
-	 wk8gLU6otBHQQ==
-Date: Thu, 10 Dec 2026 17:12:14 +0800
+	b=YgXzFoPF9TSz0/xY5/stTgx2j7Vzg7pocmk7+mYhLhCOnExAn5bO9C/KP9DMDwgV7
+	 8WKOXpGaJLm1Gl47CfHihgWo7iNGxOja+qR72n4LQUCzyhwR0ofjRR93rdl7UlXNTB
+	 nnoiiYIVampFRM+Fr3+fk9MDG2kgXXMz93d/x971mGSe+d0hxZIWAjBQzWyK2D75nl
+	 wGKRZZr6vCuMlSwKLY2cgpUYnXqgT1J8eKgPFNMaOpCYOpBCa3v5GF1+7wgp0ZE0Hx
+	 cLa0FL8HMWD8esiYkwEF4MEgFYccOO0o2hZDXWJY9C4NMOGk9DKWp6xomdsjCqHMBx
+	 rylKUTTVH+ViQ==
+Date: Thu, 10 Dec 2026 18:41:56 +0800
 From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/chrome: cros_ec_rpmsg: validate response length
- before copying
-Message-ID: <axps7tUH0dPk3kih@tzungbi-laptop>
-References: <20261209192801.65774-1-hujt25@mail2.sysu.edu.cn>
+To: Scott Collyer <scollyer@google.com>
+Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] platform/chrome: sensorhub: Reset FIFO state on
+ EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <axqB9JUegkd4YRq3@tzungbi-laptop>
+References: <20261207232146.3649746-1-scollyer@google.com>
+ <20261207232146.3649746-2-scollyer@google.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -59,26 +66,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209192801.65774-1-hujt25@mail2.sysu.edu.cn>
+In-Reply-To: <20261207232146.3649746-2-scollyer@google.com>
 
-On Thu, Dec 10, 2026 at 03:28:01AM +0800, Juntao Hu wrote:
-> cros_ec_rpmsg_callback() only rejects len == 0 before subtracting
-> offsetof(struct cros_ec_rpmsg_response, data) (4 bytes). If the remote
-> firmware sends a short 1-3 byte rpmsg frame with resp->type set to
-> HOST_COMMAND_MARK, the signed int len underflows to -3..-1.
+On Mon, Dec 07, 2026 at 03:21:45PM -0800, Scott Collyer wrote:
+> Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() by
+> clearing the overflow, filter, batch, and future-timestamp tracking
+> state, resetting CROS_EC_SENSOR_LAST_TS, and re-enabling the sensor FIFO
+> interrupt via cros_ec_sensorhub_ring_fifo_enable(). Set
+> notifier.priority to -1 so cros_ec_ready_event() (priority 0) refreshes
+> EC protocol state first while the FIFO is still reset and re-enabled
+> before individual IIO sensor drivers restore their configuration.
+
+Please drop the forward references to IIO sensor drivers.  They don't
+exist for this commit.
+
+The patch overall looks good to me but it seems it isn't based on the
+latest linux-next.  Please rebase.
+
+> diff --git a/drivers/platform/chrome/cros_ec_sensorhub_ring.c b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+> index 448f11ba5e62..9409633f1665 100644
+> --- a/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+> +++ b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
+> @@ -978,6 +978,32 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
+>  	sensorhub = container_of(nb, struct cros_ec_sensorhub, notifier);
+>  	ec_dev = sensorhub->ec->ec_dev;
+>  
+> +	if (cros_ec_get_host_event(ec_dev) &
+> +	    EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)) {
+
+It deserves a line of code comment.
+
+> +		int ret;
+> +
+> +		mutex_lock(&sensorhub->cmd_lock);
+> +		memset(&sensorhub->overflow_a, 0, sizeof(sensorhub->overflow_a));
+
+overflow_a was removed since 5d4991976df2 ("platform/chrome:
+cros_ec_sensorhub: Unwrap sample TS relative to FIFO TS").
+
+> @@ -1082,8 +1108,15 @@ int cros_ec_sensorhub_ring_add(struct cros_ec_sensorhub *sensorhub)
+>  	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
+>  		cros_ec_get_time_ns();
 > 
-> Because len is signed, the subsequent check (len > ec_dev->din_size) is
-> bypassed and memcpy(ec_dev->din, resp->data, len) converts the negative
-> length to a huge size_t (~2^64), causing a massive out-of-bounds kernel
-> memory overwrite and immediate kernel panic.
-> 
-> [...]
+> -	/* Register the notifier that will act as a top half interrupt. */
+> +	/*
+> +	 * Register the notifier that will act as a top half interrupt.
+> +	 * Use priority -1 so cros_ec_ready_event() (priority 0) refreshes EC
+> +	 * protocol state first, while FIFO state is still reset and re-enabled
+> +	 * before individual IIO sensor drivers (priority -2) restore their
+> +	 * configuration on reset.
+> +	 */
 
-Applied to
-
-    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
-
-[1/1] platform/chrome: cros_ec_rpmsg: validate response length before copying
-      commit: f68cde9d19631e9cdfe2fbb69566b54e91dbf746
-
-Thanks!
+Same here, drop the forward references to priority -2.

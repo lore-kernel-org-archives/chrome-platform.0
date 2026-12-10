@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796885564;
-	b=FCtawdfL5VdrX2V8OqPmVhzo1PKmiJZJs2KUlW8G8tiDy3dTASLjCkXJKrIbAP70Q/ZA
-	 MePhXjPVst29efvuHAcyS0XW5N/2vpFvKv/hrsZ3yp6M5E39vCXD7sekI0fRRisjqxZca
-	 +Dl6kwyiKRm/7LklvxWfA+te8gesk1ZtdywQaYvxVbojxkjfniLsZwOtYLv74NsQNyNRY
-	 1rK7hmRIkr3vNb9KlKrsbi6kDbt30EDNxfbamZswo9PFuupy4jzzbP4maEBImBCKk6g7O
-	 8zsQ4DC5SIXBJGLTgfHz/VKmHJkrtcj7OB24VA/gRq3ynUJIeQ05qvA6URbStFYtEbA==
+	t=1796890558;
+	b=cSHM60qrcA5xxKbWM1hFgBPBhkIPAM8qHwFMGMref/xFIDAU35WBxsb1JnZCfIH3vi59
+	 yyZfHKL0XOMruD28mlAqZnAtwYAY4A+iiPcs79CH5NGzfRrVWDSKITdSp+7Kqorozpss8
+	 /uePLIz+KY16dVvVj3ub6vwv0FiKxjZq9lU01ge27wwWuWdxCr2OvLP3BVv4UQOE4h/LB
+	 YAen1/L2YcQigfoXx6rpLogoiJrdTljugMxoN0rP5B9sgsFpCZta1ZbGcFNN9gCf21aHM
+	 WGQiM9NDmxfoSmjPx+YGqVm7d3ET4xfD81VJDib8oYUkR7T3Ml+ZnN+A7bPtDNShsUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796885564;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CAdK/PUQyATD8rzDjrg9EakcDD8rJpqmzST3/zKiF9w=;
-	b=08xw4rjxKW6Dr3F1kG3MIc7z1R5KQzOogqrYU7YizBShsHoOKw6Y5TeMD5K4SwolAwO5
-	 l4jutxcgR3yKmbv4+LAM3xSIB9iRhtbSE/LZL6zRiHfGw0yCcOy+5cdN3Yf8vneWrMA/Z
-	 s9JLSFDkrVK9HLRsdNIyvULtcsYuNQ4Zdb5Lk+l6EsITKuK5buIKWv8LmXMQw2DWPker6
-	 0WCw7e00mMrI3J7gWu5rWDVzDU47kkLmo5TVspLATbqIbDuxiDW24Sj3N7OY8YFIPPMbU
-	 jPa2wLkkqamYGT8sbzj59zpZzbqnj8k3heCFcgH8DxT/Gd4V1I+nTR1iBEvphoXlTdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890558;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1vASEcxQ68iPFJ5TZ3isyfiFHaZQpHmGYOJ+N9uBZcs=;
+	b=DN6d+kx8f3K2E9K4ouZXoVDnYwjcNBFPAWxx1+Wb5iUxTF6alpUmaKbg7plShsBAK2Jz
+	 Gjp2GCdP/kAzvG7LDx8gLq+tWvQEzmY3ZhTW1EEzDXtR7x+PnOmH8AkPrWANm7qRQ5Hol
+	 eOgEtBP4jO2moT3jvMHExFy/HG041nswaBSbyJe/Z4ZLVPb2oyr5UUfWOUWBjr8/FbwGp
+	 oI3FSnY9t+/OiKzNe95zHZ6MRkyKuGTjwripDP0qgy4HAp27bEgBCA/lUBwVfQ8FRUGs/
+	 +XLHNhfHUe3BY0nzFxzerqP51gwDZfNrTuyKZ+qmh3BeypHWvwG0ULfCVpbOLKCW97Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=chromium.org;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ZifvPWD/";
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEeypc1G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845FA606A323
-	for <chrome-platform@lists.linux.dev>; Thu, 10 Dec 2026 06:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 845FA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4091B606A31A;
+	Thu, 10 Dec 2026 08:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZifvPWD/
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so237391b3a.1
-        for <chrome-platform@lists.linux.dev>; Wed, 09 Dec 2026 22:52:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796885564; x=1797490364; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CAdK/PUQyATD8rzDjrg9EakcDD8rJpqmzST3/zKiF9w=;
-        b=ZifvPWD/OS8XU+x4M6O3ba0tbJ98aFT7O3hSkO8hiJFfWMCeVL7jWnIU+uQH4GtTFx
-         63vJqqnzmhlX6mVgdBid3BtdVZkc2mz3r1OP2mB3xl+pK+eOXsiIB2JtzsPq3jbkmwXZ
-         0pWK7KbGlDhf3wduEekTfbdte5CRmYrWEPGT4RnwNBDbNwzAbMamO6NL1w/OyiVKoLCa
-         AUCl+ChK0dwGaYhcPir2q5TtfvQC/i90vGjvK0TV4AT5nEt61GxWsWmFsN2M2Wr/gpd3
-         8BlXO07vRe3DhoT3iKuH+/jAUCp61zCgZ42/VIxj5+b9KS00/1c2rS31YPhQZDd3xNxD
-         5M1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796885564; x=1797490364;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CAdK/PUQyATD8rzDjrg9EakcDD8rJpqmzST3/zKiF9w=;
-        b=Agw0lNSkuL/J78xb/TwGuit0lpxDLL3oqjDRJRlfyppGpHKzo8LjCy9KPjZ5KdLMjB
-         tZI8plcZ8e/FCrVKnMi4D61h7Ij5+AhHTnE2Vb4ZHAHrF4lxcY9KvAoMulnH3gLNIw7/
-         7s0scxVx9Q3SQKpahPciRJXI/6xzywuPbfPTAbXGudKN3CMUILamq4H9tmBETr50Xl1W
-         a5exWPNxjJsozuxo3Nl1ZAUTltyl/tkh4PWWvXA58R8xP0JGEhbaPEP4JIUzAdX3eV2E
-         bQDEtyor2FJSC44oQ8QtCTnJFNymJiPjSA9VJngRZ2B5aa+IwGsDHeuPbOBHaW84sy71
-         s8ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGetwksR7/WJjKzLlcWwdYiO3Dm59RxUddrTv6aIlVcuWojKrcHej5L+1nzO9Rx0WHgf0+pSmh85dMhLUVjWCg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH0+L6MU3XxxMoEjXib3GCJYQveItqnD+H1UxsBLN8g/fyEPRWI
-	01UfsfdGTqYK0H7XKCwEvxSJdWyt8nXgurJDKsLXWgYhS8U8L0oot/LNP9M2RTwuvg==
-X-Gm-Gg: AZFdTZf1wnnxVKUdZcJ9ypEKQDSTvNAlEMfNJW7xSV+gT8iW7LD+aKCPnAiiAgjrTct
-	NcNsyDmuojrmcz1m8IEl8wyEMY9RFlk2tHpa2x1UqwU4+2O/ZmUKjnwMEwysCTDJdIQ76CKxp/R
-	g+q5i40mkOZ4AngFRTSAl+s+l4UzHxFFwqAGnrT4X9PanmUXR6vFmSL+AzZ1bQC+UUvhGWfGKfs
-	z8suhp53CXlCRl4EfXHx2de9qo9cNCkFVfdUrOIQgthpfw+37PWUnBtZWbCrcU1NieYXy+WqFtG
-	CyctKp9CG062lgxhPDRc1iDMrub4Ju143S+o/3nyFL3sz5Awg89kWPYVbOjNaJ7brmK9WHPwEN4
-	st7B0WYGF5CiK5j9F2cnG4Xs4nijGrqJARqfQkOnMSeiyaH+itKs7NLIHRcN3O8BLtEU+VLn4HJ
-	hSj5KWhi30q5wZqNvY1AHKm4DfyxsFrCDYaaaOL8kpyNT1aGvJ8M61AGtW60GwTYlFdlwrZTURn
-	++kippf38wYvPSt1NC5oBuwL4eKGSY2lCy21JN7j/q3cXCBGfHXaT8EiJeebNZExKTfFiZcew2M
-	jEFH/PFe1/CT9oQy777AQdYTxGsOpI+5aZeKwq9p7bOdup9Fj+ClK9mVFHKtKcvKTNDy1G594Zj
-	gADEbyEYr0yEWu7sdsYpkIYHYMzXIjpTTJfLYbkWjGKIcTwymRGYlqkxiE489uK72H+mFxee5D9
-	4aaX18LkArcoPh7ngcsVaULgmY9d3gekRc
-X-Received: by 2002:a17:90b:578f:b0:3b8:6e3f:5911 with SMTP id 98e67ed59e1d1-3b86f3613demr5000813a91.10.1796885563211;
-        Wed, 09 Dec 2026 22:52:43 -0800 (PST)
-Received: from google.com (196.126.197.35.bc.googleusercontent.com. [35.197.126.196])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f92d856sm1231153a91.3.2026.12.09.22.52.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 22:52:42 -0800 (PST)
-Sender: Benson Leung <bleung@google.com>
-Date: Wed, 9 Dec 2026 22:52:39 -0800
-From: Benson Leung <bleung@chromium.org>
-To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Cc: Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEeypc1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB911F00936;
+	Thu, 10 Dec 2026 08:15:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890557;
+	bh=1vASEcxQ68iPFJ5TZ3isyfiFHaZQpHmGYOJ+N9uBZcs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NEeypc1G4IeAgC+frb2/G35cHM+Z3bOeN56dAKd+t4/PCvg4D7wn7wrqtgc8X0+AV
+	 X5qa0dhH1rCzmDLcWDoPzLOIf2SB1aIxp9ewMHx7qVSQTb2sT19AzxYX1KnTGI66Lo
+	 Rk+t3M5lrasljP5K+15ln/KpwnBo/8Kba6BOdQvt8nc11hNNQLeRsRWlj0P+hHpkvi
+	 Kk/WDwJAZvf1I9hRrEP9ChstiISX5sBfEDc7wunidZf2vPuHXX1XliuPchTXVVNjLs
+	 xy5yKm+LztVZ7Vc97MuI4gpaACkrLJyBnHmTG9S2xj7izNr1sNG3OYwz+4eyL5J6QG
+	 JiFfDFUIccvCw==
+Date: Thu, 10 Dec 2026 16:15:53 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Wang Yang <yang.wang@deepcomputing.io>
+Cc: linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>,
+	Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
 	Guenter Roeck <groeck@chromium.org>,
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, shivakumarmar@google.com,
-	bleung@chromium.org, bleung@kernel.org
-Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Re-register cable on
- late SOP' discovery
-Message-ID: <axpMDSb2Ss80H1EF@google.com>
-References: <20261210064517.2061918-1-shivakumarmar@chromium.org>
+	chrome-platform@lists.linux.dev, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev
+Subject: Re: [PATCH v2 09/13] platform/chrome: Add SpacemiT K3 eSPI EC
+ transport
+Message-ID: <axpfuU2rVGf-ruKL@tzungbi-laptop>
+References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+ <20261204042112.2985112-10-yang.wang@deepcomputing.io>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -106,67 +62,247 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="MZTgNvYIloSxBjVp"
-Content-Disposition: inline
-In-Reply-To: <20261210064517.2061918-1-shivakumarmar@chromium.org>
-
---MZTgNvYIloSxBjVp
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261204042112.2985112-10-yang.wang@deepcomputing.io>
 
-Hi Shiva kumar Martalu Gachanti,
+On Fri, Dec 04, 2026 at 12:21:07PM +0800, Wang Yang wrote:
+> Map the K3 non-linear window and reuse the common LPC-style protocol
+> helpers. Keep K3 readiness, five-second timeout and link recovery
+> in the vendor backend. Recover a timed-out link without replaying
+> a command that may already have executed. Let the EC core request
+> the firmware-configured event IRQ.
+> 
+> Use module cros_ec_espi_spacemit, CONFIG_CROS_EC_SPACEMIT_K3 and
+> compatible spacemit,k3-cros-ec. This is a K3-specific interface.
+> 
+> Require the firmware event IRQ before accessing the EC. Serialize host
+> commands and direct memory reads with link recovery. Retry transient
+> negotiation failures, then wait for the EC ID on the established link.
+> Give the already negotiated link time to publish its ID before resetting
+> it at probe. Recover synchronously during protocol negotiation. Once
+> the core installs the dedicated GPIO IRQ action, defer link recovery to
+> a workqueue so the GPIO bank thread can service other pins. Prevent
+> queued recovery from outliving a failed probe. Reject window accesses
+> while recovery is active. Check request and response sizes against the
+> K3 packet window.
+> 
+> Check a pending link recovery before enabling the event IRQ on resume.
+> Prepared with OpenAI Codex assistance.
 
-Thanks for your hard work on this!
+The commit message reads like a list of implementation details rather than
+a high-level summary.
 
-On Thu, Dec 10, 2026 at 06:45:17AM +0000, Shiva kumar Martalu Gachanti wrot=
-e:
-> When the EC negotiates with docks that trigger repeated VCONN swaps
-> (such as in DRP Try.SRC mode), SOP' cable discovery can be delayed.
-> Currently, cros_ec_typec registers the cable sysfs object early with
-> blank (0x0) identity VDOs and marks sop_prime_disc_done =3D true.
-> Subsequent SOP' discovery notifications are then ignored, leaving the
-> cable identity VDOs blank and core cable descriptor properties (active,
-> pd_revision, and plug type) stale.
->=20
-> On systems such as Brya/Redrix connected to a Thunderbolt 4 dock with an
-> e-marked cable, this blank cable identity causes userspace (typecd) to
-> reject USB4 mode entry and fall back to DP Alt Mode. Simply calling
-> typec_cable_set_identity() is insufficient because the cable's active
-> state, pd_revision, plug_type, and plug alternate modes are all set
-> during registration and must be updated cleanly as well.
->=20
-> Update cros_typec_handle_status() and cros_typec_handle_sop_prime_disc()
-> to re-evaluate SOP' discovery when a placeholder cable with zero
-> id_header is present:
-> 1. Allow cros_typec_handle_status() to re-invoke SOP' discovery if the
->    registered cable still has a zero id_header.
-> 2. Keep the existing placeholder cable if valid identity VDOs are still
->    unavailable on a subsequent check.
-> 3. Once valid SOP' identity VDOs arrive, tear down the placeholder cable
->    (along with its plug and altmodes) via cros_typec_remove_cable()
->    before parsing the new identity and re-registering the cable cleanly.
->=20
-> Fixes: 8b46a212ad11 ("platform/chrome: cros_ec_typec: Register cable")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+> @@ -160,6 +160,18 @@ config CROS_EC_LPC
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called cros_ec_lpcs.
+>  
+> +config CROS_EC_SPACEMIT_K3
 
-Tested-by: Benson Leung <bleung@chromium.org>
-Reviewed-by: Benson Leung <bleung@chromium.org>
+Forgot to rename?  See comments below.
 
-Thanks!
-Benson=20
+> +	tristate "SpacemiT K3 ChromeOS EC over eSPI"
 
---MZTgNvYIloSxBjVp
-Content-Type: application/pgp-signature; name=signature.asc
+Remove the "K3" and position the driver to support SpacemiT ChromeOS EC.
 
------BEGIN PGP SIGNATURE-----
+> +	depends on CROS_EC && SPACEMIT_ESPI_BUS
+> +	select CROS_EC_LPC_PROTO
+> +	help
+> +	  Support a ChromeOS EC connected through the SpacemiT K3 eSPI
+> +	  peripheral shared-memory window. The transport supports host
+> +	  command protocol versions 2 and 3 and EC event interrupts.
 
-iHUEABYKAB0WIQQCtZK6p/AktxXfkOlzbaomhzOwwgUCaxpMNwAKCRBzbaomhzOw
-woSJAP9ND2GiM57pNFSbbDK1qER/Y/ElmX0AazzmGBIOznWvEQEAwGQ20ytDjHvW
-OP7G0Lw64uQ6MQS9Az39sb8v4zMYjAM=
-=tmdv
------END PGP SIGNATURE-----
+Newer transport drivers usually support version 3 only.  I'm curious why
+it supports version 2 as well.
 
---MZTgNvYIloSxBjVp--
+> +
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called cros_ec_espi_spacemit.
+
+As the module name suggests, the Kconfig should be renamed to
+CROS_EC_ESPI_SPACEMIT.
+
+> diff --git a/drivers/platform/chrome/Makefile b/drivers/platform/chrome/Makefile
+> index 00d3d9fba1e0..a0731d359104 100644
+> --- a/drivers/platform/chrome/Makefile
+> +++ b/drivers/platform/chrome/Makefile
+> @@ -15,6 +15,7 @@ obj-$(CONFIG_CROS_EC_I2C)		+= cros_ec_i2c.o
+>  obj-$(CONFIG_CROS_EC_ISHTP)		+= cros_ec_ishtp.o
+>  obj-$(CONFIG_CROS_TYPEC_SWITCH)		+= cros_typec_switch.o
+>  obj-$(CONFIG_CROS_EC_RPMSG)		+= cros_ec_rpmsg.o
+> +obj-$(CONFIG_CROS_EC_SPACEMIT_K3)	+= cros_ec_espi_spacemit.o
+
+As the file name suggests, the Kconfig should be renamed to
+CROS_EC_ESPI_SPACEMIT.
+
+> diff --git a/drivers/platform/chrome/cros_ec_espi_spacemit.c b/drivers/platform/chrome/cros_ec_espi_spacemit.c
+> new file mode 100644
+> index 000000000000..cb5c37d1a24d
+> --- /dev/null
+> +++ b/drivers/platform/chrome/cros_ec_espi_spacemit.c
+> @@ -0,0 +1,568 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * ChromeOS EC interface for the SpacemiT K3 eSPI controller
+> + *
+> + * Copyright (c) 2012 The Chromium OS Authors.
+> + * Copyright (c) 2024 SpacemiT, Inc.
+
+Only the SpacemiT copyright is needed here.
+
+> +static int cros_ec_espi_read_bytes(struct cros_ec_device *ec,
+> +				   unsigned int offset, unsigned int length,
+> +				   u8 *dest)
+> +{
+...
+> +	if (offset == EC_LPC_ADDR_HOST_CMD) {
+> +		if (*dest == ESPI_INVALID_STATUS_VALUE)
+> +			ec_espi->invalid_status_polls++;
+> +		else
+> +			ec_espi->invalid_status_polls = 0;
+> +	}
+> +
+> +	if (offset == EC_LPC_ADDR_HOST_CMD &&
+> +	    ec_espi->invalid_status_polls >= ESPI_INVALID_STATUS_MAX_POLLS)
+> +		return -ETIMEDOUT;
+
+The two if-blocks can be combined.  invalid_status_polls is only possible
+to reach ESPI_INVALID_STATUS_MAX_POLLS after it is incremented.
+
+> +static int cros_ec_pkt_xfer_espi_once(struct cros_ec_device *ec,
+> +				      struct cros_ec_command *msg)
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +
+> +	if (msg->outsize > EC_LPC_HOST_PACKET_SIZE - sizeof(struct ec_host_request) ||
+> +	    msg->insize > EC_LPC_HOST_PACKET_SIZE - sizeof(struct ec_host_response))
+> +		return -EMSGSIZE;
+> +
+> +	ec_espi->invalid_status_polls = 0;
+> +	usleep_range(500, 1000);
+
+Why the delay?
+
+> +static int cros_ec_cmd_xfer_espi_once(struct cros_ec_device *ec,
+> +				      struct cros_ec_command *msg)
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +
+> +	if (msg->outsize > ESPI_HOST_PARAM_SIZE || msg->insize > ESPI_HOST_PARAM_SIZE)
+> +		return -EMSGSIZE;
+> +
+> +	ec_espi->invalid_status_polls = 0;
+> +	usleep_range(500, 1000);
+
+Same here, why the delay?
+
+> +static int cros_ec_espi_read_id(struct cros_ec_device *ec, u8 *buf)
+> +{
+> +	return cros_ec_espi_read_bytes(ec, EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID, 2, buf);
+> +}
+
+What is the expected return value of the function?
+
+> +static int cros_ec_espi_wait_for_id(struct cros_ec_device *ec,
+> +				    unsigned long deadline)
+> +{
+> +	u8 id[2];
+> +	int ret;
+> +
+> +	do {
+> +		ret = cros_ec_espi_read_id(ec, id);
+> +		if (ret < 0)
+> +			return ret;
+> +		if (cros_ec_espi_valid_id(id)) {
+> +			/* The ID appears before the command window is ready. */
+> +			msleep(100);
+
+If the msleep() is for waiting until the command window is ready, the
+function should be renamed to something like
+cros_ec_espi_wait_until_ready().
+
+> +static int cros_ec_espi_recover_controller(struct cros_ec_device *ec,
+> +					   unsigned long deadline)
+> +{
+> +	unsigned long interval = msecs_to_jiffies(ESPI_RECOVERY_RETRY_INTERVAL_MS);
+> +	int ret;
+> +
+> +	do {
+> +		ret = spacemit_k3_espi_recover(ec->dev->parent);
+> +		if (!ret)
+> +			return cros_ec_espi_wait_for_id(ec, deadline);
+> +		if (ret != -ETIMEDOUT && ret != -EBUSY && ret != -EIO)
+> +			return ret;
+> +		if (time_after_eq(jiffies + interval, deadline))
+> +			break;
+
+It can return ret or an error code directly.
+
+> +		msleep(ESPI_RECOVERY_RETRY_INTERVAL_MS);
+> +	} while (time_before(jiffies, deadline));
+
+And the loop can be converted to a pure for(;;) (i.e., no need to check
+for time_before() as the time_after_eq() already checks).
+
+> +static int cros_ec_espi_xfer(struct cros_ec_device *ec,
+> +			     struct cros_ec_command *msg,
+> +			     int (*xfer_once)(struct cros_ec_device *ec,
+> +					      struct cros_ec_command *msg))
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +	int ret;
+> +
+> +	mutex_lock(&ec_espi->io_mutex);
+> +	ret = cros_ec_espi_ensure_ready(ec);
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	ret = xfer_once(ec, msg);
+> +	/*
+> +	 * A lost completion does not mean that the EC did not execute the
+> +	 * command. Repair the link without replaying a potentially destructive
+> +	 * operation, such as an I2C passthrough write.
+> +	 */
+
+What does the comment mean?
+
+> +	if (ret == -ETIMEDOUT) {
+> +		ec_espi->needs_recovery = true;
+> +		cros_ec_espi_ensure_ready(ec);
+
+Why does it call cros_ec_espi_ensure_ready() in the error handling path?
+
+> +static int cros_ec_espi_readmem(struct cros_ec_device *ec, unsigned int offset,
+> +				unsigned int bytes, void *dest)
+> +{
+> +	struct cros_ec_espi *ec_espi = ec->priv;
+> +	int ret;
+> +
+> +	mutex_lock(&ec_espi->io_mutex);
+> +	ret = cros_ec_espi_ensure_ready(ec);
+> +	if (!ret)
+> +		ret = cros_ec_lpc_readmem(ec, &cros_ec_espi_io, EC_LPC_ADDR_MEMMAP,
+> +					  offset, bytes, dest);
+
+To be neat, use an "unlock" label and goto just like cros_ec_espi_xfer().
+
+> +static int cros_ec_espi_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct cros_ec_device *ec;
+> +	struct cros_ec_espi *ec_espi;
+> +	struct resource *res;
+> +	int irq, ret;
+> +
+> +	irq = platform_get_irq(pdev, 0);
+> +	if (irq < 0)
+> +		return irq;
+> +
+> +	ec_espi = devm_kzalloc(dev, sizeof(*ec_espi), GFP_KERNEL);
+> +	if (!ec_espi)
+> +		return -ENOMEM;
+> +
+> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+> +	if (!res || resource_size(res) < 0x300)
+
+The magic number deserves a comment.

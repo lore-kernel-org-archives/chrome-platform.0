@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354456;
-	b=es90BtyjBIpT3P/eZtC8bIxtogJK6HluPIMdrSvpxH7sBxWXcZ6vR9pj5+vyWee+6ZLG
-	 WJ6Otul9/kZLD3s/ed7Qbmcu4mtRzjs9w+p/z2s2G6z+GcSrnk1T+9ydLSHZkN6J8Gv9C
-	 rSYpR7EUHkvFjQelrZ3LfCnAX7hIVzewb2b1mloTaltk6b9RcR6boJhVekETtlAXfMh9r
-	 yoTaSkaQUBZxbGK59dhvI632XmQKymaY0PIJA0eEfb4FTBIwVMN5CsivW4MVTr8vr7oi4
-	 PJ2LM0kRJjnIaaGBsNehKacuL1s29jydoNmjAZyzVaaRd8C8cwxGj4oGPWloXXXQXkw==
+	t=1797354462;
+	b=fnaiVgzE6Wbm3/HMB0Outu5OkTp4rahH5dliDewsLI18fwkpOcLzmklpatbC1BAd6w0/
+	 V4nrITQSnvByjRgopRCvQw6Q2vzmLVihLuruyBYhJVPAv/dRFh9sj/gt6wZ9orD13lDbF
+	 dZZXp7tkjL8iH+nbXHoVnx5u6d+TjQIbqNTCT8XD9UMCWRDdRtDBrd5HJQydYFfveMWdr
+	 vA8bJY047gpXA6VRcYZWey8L4Zm02vTmh6EGr+HIZE5LBeqwv5UijsR/QIWiFhjK7wrfh
+	 k56v8X1Ug0dAlJwNOwWVFxbGGJ6RMRvEd+gJd0DVVP34StILN0bOq4hgSR4iUt2/AdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
-	b=XeHXxqkGqngri1Bc+cn0rE7KdZBJIGPZkctqZ9nkjIEIDp5uFOBIyU0UNB6+mxTSkfEx
-	 uDWMtQzcNmABk5ROkZ1YL1Gm3RFBjyfiUuC0iJkGvVrFXKKPxDYW6R7cJ/AmT7HFjLyfJ
-	 Fvx85iSZfYA6tETHxq2LZAuC0c5WIpK3HZgGOTvXErGKlv3i5YjuVDHWTr0BSGwRvSbw4
-	 iFqAHJtaVSvU3kUXdmaD5oKjfvQKJFSmZq/Muu040eH22IvF6K6mD1TzG0uUFW4e3RzTh
-	 LrVr+GsCMwkTb/+lqNRvff8mIsUkrjKBtJ3M0ymxWywwNYGUq1YSqZIwJo91aPSXFgQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=49bYqyVkMmPKMApbjuj2EAgtB/o3wduvYU4L5nlTajw=;
+	b=Advz8mzzjLJ+GW35EORgWNUIFFgEkCjReL0uL+VXRbqlqB6+96RCN2wKCjxu+nSc7GgX
+	 ynb/4A7i/H2Vf2scTrm+mIrVFyCXv3EDMv3mlcHDglk7+GAhre7Fv4ILzVIMBGuJdjCuB
+	 ootyCJSxcdy9YnDUHiAZ8fOlkRFXlwD+OYz5VDY5scathzJuM99Xm2b9IUChrkiaA/Chb
+	 SCOTbHJ1P7YH4F/pJ3e1kkBPb6zdXVwsVit0I4Rs+Gs52hYIwWrwcW+Ow2wr53NSsBClI
+	 krTRe9B2Jfg+Qf76NFVuCD4nXAjw8j+j50to2SmhFwi3nG/3cDTcyTA7F5BXcoqEZFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=myHgbdi+;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dolm4CPW;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DDF606A31F
-	for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 17:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DDF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95141606A31F
+	for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 17:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95141606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=myHgbdi+
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-863a494dddaso1829140a34.1
-        for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 09:07:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Dolm4CPW
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4a41f46d629so982770b6e.3
+        for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 09:07:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797354455; x=1797959255; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
-        b=myHgbdi+zkIu3XyiC4sPO6UalJ6mKBcXlefVCvphZPuyY5xTq1+rugv91j36TTluNo
-         zI4AYHJywcuno07DRO6adyFg4uKFhxJjVTe4CNYBDKtU6hvTMvoq8nbu5ncwWIKuTtyh
-         n4iFhLAxYywQbJK0N4zIybpgdT6nDAVFgE7XnfUohTYmdnB62SzJ9ZSBjRX6bIN4Peco
-         uskQ9796qdvPvViQ/4XxWj7Z5aE8zxxXgUZ53Dllg1YoY94rl6mtn8vHMfQ9h1p/ihpR
-         qDowwdE+skh/4FmUFwDm5HmTESnus3TuunkanTJ2P9gUK26MB7DP4VsvRHfkwMNcmuq1
-         BB6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354455; x=1797959255;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797354460; x=1797959260; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
-        b=hrn9eZmEwCw8giDK4yV7cxKCQEfblOPuquTH8DjKVWEOfDxiId692RuAAgyZrn1Vod
-         5s1/K7TdaQJmcvUIIRwo8ceEVz1tSCNEkLJQdMPevguH+y0aPpFfZP/0k7mzxw+CggT7
-         yFsrNsKiIBKhWt++4uWAx3lMoytbSt6113z4laNZ+4WvbxU0FlwCFzD6M5hcIBUizpyt
-         RvSYCzYckIGCBM2ygdLYyskLW1Mc//+lvmDfoyvQEaswHWAMPbXT+Rizb8zaDhraypMC
-         1+jiy9ImB6r6tEOhKPaY1DBVHrst4ZS5qz5imxy6LNeS+DwPdvpVvhSyZPHw0dSZC20o
-         rUzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfrXjmREuBeHVd06d+8OEB+9rKUeUZ8WreJ1+DW8nrOOeXa53XIA1FxMZe2LQwskg/xjOaDQsLFDam7HCrTu8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH+a4CHM8QhwiSDsPO/tNtOiI5yVYt47Xi1hmxpJqj1ylnaMA9p
-	g64mXeiezCMRKxNQKLtscbXhbUAjo2T8sDJXAOJwKTDBh9cynGPUlxxXXjjHiFeIzCavDZPulFR
-	hCRNdqWMz9dXv8yYjYLKvTA==
-X-Received: from ioid3.prod.google.com ([2002:a05:6602:1843:b0:9c7:5697:9ad7])
+        bh=49bYqyVkMmPKMApbjuj2EAgtB/o3wduvYU4L5nlTajw=;
+        b=Dolm4CPWY4YrnVi1tQNtSmkvbn4rrhq4VybP8kj/8OO8OtmKNrw06ND42zyRvR1ytM
+         n2SpopXdhHEfNEtlPyTL9lUmAPHYyw4Lz+iA0AyjcMSdQN+upGUi9btKPs+BzL2Oc4Re
+         jaW1fsTtG2kexLBNC3M+ZzaCTUWonrwGMqQmUonR8k4qC54x4s9p5ECUt3N10VWdmeos
+         nxS0eYHRJVBxisjk+AnzWZzHjlC8GBLqpRrkxx6iJUS228k64IKGWLl0tcHTeKy++12N
+         cjxcf0ZmwXSPuD/piyYe6gNhfkbrg141jU4nr8/cQkoO6DFS8wWMBqldvEx5R7qSXgAV
+         r06w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797354460; x=1797959260;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=49bYqyVkMmPKMApbjuj2EAgtB/o3wduvYU4L5nlTajw=;
+        b=leKc7233S1oVsx0QKtRCqi+tJ+Vlp826qruQbuZJgETFc6QD4AqVPVg4pgxtJcr+/0
+         Ut6yDWUSwI/ywNJpSu8sLkyKet0kH39agFXxgRrt4Jl1aNS3Xwfpls4JBc05RgLwu2O1
+         t3wxIfFGRyKU1TyHp8mcevzcatR6SXo0+Z/MTy/87FkumzhJrczuc0Gi2Cre3th5aZjc
+         ECrVVi84kuuxSo4TTm/pIQBqfA9MNyJHtzZsjWLazHd7x9+cwzG/Dq3jk8fBTZuEoCA/
+         Qedt9H+2Cvw16PflHPb67EtfXh4BntCOU+VbP2f0MeG6Hg7WLRnnI+zzA49kJYfQBeiw
+         TSmw==
+X-Forwarded-Encrypted: i=1; AL+hErF0+dpHxd4y4+Fp3cuS1hmO4JBJp+dFwMoQceOmA92V5+QAnG34V1cuO4PC9JahTQ/36NtEX21eja/HZsEHtr4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/5D09mxYB8ad8dJLutwpyEQgYQS3G9ybOHlWptLr6dozxTjIwO
+	c7qPLQhv8TytxZ1oXymIkcBowHaf9/1iOE8G8eXwjA74YXB4pS7CgzZ/YlGR3UkOzGDBhjviFUY
+	7AeAHUnr+S6QW97EwUOHzeg==
+X-Received: from oicub1-n2.prod.google.com ([2002:a05:6809:881:20b0:535:ea48:225c])
  (user=asemjonovs job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1f13:b0:6dd:c600:ec2e with SMTP id 006d021491bc7-71dbada022emr2194507eaf.19.1797354455216;
- Tue, 15 Dec 2026 09:07:35 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:07:28 -0700
+ 2002:a05:6808:c165:b0:55c:856:8216 with SMTP id 5614622812f47-581e54c6265mr194974b6e.37.1797354459907;
+ Tue, 15 Dec 2026 09:07:39 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:07:29 -0700
+In-Reply-To: <20261215170731.1515649-1-asemjonovs@google.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <20261215170731.1515649-1-asemjonovs@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215170731.1515649-1-asemjonovs@google.com>
-Subject: [PATCH 0/3] ACPI: EC / cros_ec_lpc: Drain EC work on S0ix resume
+Message-ID: <20261215170731.1515649-2-asemjonovs@google.com>
+Subject: [PATCH 1/3] ACPI: EC: Add acpi_ec_drain_work() helper
 From: Al Semjonovs <asemjonovs@google.com>
 To: rafael@kernel.org, lenb@kernel.org, bleung@chromium.org, 
 	tzungbi@kernel.org
@@ -87,41 +91,78 @@ Cc: groeck@chromium.org, linux-acpi@vger.kernel.org,
 	Al Semjonovs <asemjonovs@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On x86 ChromeOS platforms, the ChromeOS EC masks LPC_HOST_EVENT_SCI
-during S0ix and only restores it when cros_ec_lpc_complete() sends
-HOST_SLEEP_EVENT_S0IX_RESUME at the end of dpm_complete(). Because
-acpi_s2idle_restore() has already run earlier in the resume path, any
-EC-backed ACPI wake events (such as _Q1D for tablet mode or _Q02 for
-lid open) are dispatched asynchronously to ec_wq, ec_query_wq, and
-kacpi_notify_wq with no subsequent flush before userspace is thawed.
+Export acpi_ec_drain_work() so platform drivers that unmask EC SCI
+events during late/complete resume (after acpi_s2idle_restore() has
+already run) can synchronously drain pending EC events and queries.
 
-As a result, userspace can read sysfs wakeup_source event counts before
-the corresponding ACPI Notify() handler calls acpi_pm_wakeup_event(),
-causing user-triggered wakes to be misclassified as dark resumes.
+Kick advance_transaction(first_ec, false) under first_ec->lock to
+immediately detect any pending ACPI_EC_FLAG_SCI without waiting on GPE
+IRQ delivery, then loop __acpi_ec_flush_work() until events_in_progress
++ queries_in_progress reaches zero, bounded by ACPI_EC_CLEAR_MAX.
 
-This series:
-1. Adds and exports acpi_ec_drain_work() in drivers/acpi/ec.c to kick
-   pending EC SCI detection and drain ec_wq/ec_query_wq until
-   events_in_progress + queries_in_progress reaches zero.
-2. Mirrors acpi_s2idle_restore() in cros_ec_lpc_complete() on
-   non-firmware-assisted (!pm_suspend_via_firmware()) resume right after
-   cros_ec_resume_complete() unmasks EC SCIs.
-3. Adds KUnit tests (CONFIG_ACPI_EC_KUNIT_TEST) covering
-   acpi_ec_drain_work() (3/3 passed under x86_64 QEMU).
+Signed-off-by: Al Semjonovs <asemjonovs@google.com>
+---
+ drivers/acpi/ec.c    | 26 ++++++++++++++++++++++++++
+ include/linux/acpi.h |  2 ++
+ 2 files changed, 28 insertions(+)
 
-Al Semjonovs (3):
-  ACPI: EC: Add acpi_ec_drain_work() helper
-  platform/chrome: cros_ec_lpc: Drain ACPI EC work on S0ix resume
-  ACPI: EC: Add KUnit tests for acpi_ec_drain_work()
-
- drivers/acpi/Kconfig                  |  10 +++
- drivers/acpi/ec.c                     |  30 +++++++
- drivers/acpi/ec_test.c                | 116 ++++++++++++++++++++++++++
- drivers/platform/chrome/cros_ec_lpc.c |   6 ++
- include/linux/acpi.h                  |   2 +
- 5 files changed, 164 insertions(+)
- create mode 100644 drivers/acpi/ec_test.c
-
+diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
+index 25399f6dde7e2..e08c1106b236b 100644
+--- a/drivers/acpi/ec.c
++++ b/drivers/acpi/ec.c
+@@ -2139,6 +2139,32 @@ static bool acpi_ec_work_in_progress(struct acpi_ec *ec)
+ 	return ec->events_in_progress + ec->queries_in_progress > 0;
+ }
+ 
++void acpi_ec_drain_work(void)
++{
++	bool work_in_progress;
++	int i;
++
++	if (!first_ec || !ec_wq)
++		return;
++
++	spin_lock_irq(&first_ec->lock);
++	advance_transaction(first_ec, false);
++	work_in_progress = acpi_ec_work_in_progress(first_ec);
++	spin_unlock_irq(&first_ec->lock);
++
++	for (i = 0; work_in_progress && i < ACPI_EC_CLEAR_MAX; i++) {
++		__acpi_ec_flush_work();
++
++		spin_lock_irq(&first_ec->lock);
++		work_in_progress = acpi_ec_work_in_progress(first_ec);
++		spin_unlock_irq(&first_ec->lock);
++	}
++
++	if (unlikely(work_in_progress))
++		pr_warn("Warning: Maximum of %d EC events drained\n", i);
++}
++EXPORT_SYMBOL_GPL(acpi_ec_drain_work);
++
+ bool acpi_ec_dispatch_gpe(void)
+ {
+ 	bool work_in_progress = false;
+diff --git a/include/linux/acpi.h b/include/linux/acpi.h
+index 4d5ee84c468ba..9a78bb54e964c 100644
+--- a/include/linux/acpi.h
++++ b/include/linux/acpi.h
+@@ -1166,6 +1166,7 @@ int acpi_subsys_freeze(struct device *dev);
+ int acpi_subsys_poweroff(struct device *dev);
+ void acpi_ec_mark_gpe_for_wake(void);
+ void acpi_ec_set_gpe_wake_mask(u8 action);
++void acpi_ec_drain_work(void);
+ int acpi_subsys_restore_early(struct device *dev);
+ #else
+ static inline int acpi_subsys_prepare(struct device *dev) { return 0; }
+@@ -1178,6 +1179,7 @@ static inline int acpi_subsys_poweroff(struct device *dev) { return 0; }
+ static inline int acpi_subsys_restore_early(struct device *dev) { return 0; }
+ static inline void acpi_ec_mark_gpe_for_wake(void) {}
+ static inline void acpi_ec_set_gpe_wake_mask(u8 action) {}
++static inline void acpi_ec_drain_work(void) {}
+ #endif
+ 
+ #ifdef CONFIG_ACPI
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

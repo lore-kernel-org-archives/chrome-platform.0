@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361469;
-	b=OS375uRW+mdBNSjssh1vhqKJqOv3jLZTwlhJcfCwnUjl+OX6l5dwVMoRbqGtil37Jdf5
-	 lmwI3xUt1EmFI1SUQCPR/ULg1CdaIl8QONENKpNdIkEPmWg4JQJe7iUkw7t0txPJQ7jFg
-	 TgwrZMYusgJlAB5Bhc/b15w6HGlDh7QgZj3aOilyuX6TA6ALRsPx5J/PZW0tfTNsf/0oN
-	 qvb0R3217tNdFogIKQjvgzD+USPPy0kzB87mp5Al7qlrT3InjYGVDWVXvc26v/GqqhNVc
-	 LNv7V/JFhSCXnPLocCOd4SQAWt6tk1XJfPzgyqpU+yHs9K7aTnJ45/iot7LrkizlnjA==
+	t=1797377701;
+	b=LiC1ACOlrSDpMzTDbGIx+AJjQ6eghL8wehARan3fPSz93EzSdckYdgSY7+zrw5uUNLvR
+	 5PNvil+te0Bn+yQHLicEbMJsJ5o+UiONHA/on/yIWl0VGJmZ6AWKuvVHZmDtEoREskndt
+	 wqunwDACZWnrd37GcW7q7gDdcRaN75bJpwWni4Ruy1GJkj2hYelZoXlq2b5TSybX4wXFm
+	 8rsMdPcyaAg1WIAbIgchw6T+PLb3rzhhLavJaVLFaUccxtP003vrzW1KJdiEYh78EEPtr
+	 npR9dQhmk9amyaPYqgVab4YAjIFDGpAgmWBMizpeRXqjInLd5JzBXyHsDDCZEVqeSQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377701;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tY2TJnEdBxMyTPdYooaHWE4mea2FSLaO3JHIkmIy8LE=;
-	b=1NQS7TGpswsUBNzycnFmuy1LXlplzChfYElEIe2eklhD7nCC7sV/qWY2nb0FhVVgn3vi
-	 9jrURe4FSi3xws3CFH8uLLeT+Rsj6WJD3knakZyD3vBgtYhsH5q08NQvYgK7iq9RXwBXS
-	 zRHootDLPQqjCk/d/pzbWt8Ab6QdcDS1K1Zuxu5txGoiU5A7IXZKjVy2zUwCH8WR3zGvb
-	 tkyfVNcJdA4r9jFhvcL+54ZtXq8xeSzHvJbkSGoAL/a8TALfPhHgO3D1/YxiPo8XCAvKX
-	 tvvL+FuZ8qkEi/b1MQs5nAvSeCpXwEmArTnW6sNzMJYv/7Ai/VnmMkgcDr5KeDnKw4w==
+	bh=WNyQaYQ5ACQk/i+xk+IXsmnNNqQdnt/bgDFLuKI0D5s=;
+	b=lbot1Q4S+SoZrXloMRB3CrsO5Ep3D+H94M1wqlDaFkK20L8HG+h5LEZ1zTfG2NWsC1zO
+	 LZ53Xrs0yKld7NB+HFRvpFYfSbEtov0OjzmQl0kEiqsZ9QwEv2Ik3Vohn7wajXtHk1max
+	 qQFTdwqhQYceScjLM8kVUUY3haQl7r9WhwPUDNdeked/eARQViM9X2iIlKyEsSHkvKiEd
+	 +IAv75nkD9uvCpRslzGj8mnTK8M6cINi+kLhFOHL7nf8XEPA4eGCwMY4THy0LdB2YbREh
+	 ZnCkBxDPW8FEytT/8mAi1j0gZ75xscwy2kClLmoSPkmx0zb5jRpYnP6piIDsezaODVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWtMUuR2;
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmMLC4Gp;
+	arc=none smtp.remote-ip=74.125.224.130
+Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568E4606A31D
-	for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 19:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568E4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A19F606A31D
+	for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 23:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A19F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWtMUuR2
-Received: by mail-oo2-f8.google.com with SMTP id 006d021491bc7-71702e8143cso310321eaf.0
-        for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 11:04:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmMLC4Gp
+Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b7bf7aef7eso30677b3.1
+        for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 15:35:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797361468; x=1797966268; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797377699; x=1797982499; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tY2TJnEdBxMyTPdYooaHWE4mea2FSLaO3JHIkmIy8LE=;
-        b=rWtMUuR2z1Bs4CBAzU4+2/xOmLz0bN0ovcx/hQ5JtJQ7Ut2POw0YWpqIHDul7wmceL
-         teAeguIkhOkGl8zjHte/PCpLGEUf+RomNJmR+1yvipcBWuSjgkJTvopoE4ceYfkOAuIZ
-         l2WOzyQR7nrk0/11tHqiWqF/FK/0upXmAwwjk8wZwCDc4D91I7WbQAFGw+5khElpTmod
-         r2NnAWTT7xLf6eHrri3nWpgS3tiy56TuPeP/Jbg8ple91QP4KsZ1dHa092RA/C4Wtm0h
-         orRURIbJQmseU9dOjiw6rmp70PuyveiLdfAVQUEjwc2W+2YeD+mgXCh50BaFZsS2VJye
-         /9Zw==
+        bh=WNyQaYQ5ACQk/i+xk+IXsmnNNqQdnt/bgDFLuKI0D5s=;
+        b=NmMLC4GpYheu7WS1bfqwa9waJeqYB/Qs6q/ciQtE3FtHx+48b/t2FVMrTvuhpv1Cjc
+         v0wa19ywor6DmmI6BA87wouAbWAEruMxge3k5mOdmjkxF+8vlkPMo2d19xSO4vhTar6H
+         dj7LNu5Baip6gReN6gzX0/q8Hv/OEWUnVGG2unHmZdHOPv0otL9+Nc67wW7JrcLfsVeq
+         pb8jEQcGRB70I1dNxv1UWJY6IZSw8NHBA4Qwi/zMtx4dMUGIt5VTltIMfmtEv1jRsP7R
+         +xQKysm511bOOuXhGP73vxm+hAq9fU5rOmALWs802LCAsaKiBaIB474cfMy1kZuNuj6F
+         S8SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797361468; x=1797966268;
+        d=1e100.net; s=20260707; t=1797377699; x=1797982499;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tY2TJnEdBxMyTPdYooaHWE4mea2FSLaO3JHIkmIy8LE=;
-        b=Vg3ffZg3HGwuEJ1C0rk7O7QtSyxhrHD5FNIQJvL2JoKkYDWJwzjYBMroLP1Ho2fn4U
-         RFWg9OLX+mTpQIz3YV1loJVEJg9jwO1eIzSeBbtU3Mq9/fhwpThee3YHpSDufEUiRVZc
-         W89uyed1tuzFezADEkZ9/uAx6SiHN6MxPoHFnefnE/rVlcSi7S2rG+siXpRQDbkmYjud
-         /hyrWXQkXgGohdNeglXb5eP3fveC7wSH3ca2GSnEcwBdWqRcqQXhrlCHrZpfvUzDnYbc
-         BC4lEu4h2KbWbu4NLKTdT4CsySRcgk6RK1rlPT1ZxlMMaHjBNnLtUy046OpipPdRQBlr
-         suaw==
-X-Forwarded-Encrypted: i=1; AL+hErEcQ/jCLkD9YE1riO6sz1qxMG/XYrcVwADU6NxC9rcppE++4RXzV62aB6MZkFbqUKXNiYnRzT54ZdW7y+3f9wY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEn92/dyXj5AjIOG6tnhF7cglXaXEnXyMppAfliq5MDYxGprFzE
-	VsfmvJz0FtepqbqkHBmzvgn51IDRTGBSlYNd+Jf7DVRtdCvKeDJT4tEb
-X-Gm-Gg: AZFdTZc9tVI7OQ5qB+MOWIwHTr8Zbg24m6wmdeUdeFAswr7Ygu32GJUYYFZtkSU1NRG
-	C+psr2cTJfRZOx0VHswzejxTXpPuhAW/J7Vht+I3kuS8ltMqXW4AjYbdc0rL0rVdOA67yzZTWJO
-	xER08cBRE8Cra04ahj+tjp70B7M8WkQ45LtSxNpM508fkyu0V3/F73OstmUYDe8fKkOfMJaQ492
-	xMuLJkTGAsh5Mh+wS1b4U4iNT1VacC94K5K+akmfa87TLvJ/9zluGl7ThQnIq9eeRBiOBZtncCQ
-	xNyO92LVWCft2kbbnx8JU4mlfvMxpiewGJJpkIJ6GyCr98Baj90dvhUVXLl/aFjbz72q0+CGezZ
-	gNFLYe2VdOAAlZVDFKDC4Z4hRnG96jRymjrqdS5zeH3LtY/28Y096AaR8meqWZuLl3ZS/7DmKfc
-	1yueoI98qCthGWckGCV5/1KDDm+iCAJri0JJhKWjl8yi3eLLSg9OusLIwCK5aRB8rfcy7XVwAwT
-	84itCc+fjk29ZydCbwR96c2oUaiiBCtJkr44vVF5c8FM7ORG58DLneT92gKiwwmV8KYL7TwYZ4h
-	pxqnfnnazCuVSFzUB5GOrFdQk56XZR222wL0mc7dHQhBcTpUth1W7DeSjLljKvUDTDRUcVoJaNP
-	k
-X-Received: by 2002:a05:6820:2303:b0:71c:5a3c:7d35 with SMTP id 006d021491bc7-71f6a12a727mr13607eaf.71.1797361467767;
-        Tue, 15 Dec 2026 11:04:27 -0800 (PST)
-Received: from Xinshengs-MBP ([129.79.197.194])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa2f2e70sm2452894eaf.12.2026.12.15.11.04.27
+        bh=WNyQaYQ5ACQk/i+xk+IXsmnNNqQdnt/bgDFLuKI0D5s=;
+        b=vwn2JSI8ejPXI+hktS0IEtjWwTlyaknn4b3izb0smkpZe4f9oq4mk00Wmn/smJiVvi
+         9GB804bTRS5YpIXK8hJx+0nD9Eylxbtv24xa/o6qStFeJnEihzWUnKlJDEx225EStlw1
+         pLuUbPMI+pRlqtFbCd2ggqlMmfNOIiOmuppn3efiJ0JblEWCIz3UsUwxC/U9MxyKkMxK
+         3Qd0nlrw+8ONg6+nHdHtGy7oKiUSa+CMngY00xk6pIKN/QHATvRM5qsfymKVat8rvdfW
+         Gp+u0IGRmcU//QVFlg9MdteTQbZ0CsT0qwJv+Z2wILQ+mH0U/OywUn4ybzsLkoQC5NKD
+         Fntw==
+X-Forwarded-Encrypted: i=1; AL+hErHUoM73ouG2/G9UAD2U/MyE6F/rv9cUwCe7Z8RJEdLCZzaJNg9Z3bIiqF+zgcfGxTxDH3Yennhg/tComN0fcgU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGAC2IB4pX5BumitqZhy95pt3qHrDuEEVSPcG2hcJytaXDBdba3
+	48M9RYAlfhR3bxyos63GDIJ62Zbd1XIXVhj9Dw2THUUXc55SajMLJA6S
+X-Gm-Gg: AZFdTZd2dyPHVtvCDwiK+L+YRK/VB4/yO/DY/pPInAThWPJ85vnOr92vM+zgJm1TeBW
+	S/wIu83XCEg4qA4112tF5EioD9+wQZ5H30oIFzOTtjMdlN9v7CZBgclHILn95oSTHynYW1l48oT
+	Xc5tbzNN1ePpwzJTGzqRyYswZhRO7ruDdD/Hj/zABgcmWyU4/4tF91OKx44YP0idJODm+Ja00TN
+	HNbv+FuYaSyPNq2JT3kbqY4qZjiLCBXTdwKqibmkSldMWHcqQCDO5G4+d1279IMzqHww3l6Tb7D
+	I9n7b0lh0+kPOpSejGv3xA76TQGGsQ+EWzw7M2YM+GScojp/eEyTmnnu+LMKsqVdzzHxilxFev6
+	nOmTTHM2Kq74BI6VMZZ2D6D1rUoBVSu5IvX0ZcPSEEQSv1fIHdeTlpspAHfxUD+WgiPYMWncPna
+	PKCXHHrO8oICp2NiKDISHPattm5b6DrXxoe2QaRsCa9efnp3JxfuU+x5hY1CIDh4I0TsBS9uw/5
+	l60bPReMW51qrhQiFpjqxxgt7drIXUmXCXnXtmYW1cF947u0yumtY+wEUcPmi+zIktpHB3kBBRY
+	l92lcqqnLK95awBVLfBnkfioCn+nH1m67l17ohq7zCBYN/Pv/LGrLsKStpxre9agkVWSZKeXhQa
+	c+reb8p10emnDBEWX/l2aJbDlI1UMmpnmssOXU5Pow0SCdxLYPw==
+X-Received: by 2002:a05:690c:f88:b0:8a7:6a41:12db with SMTP id 00721157ae682-8b7bedb314cmr1134667b3.7.1797377699462;
+        Tue, 15 Dec 2026 15:34:59 -0800 (PST)
+Received: from Xinshengs-MBP.attlocal.net ([2600:1702:7d20:7d20:5497:db8b:7c46:96c9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8356050sm16355787b3.1.2026.12.15.15.34.58
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 11:04:27 -0800 (PST)
+        Tue, 15 Dec 2026 15:34:58 -0800 (PST)
 From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 To: linux-sound@vger.kernel.org
 Cc: cychiang@chromium.org,
@@ -88,11 +88,10 @@ Cc: cychiang@chromium.org,
 	perex@perex.cz,
 	tiwai@suse.com,
 	bleung@chromium.org,
-	eballetbo@kernel.org,
 	chrome-platform@lists.linux.dev
-Subject: [PATCH] ASoC: cros_ec_codec: fix notifier cleanup on probe failure
-Date: Tue, 15 Dec 2026 14:04:19 -0500
-Message-ID: <20261215190419.4740-1-xinsheng.zhu.ny@gmail.com>
+Subject: [PATCH] ASoC: cros_ec_codec: cancel delayed work on removal
+Date: Tue, 15 Dec 2026 18:34:39 -0500
+Message-ID: <20261215233439.64358-1-xinsheng.zhu.ny@gmail.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
@@ -105,67 +104,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wov_probe() registers the EC event notifier before mapping shared
-memory and calling dmic_probe(). If any of these operations fails,
-the notifier remains registered.
+The EC event notifier callback wov_host_event() can schedule
+wov_copy_work. However, wov_remove() only unregisters the notifier
+without cancelling any outstanding delayed work.
 
-The ASoC core does not call the component's remove callback when
-its probe callback fails.
-
-Since the notifier callback wov_host_event() can schedule
-wov_copy_work, unregister the notifier and cancel the delayed
-work synchronously before returning the error.
+Cancel the delayed work synchronously after unregistering the
+notifier to ensure that it is no longer pending or running when
+the component is removed.
 
 Fixes: b6bc07d4360d ("ASoC: cros_ec_codec: support WoV")
 Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 ---
- sound/soc/codecs/cros_ec_codec.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ sound/soc/codecs/cros_ec_codec.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/sound/soc/codecs/cros_ec_codec.c b/sound/soc/codecs/cros_ec_codec.c
-index b6f7016a324a..72ce8e043497 100644
+index b6f7016a324a..2e3cdacb2ba8 100644
 --- a/sound/soc/codecs/cros_ec_codec.c
 +++ b/sound/soc/codecs/cros_ec_codec.c
-@@ -849,8 +849,10 @@ static int wov_probe(struct snd_soc_component *component)
- 				EC_CODEC_SHM_ID_WOV_LANG,
- 				&priv->wov_lang_shm_len,
- 				&priv->wov_lang_shm_type);
--		if (!priv->wov_lang_shm_p)
--			return -EFAULT;
-+		if (!priv->wov_lang_shm_p) {
-+			ret = -EFAULT;
-+			goto err_unregister;
-+		}
- 	}
+@@ -872,6 +872,7 @@ static void wov_remove(struct snd_soc_component *component)
  
- 	if (ec_codec_capable(priv, EC_CODEC_CAP_WOV_AUDIO_SHM)) {
-@@ -858,11 +860,23 @@ static int wov_probe(struct snd_soc_component *component)
- 				EC_CODEC_SHM_ID_WOV_AUDIO,
- 				&priv->wov_audio_shm_len,
- 				&priv->wov_audio_shm_type);
--		if (!priv->wov_audio_shm_p)
--			return -EFAULT;
-+		if (!priv->wov_audio_shm_p) {
-+			ret = -EFAULT;
-+			goto err_unregister;
-+		}
- 	}
- 
--	return dmic_probe(component);
-+	ret = dmic_probe(component);
-+	if (ret)
-+		goto err_unregister;
-+
-+	return 0;
-+
-+err_unregister:
-+	blocking_notifier_chain_unregister(
-+		&priv->ec_device->event_notifier, &priv->wov_notifier);
+ 	blocking_notifier_chain_unregister(
+ 			&priv->ec_device->event_notifier, &priv->wov_notifier);
 +	cancel_delayed_work_sync(&priv->wov_copy_work);
-+	return ret;
  }
  
- static void wov_remove(struct snd_soc_component *component)
+ static int wov_pcm_open(struct snd_soc_component *component,
 
 base-commit: 5e7dfc812a9e2ad339e76653347242efef077f86
 -- 

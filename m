@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352282;
-	b=YWTBWeTqQf6+g09BbPqyjlOmrHlQi07bSqlw8V5z3EhU/DqIwADAYgy4zvLNr2sRkWCH
-	 viBywjDte4M4mZGb2PoFZTIy/WTWWJYhLY143rQgd6gLU2uPbzqSx6J1ck3ECoJumeTSP
-	 c/1Jw+anXIbOF3cw9/OMWhVJs21qS3ksI+N+kjS1LEXO86Ru6uJZpDynqSnoScZNLEOqC
-	 9q3rEpupZKYp4O055VURb3xPlRceTciFDl+4c3PS93A0tnM+sC61w0gNsSZARpeDrkIBA
-	 eLMgBzMOVGOA+BFAUS9IJy2ESgdsGeGt1dsv+wf1Kzdk6Utuq/N0BbyL4MAxFPeNtFQ==
+	t=1797354456;
+	b=es90BtyjBIpT3P/eZtC8bIxtogJK6HluPIMdrSvpxH7sBxWXcZ6vR9pj5+vyWee+6ZLG
+	 WJ6Otul9/kZLD3s/ed7Qbmcu4mtRzjs9w+p/z2s2G6z+GcSrnk1T+9ydLSHZkN6J8Gv9C
+	 rSYpR7EUHkvFjQelrZ3LfCnAX7hIVzewb2b1mloTaltk6b9RcR6boJhVekETtlAXfMh9r
+	 yoTaSkaQUBZxbGK59dhvI632XmQKymaY0PIJA0eEfb4FTBIwVMN5CsivW4MVTr8vr7oi4
+	 PJ2LM0kRJjnIaaGBsNehKacuL1s29jydoNmjAZyzVaaRd8C8cwxGj4oGPWloXXXQXkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352282;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3ndGX8KcOvVC/th5IpZ+y8OPFhcmTLz8cJ2YjaKrHB0=;
-	b=MQ2fb3ZVI8pTnR7SZtn06XiGCuKraWlv16bYCBVdBDE2AIXxUvqZvME6b48onGoHKPW7
-	 uWNKiGbQQUhSGYeE8PyOmRMDH1j44f5gzpuCqM8KkxvWWZJjXr6/aEj1SDvlSTSNQOmNo
-	 dPaetJLJ1PTrOSczmAjm4wnRsuCg3jw44Ihxg592OohY6q2DvjwT8Fq1Pnocq0cU86dFl
-	 I6CXpavCWc1Q2wNAEH1nAk53h87A8tbc4FbI2ewe62BTscTv23GuajHjp/ZZY9Dba+K1a
-	 L8+tfYEq6zsrw4cGA95+6rwDGiK12eBeqBJvMAQleLQe3vEwwbfhfsOH0sNZP1ggaag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
+	b=XeHXxqkGqngri1Bc+cn0rE7KdZBJIGPZkctqZ9nkjIEIDp5uFOBIyU0UNB6+mxTSkfEx
+	 uDWMtQzcNmABk5ROkZ1YL1Gm3RFBjyfiUuC0iJkGvVrFXKKPxDYW6R7cJ/AmT7HFjLyfJ
+	 Fvx85iSZfYA6tETHxq2LZAuC0c5WIpK3HZgGOTvXErGKlv3i5YjuVDHWTr0BSGwRvSbw4
+	 iFqAHJtaVSvU3kUXdmaD5oKjfvQKJFSmZq/Muu040eH22IvF6K6mD1TzG0uUFW4e3RzTh
+	 LrVr+GsCMwkTb/+lqNRvff8mIsUkrjKBtJ3M0ymxWywwNYGUq1YSqZIwJo91aPSXFgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ljh8S2b2;
-	arc=none smtp.remote-ip=91.218.175.164
-Received: from mta0.migadu.com (out-164.mta0.migadu.com [91.218.175.164])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=myHgbdi+;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E7D606A329
-	for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 16:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E7D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DDF606A31F
+	for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 17:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DDF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ljh8S2b2
-X-Envelope-To: chrome-platform@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=jLR1pwF1iSMr4UivKh6nYbWAYoyV8HrsFG7yZ0AXVbo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797352279; v=1; x=1797957079;
- b=ljh8S2b25RZOApNDBZ0nQhG4Gm7B0GqhnfyVmUnGTYiNF4affIDweugYbl7vByCSVUkBkdYk
- LJpQUR0HRkuqf+xu/1TKnJeA9sqbDugNglidT+ZET2RZ/yCScLA/pkv5UbK5IalSEAphnxYxlgt
- 1i1+fOlYTy/rBbr9ikeaWNME=
-X-Envelope-To: chrome-platform@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id e17b357ba772c721;
-	Tue, 15 Dec 2026 16:31:19 +0000
-X-Mizu-Trace-ID: e17b357ba772c721
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 15 Dec 2026 16:31:18 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
- Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>, Sebastian Reichel <sre@kernel.org>
-CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, akpm@linux-foundation.org,
- Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
- Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
- Guenter Roeck <groeck@chromium.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Matti Vaittinen <mazziesaccount@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
- avaneesh.dwivedi@oss.qualcomm.com,
- Umang Chheda <umang.chheda@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>,
- kernel test robot <lkp@intel.com>, Francesco Valla <francesco@valla.it>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v17_0/6=5D_power?=
- =?US-ASCII?Q?=3A_reset=3A_Introduce_the_Pow?=
- =?US-ASCII?Q?er_State_Change_Reasons_Recording_=28PSCRR=29_framework?=
-In-Reply-To: <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
-References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com> <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com> <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org> <ax-ygsVKYVAGFGU-@pengutronix.de> <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com> <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
-Message-ID: <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=myHgbdi+
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-863a494dddaso1829140a34.1
+        for <chrome-platform@lists.linux.dev>; Tue, 15 Dec 2026 09:07:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797354455; x=1797959255; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
+        b=myHgbdi+zkIu3XyiC4sPO6UalJ6mKBcXlefVCvphZPuyY5xTq1+rugv91j36TTluNo
+         zI4AYHJywcuno07DRO6adyFg4uKFhxJjVTe4CNYBDKtU6hvTMvoq8nbu5ncwWIKuTtyh
+         n4iFhLAxYywQbJK0N4zIybpgdT6nDAVFgE7XnfUohTYmdnB62SzJ9ZSBjRX6bIN4Peco
+         uskQ9796qdvPvViQ/4XxWj7Z5aE8zxxXgUZ53Dllg1YoY94rl6mtn8vHMfQ9h1p/ihpR
+         qDowwdE+skh/4FmUFwDm5HmTESnus3TuunkanTJ2P9gUK26MB7DP4VsvRHfkwMNcmuq1
+         BB6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797354455; x=1797959255;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
+        b=hrn9eZmEwCw8giDK4yV7cxKCQEfblOPuquTH8DjKVWEOfDxiId692RuAAgyZrn1Vod
+         5s1/K7TdaQJmcvUIIRwo8ceEVz1tSCNEkLJQdMPevguH+y0aPpFfZP/0k7mzxw+CggT7
+         yFsrNsKiIBKhWt++4uWAx3lMoytbSt6113z4laNZ+4WvbxU0FlwCFzD6M5hcIBUizpyt
+         RvSYCzYckIGCBM2ygdLYyskLW1Mc//+lvmDfoyvQEaswHWAMPbXT+Rizb8zaDhraypMC
+         1+jiy9ImB6r6tEOhKPaY1DBVHrst4ZS5qz5imxy6LNeS+DwPdvpVvhSyZPHw0dSZC20o
+         rUzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEfrXjmREuBeHVd06d+8OEB+9rKUeUZ8WreJ1+DW8nrOOeXa53XIA1FxMZe2LQwskg/xjOaDQsLFDam7HCrTu8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH+a4CHM8QhwiSDsPO/tNtOiI5yVYt47Xi1hmxpJqj1ylnaMA9p
+	g64mXeiezCMRKxNQKLtscbXhbUAjo2T8sDJXAOJwKTDBh9cynGPUlxxXXjjHiFeIzCavDZPulFR
+	hCRNdqWMz9dXv8yYjYLKvTA==
+X-Received: from ioid3.prod.google.com ([2002:a05:6602:1843:b0:9c7:5697:9ad7])
+ (user=asemjonovs job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:1f13:b0:6dd:c600:ec2e with SMTP id 006d021491bc7-71dbada022emr2194507eaf.19.1797354455216;
+ Tue, 15 Dec 2026 09:07:35 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:07:28 -0700
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -81,55 +75,53 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261215170731.1515649-1-asemjonovs@google.com>
+Subject: [PATCH 0/3] ACPI: EC / cros_ec_lpc: Drain EC work on S0ix resume
+From: Al Semjonovs <asemjonovs@google.com>
+To: rafael@kernel.org, lenb@kernel.org, bleung@chromium.org, 
+	tzungbi@kernel.org
+Cc: groeck@chromium.org, linux-acpi@vger.kernel.org, 
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Al Semjonovs <asemjonovs@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 15 December 2026 15:55:31 GMT, Daniel Lezcano
-<daniel.lezcano@oss.qualcomm.com> wrote:
->
->
->Le 15/12/2026 à 16:24, Ulf Hansson a écrit :
->> On Mon, Dec 14, 2026 at 10:10 AM Oleksij Rempel
-><o.rempel@pengutronix.de> wrote:
->>> 
->>> Hi Greg, Andrew,
->>> 
->>> On Thu, Nov 05, 2026 at 06:25:29PM +0000, Bradley Morgan wrote:
->>>> On 5 November 2026 18:22:07 GMT, Faruque Ansari
->>>> <faruque.ansari@oss.qualcomm.com> wrote:
->>>>> Hi everyone,
->>>>> 
->>>>> I believe I took into account all the comments and got the different
->>>>> reviewed-by tags from the different maintainers for the changes
->touching
->>>>> the files out of the scope of the 'reset' area. Is it possible to
->consider
->>>>> this series for merging ?
->>>> 
->>>> This series looks sane enough to me. I recommend this for merging too.
->>>> 
->>>> Let's give akpm a try because he does loads of merging.
->>> 
->>> could you please merge the PSCRR series through your tree? I wrote it
->>> originally and asked Faruque to take it over, so neither of us has a
->>> tree for it.
->>> 
->>> The series spans several trees, which is why it has not landed in one.
->> 
->> I was expecting this to be routed via Sebastian's tree, any reasons
->> for not doing that?
->
->The series is posted since Oct 19th, Sebastian is unresponsive to the
->different pings from Nov 2nd and Nov 5th. He must be very busy.
->
->Bradley suggested to ask Andrew to pick the series as the changes touch
->different subsystems.
+On x86 ChromeOS platforms, the ChromeOS EC masks LPC_HOST_EVENT_SCI
+during S0ix and only restores it when cros_ec_lpc_complete() sends
+HOST_SLEEP_EVENT_S0IX_RESUME at the end of dpm_complete(). Because
+acpi_s2idle_restore() has already run earlier in the resume path, any
+EC-backed ACPI wake events (such as _Q1D for tablet mode or _Q02 for
+lid open) are dispatched asynchronously to ec_wq, ec_query_wq, and
+kacpi_notify_wq with no subsequent flush before userspace is thawed.
 
-yeah, but he's seemingly busy too.. hmm..
+As a result, userspace can read sysfs wakeup_source event counts before
+the corresponding ACPI Notify() handler calls acpi_pm_wakeup_event(),
+causing user-triggered wakes to be misclassified as dark resumes.
 
->
->
+This series:
+1. Adds and exports acpi_ec_drain_work() in drivers/acpi/ec.c to kick
+   pending EC SCI detection and drain ec_wq/ec_query_wq until
+   events_in_progress + queries_in_progress reaches zero.
+2. Mirrors acpi_s2idle_restore() in cros_ec_lpc_complete() on
+   non-firmware-assisted (!pm_suspend_via_firmware()) resume right after
+   cros_ec_resume_complete() unmasks EC SCIs.
+3. Adds KUnit tests (CONFIG_ACPI_EC_KUNIT_TEST) covering
+   acpi_ec_drain_work() (3/3 passed under x86_64 QEMU).
 
---- Thanks!
+Al Semjonovs (3):
+  ACPI: EC: Add acpi_ec_drain_work() helper
+  platform/chrome: cros_ec_lpc: Drain ACPI EC work on S0ix resume
+  ACPI: EC: Add KUnit tests for acpi_ec_drain_work()
+
+ drivers/acpi/Kconfig                  |  10 +++
+ drivers/acpi/ec.c                     |  30 +++++++
+ drivers/acpi/ec_test.c                | 116 ++++++++++++++++++++++++++
+ drivers/platform/chrome/cros_ec_lpc.c |   6 ++
+ include/linux/acpi.h                  |   2 +
+ 5 files changed, 164 insertions(+)
+ create mode 100644 drivers/acpi/ec_test.c
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+

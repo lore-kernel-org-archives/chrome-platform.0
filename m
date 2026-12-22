@@ -1,64 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897210;
-	b=DYVr3gdBMms6A16LlzY+faAzpslRYd9riQPIZsfkk/Z5Pd7Jb9IQxscKv1kl56sLvjbm
-	 EHklQRsexG7oUznKq/inNDgAFjwzRNOeC/0V9XIIsJ6bHaHzgiif/r6+1KdIUDIzrstVH
-	 Blrc/h779xXzFR+kmwMOdr3hmHPYAVw56zW92xSGB/B+560vcT4diPw8AI8dQkeh20Qb7
-	 MZpXe0wPYxL3QY5uE/QqFMTsYhu2MqKoZMwjoYjGOMvEnf8UoK1CZ2ujY28LO3gPAiE5n
-	 pfThQQE+3rBNeUixQLksBA4ItIi9l2oSJLoheRWK3aNSDF4yAZGTgZmX5sdjYBXxNpg==
+	t=1797949946;
+	b=lrrYgtpgVT82+63y0B7aH+cCt3b/YM0whc2pyIle5HKWknFutR5bsK8LVpFeMXyXFE1i
+	 BjZ176ZtHwksPdDEistk1/qaF97x1YRqSRftsi5jn6MgikhR5HyqC6TfcsSN7W7guBwkT
+	 ntgSMpzp9rF+22R38U4hxXGouAicl2IGOKtulZobeUPzyNlRATC0j3zy4B7X9woBInzDs
+	 pg9/JB9lA6jdqdxEqrtvzbHARxJjClWDfMrJSsEjinAJZjOBQcF4BuMWVdo3xJF5FnrZb
+	 jz5rnQSHkcLCB7SIDhonC+xedEb4JYRSj0iN1GAGkHeh/GAznYsxYc4kJ480XQRcgJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897210;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=rS7wSZTkJJFb/J6KXIeI2TMBBMP0ATQMyeVNx+dToXM=;
-	b=xoHLIieEvuD+AGIjja2uWTb1jnQWPF72nGJ0NNzBt2bblD8ePCIikva/juMej73h40Nm
-	 yNFhYsFSnxmiuPP9ng6+PqHw8NnFCClHexeHC9FuBefPl2CyXVcUOAIterRFLMkC3SdJa
-	 lPEaUuahU75LKcpy0naavHl7RcYojh70opHUThwlBjEg3BojtN7Js2gKp86gbk2jDeNxi
-	 /s/1uQvNjeVnl0lPhPWdnuBdoGTM6gIAbT/aNkHRPiw6Ae/+UGXW+334Tqk0tw/29vZ2V
-	 6TE+mX/mwFbRR9gffxzYqcR/ofT+EBOsim+dN5h9ljsbq4ApyrsbumxK2Vu4ltWrbmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797949946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ysxnig3F5JREDNkABakO8rhnI8ULltoEc5DtJDXiuSU=;
+	b=ryP/TYZVsn+dDxMIGTavxdFYFrOAxJzfE76LBGyADLAKM3RVZW3tNYt2UyWeRTRZ4u4U
+	 gUhmEipOKb5W5hqSMQ6cSRjP28x6+ABpzpRCdcShTAMBYz378BD1VerEa4+LwMthwoWPR
+	 UjkPj0/qD1ltNb1Qka0e4m8d0fwwJTNZ7jizqzq13UmH29r9ZsKx3DiI8d0tQr+S7e/LD
+	 95Ebr1b/ZoDTLN/P3CjQ5mIJOJjQDcbYFXk1/AITtBr2tEX51zwXW6tRW9998Y+s2dpGN
+	 2jehic5/zrgDtYkURuMBWX31+H3QcQIaQPNwDmlpbl1oC5uhQnrb9E7RJXi6OYFV+Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlKEYhYg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKilvsOn;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00FE606A334;
-	Mon, 21 Dec 2026 23:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE06606A682
+	for <chrome-platform@lists.linux.dev>; Tue, 22 Dec 2026 14:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE06606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlKEYhYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0281F000D9;
-	Mon, 21 Dec 2026 23:53:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897209;
-	bh=rS7wSZTkJJFb/J6KXIeI2TMBBMP0ATQMyeVNx+dToXM=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=SlKEYhYgPqggrJLguxpaaOt6KgoyMoKZ+R/79MPNhkklIoJHtT0fMQFoZCMExTItL
-	 4aQcWMqWpEhH7tqT/gR4xmFLKOxtXzTsMl3mPFOTLdNDf9epjSCFVYAwcfQH1C+ses
-	 AiMwJSYLiu+QWGsMaGsjugs8ZrFHe/bcJ8S6voA9dUHOitO8hzpDCit/2ZwYYETrQU
-	 lItruvamyzymwiE7s7zO3efI5rMBhbjmPRg+t0HBYoQmXlY87mYd3tBTelBOAvitDP
-	 g+j6TZKG6xfVyxGW8ax4esDky9XtjMI1pgFZcfkzD3h2k7jPKT8b5wgpwmokuQ0LcL
-	 jxs7q5l/mLs7Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B0E0A3808236;
-	Mon, 21 Dec 2026 23:53:29 +0000 (UTC)
-Subject: Re: [GIT PULL] chrome-platform updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <ayeH5zgtg6a1qdAx@tzungbi-laptop>
-References: <ayeH5zgtg6a1qdAx@tzungbi-laptop>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <ayeH5zgtg6a1qdAx@tzungbi-laptop>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git tags/chrome-platform-v7.5
-X-PR-Tracked-Commit-Id: f7f3a34dd8db7dbb19b2373f30a8704997a22a57
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 7f92d64fb1b1ca2430a62aa0390129a16e8a4eb1
-Message-Id: <179789720853.470419.1994563124637075028.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 23:53:28 +0000
-To: Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: torvalds@linux-foundation.org, bleung@chromium.org, chrome-platform@lists.linux.dev, tzungbi@kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKilvsOn
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so8590305e9.0
+        for <chrome-platform@lists.linux.dev>; Tue, 22 Dec 2026 06:32:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797949944; x=1798554744; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ysxnig3F5JREDNkABakO8rhnI8ULltoEc5DtJDXiuSU=;
+        b=zKilvsOnSUu/tUNmCdH5+PycoimpbkbpVydaHqVF3tBM1s1pWVXEPrhMaFiLrlzrcF
+         4mwzFezxhczqLiFwF9YDyLywejWDfuw4Ic0EsFwOZBScwalChvpzpUleitAXnp1Znap3
+         IqGCtkkjAffejqYUPiLuQ6JHq+rF7f6srFMlvS67K2UVFMeB43GPhU1+vrfS2TazfkyD
+         0QDfPFmHKRpDXyIJ1p86Vpk8tMsda/SwOkuZdUknjJlMOENr8Ple0RfDxLNWZU5yrZvE
+         PwWdGfFc4jUlGp0H/MhzL/n2AKZ3RF6iJLepIYZLMSaM3XBSIkYArC+juDUeOv55F4LU
+         nYTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797949944; x=1798554744;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ysxnig3F5JREDNkABakO8rhnI8ULltoEc5DtJDXiuSU=;
+        b=iSvmuMYjsmGtyGojGOoEttdYFbsTDZnyHGUTbHKGaar/NYeR5Mb5kUaBvUwZ5aP7kF
+         RfUNhPpCUXkJxk2dkgOruM8OULnNsgI4ZeX6dHfNGOdKejZqfxVXy2sPklbxnRtforua
+         sA/K/0xKtRt91AzgXt4hQMyipnhs41XG30EldFxKzqYRK5tJQl2gWyfl1yN5r8YLJF1D
+         6IQdndr+Phy8YiJHLNGY/FT9RhVbFwZ4YaORV4vpjGa8e69q0qtNZlTP/GhPRLXxzlUE
+         hGSbosm3FpIl2IuO2fQsVFSyqLgG+dhaQLyAcepsYbOitrD/dsA44N+Xlgm398kdb/3v
+         pgzw==
+X-Forwarded-Encrypted: i=1; AL+hErEDV4tgbDqlYXUXrcD18Rprz32alT35VoUpWQ/vIQxXKQPJ8o/BxGp6Ma21T+F+dVaKeaM3Iug2UVhdYCMHd7w=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGqLzzmhwupDJINpNNBNrxKlvqLJhUn1atB3AC9VkUpKcYVtdHR
+	ZbysmYHRRWVcDRKtzV1jzK1NznXxe4wc8TBWsf0M4LmeKpPgzh/z7WkX
+X-Gm-Gg: AZFdTZca8Zu9FuhjUGKTHWPU5zu/VAOd2yZzC0drWUX4DKzDN1v0hL0u/GmFaujYbRT
+	Xi0aeO05jbdLbdKFumXQXNMwzMWCoxCtnt2hOZknpRZvGdIG+aYicSm4r8jNnD2bRB95lf52y6E
+	DFQhz1j1WHeZGgyHJLANXJLGVHQyddHsoPHOzlUa5pIhDGA47KTNPjMknQ1Qev4JlSASdy78HpP
+	EqEif1qdZCYf2OU3dkj8l9NuhuvQPCy1fSiFkgJoMfCAc4Bys62Ltos9/BpHwlf10zVEljc5pzJ
+	oBM8M258EQ7IURErUROJh5wtNfRCoFXdC5bS/1uoCAbLNzYv4dELYn1d6x1D4REBdKFiKcS6mY0
+	i7AflVOrhRkUYcpvT5nx4e9YWTMioM6fvSLDTEPteHmXxT0q4MzoC9PHwUSGWbyAFoR/+UweayU
+	Al+OXIrfdNLfj1RKt78XVGcvXQ/loErhcwDG+e7RMu8nB+nyTq05B2r9F0Cyn/U2IsSUMwPMxxh
+	OymYca/K06OqHvxeErPbfDRhlhLR5kDDtbU6rnLzw/DEaCQyGrXKJc1M9c2pJznjrwmR6q4E/Oh
+	tmE4ixmjdWCUU3W9Hh/uQLRdTCf++Sb0xDldZspQYRxI6Q2ZfoFwaFfjvQ5+CF/FMnUMifvkpwb
+	6yAu2tsz+P7AmDQTFr/tRZYMnzUqxcUg0Iw==
+X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr45515455e9.13.1797949943920;
+        Tue, 22 Dec 2026 06:32:23 -0800 (PST)
+Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm242875985e9.2.2026.12.22.06.32.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:32:23 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Benson Leung <bleung@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] platform/chrome: cros_ec_sysfs: use str_yes_no() helper
+Date: Tue, 22 Dec 2026 15:32:19 +0100
+Message-ID: <20261222143219.59716-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -67,16 +96,41 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Sun, 20 Dec 2026 15:46:47 +0800:
+Replace open-coded ternary operator 'ap_driven_altmode ? "yes" : "no"'
+with the str_yes_no() helper in ap_mode_entry_show().
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git tags/chrome-platform-v7.5
+Found by Coccinelle (string_choices.cocci).
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/7f92d64fb1b1ca2430a62aa0390129a16e8a4eb1
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+---
+ drivers/platform/chrome/cros_ec_sysfs.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Thank you!
-
+diff --git a/drivers/platform/chrome/cros_ec_sysfs.c b/drivers/platform/chrome/cros_ec_sysfs.c
+index fad593df3..cc6c5524a 100644
+--- a/drivers/platform/chrome/cros_ec_sysfs.c
++++ b/drivers/platform/chrome/cros_ec_sysfs.c
+@@ -17,6 +17,8 @@
+ #include <linux/stat.h>
+ #include <linux/types.h>
+ #include <linux/uaccess.h>
++#include <linux/string_choices.h>
++
+ 
+ #define DRV_NAME "cros-ec-sysfs"
+ 
+@@ -351,7 +353,7 @@ static ssize_t ap_mode_entry_show(struct device *dev,
+ 	const bool ap_driven_altmode = cros_ec_check_features(
+ 		ec, EC_FEATURE_TYPEC_REQUIRE_AP_MODE_ENTRY);
+ 
+-	return sysfs_emit(buf, "%s\n", ap_driven_altmode ? "yes" : "no");
++	return sysfs_emit(buf, "%s\n", str_yes_no(ap_driven_altmode));
+ }
+ 
+ /* Module initialization */
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.53.0
+

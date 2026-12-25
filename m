@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079495;
-	b=QmvsWLdO4WsQWPc01pZAOXe+ZshkUPaxg7HsI/0mHciLLF+tdKz269tyu+S+MrxEJOlW
-	 7PEkN6l6puscyv6THAiOAhHXb4i9f+cJEoAD41UJ/0T67AtwFOdDz85DsVAeESP4odWIj
-	 Yx2Pniw+ZYpJWq+L5K5rXaOZdQA0LcUddtFLdDX35FEuMND9ed0VtBQuFI5WzPrYXhT+Q
-	 0rcUSv1aMayYLXwUuX7U2SceOr6Jn1zKOcEtvthJWZ93CH3qaW2mbdj4UpVMJSuYQFgme
-	 sgT2sNwZ2bCpKFzHPcIBiImXU52UTa5Yo0Qga3yAMCMnx157Mjm3f+3EJPO/I+Y0Lgg==
+	t=1798227346;
+	b=ztbEY/7P1w7Af3EbCe3EZ/DXiTMaBz7pBT0hItIOLEoeitoC8VBMAFHSQk5WLimbcLno
+	 nULIavYO+pZ8A/aXgabaDeAaH4vif6WUNlUYNm52min18TvxE3XeWDVfbMi6AbE2NRHRx
+	 ixy+drAj6jWahium/J2YZ+JThXvHhGQOiYeRratMZfPGgwNTopqdVfc1sWVkqkYRN+GzL
+	 ISG67svCNiSkp+t/z7I4Ry+GSLvHUwpKEGUqs7Hs26JC0auEl1DqcRmMQRpRSnQLZbISr
+	 LtMEBUIe0fzdYpvq+ooEfK3zuaFY70qRRC//VkZVU8BtwcGiR6Da7Xu1ICnCdenPnRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079495;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nYyG5tYjJOQM7bjfMg0a3B7ropSmuXW+mN+iqcAWSUk=;
-	b=zBvyI2CgGIkKe+K+mI2nnSEW72px2x2SvXKA2aZIMarx2XFNyYyP1vYV8LEXIkHsj4fu
-	 X3TxKoR6lggRW6hS7mPMZZmyTHm08+1Ge1eSJwfHLgdjQE43mc2/J1i/yIkmrOwD8UP6z
-	 qLIvgJkcBDamsuezQoAXkhoas8z7b6IjlPTO4fAiN7N5BkFD4nXEgIWaoedecVbUT24/F
-	 oyU99vLQhuAP3BkS9PmYOZ3/RdicekFpgmNOwMCzD8u8o/U3SIpkuELwE08pkVasvIQ+n
-	 qWFN9r//rGDRd+VRw5bgpDgg8F9WLQRn80/Ewubc9egeO49BEFwVd/z6mT4wQtAQnXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227346;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ytiAEzXnpsk13GXWcXksxsnYsIoTpqEivvo59O91XC8=;
+	b=0H+n+x7GUwFSgJv1KbPJqAsvPFk7ob2m8c21AyHrUy2E4FaxN9MR3m+qpZ4qaEP0u4v4
+	 k4upSfbj3Ao3PdWmL/ttiOop0Ggi76Kgu802d6GM6L0B3nITBEUugv3Zu2M6C4hz0Vbeb
+	 98CU2eC1tGaph5dzVzmZLYyhEXJMAn9J73mXahm9Uyu8+Ytraxc3gCvuWNoUqioXDlvEA
+	 7w144DgCcByBjEwXmjrtOwD29cRVW/XuN88MQ/381sFPcbel9RzEW++nWnmkfhki4DwRL
+	 K+Os0ib0PKFoODU4yLaamAbuaRbbYHzYahL29L6r4+Iua4J3KUauvjEIIWTU7UT9IqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+4CBAJI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ytZRSqqk;
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12488606A31A;
-	Thu, 24 Dec 2026 02:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE190606A31A
+	for <chrome-platform@lists.linux.dev>; Fri, 25 Dec 2026 19:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE190606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+4CBAJI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07371F000D9;
-	Thu, 24 Dec 2026 02:31:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798079494;
-	bh=nYyG5tYjJOQM7bjfMg0a3B7ropSmuXW+mN+iqcAWSUk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z+4CBAJIhUE6ucrv/wENSdIRwBhoaWKaQr7v6b53oDm6epIINfL8QVsF5fgj1Kp3V
-	 zSL7KgPerR20lMCpUfEWkZ0tC9piLlAqFXc5hPHWcFujourIQXBItDQik1tOsyooZU
-	 72JvBszO+LUfkMxGGNXKfgodUsCVZXGI1sX8vPsGL1vSeftMraIDg8S6jqr4hZ/6r9
-	 ha2FOvvlS9NutaFKjU/C7ybIs45i7Yaib4LOcya+sf2sxp8Pmf6gJID/gGG1D2AIuZ
-	 DBQ+zIzSIgWy5cpyjdb+fb35526CGr6yxTjuGrzEp9Pzn4pPStMbiIb1YrrxylwqjL
-	 InRmGGs6+CzTA==
-Date: Thu, 24 Dec 2026 10:31:30 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Myeonghun Pak <mhun512@gmail.com>, Benson Leung <bleung@chromium.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	Guenter Roeck <groeck@chromium.org>,
-	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Ijae Kim <ae878000@gmail.com>
-Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Stop altmode work
- during partner removal
-Message-ID: <ayyEAvAOlQayxibw@tzungbi-laptop>
-References: <20261018023438.3902617-1-mhun512@gmail.com>
- <CAMMMRMcBT1TgmOYyYO8dJsLsdzqBiyUU4=S7XzE2zhYh_hpP_A@mail.gmail.com>
- <CAMMMRMeA76TfQnCJN66K6+VtNGE5YG1cNi-TcVhrEJpdT9EdnA@mail.gmail.com>
- <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ytZRSqqk
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-528ce8fbad4so38708fac.2
+        for <chrome-platform@lists.linux.dev>; Fri, 25 Dec 2026 11:35:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798227344; x=1798832144; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ytiAEzXnpsk13GXWcXksxsnYsIoTpqEivvo59O91XC8=;
+        b=ytZRSqqk4QrJ/4i/weernctkNDQmu+OBtpBfiO/1gCHzR3pMDXOXWHgy/px/LOchi8
+         Kmfj3H2+ZSzloy3zo0b/0cFQtppQJjJgcDcyVN8i9sQZEM5P46iojc/e5ONegYEfFpJn
+         8BQOSFC5ozvD3/6iLf8yD8pTG7UzKW8McpQlGvYExwW/g9XsScMuAC+487rECvIcTbJ7
+         /hD2WwiXb2SBKXHjnsRr1XBUpaD22hoa+nPkVWDi6zsqmMs1UWX5n08eWJZMR/7a3EyT
+         SCJ7wzXHrqK3Pa2gsAgnSXAK/dhCqWZMdjpGihY0jHBJqohRq5TAfG2WH/DpcxW35jKX
+         Ec2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798227344; x=1798832144;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ytiAEzXnpsk13GXWcXksxsnYsIoTpqEivvo59O91XC8=;
+        b=qcPTq88SvNhGdXy0S0lOuedtyuGX8U6/cnKxqn+MetmKfG8ikbOHHfIF9LiulckD6J
+         UN03vgVUokGfTNrPYxEpkkIecyPZ0Fd1S40kwb8y3y+1Z0vAy4GciYIDVJ2gUZz7wRLM
+         aeQXD0Duhm1JA5pUaoJiKrhYfnHYcBOE+uCLjCoxLUxOotYv/M6ZoB0ixt/I5F0RiNHo
+         I70VZO+wsl+QUGEpHJ5IBjbANXwQOO6fJYuG2zeylFGmv+pHIrEBRcbIGnSs1lJi0Vm5
+         pyuRiSGdWo/RoXOMafvSMMnaVgexRT3gQx+Urw3s8fQ1hy+rzfBWhn/Z32XS1uW/IAHA
+         pzvQ==
+X-Gm-Message-State: AB4q+uFdObVo6N4UOk/iKYx81T3pTQmOd5K0P9jj7/2nKrEhX4hZtb0z
+	B9+BGOFkoBbu0v4x7j0Zn3/DnQoWzmELPQ1YXqKX54uvKIipxfEyH4Ip
+X-Gm-Gg: AZFdTZcO5N/MWaE4W/1x0WIZR6CLv+g03DJXf23oCvr0g0+YNcHgflPHRGOPTZ314KM
+	bv0ytTHXODK2gDYgKwKtDJG1G8KiHoIzmr7fF1sH/O0TKeexcrUhSgAudzA87epG3y2HB1I2qI4
+	MBllwMzjO5yneAZeWBOGCBqFVdbM7xLWTjnGiNaTQhfpk2eDhyYCZz4wvWTU/Rmic9ZyMSLySKJ
+	8oNcaiHKvhbO+RGlkzvBmGgdebeyielqSZ0M4lOiP1roCmJrEJCCrCDT2FVsyW7HWTpUdqsBD7b
+	0zJM5puSi1797aYH/VP1nLoCUsac0N5IHkxUS+h0aMn/sGKUZIDTjZU4eVS4jblcI0TIWQsVYJn
+	Bkpgau+OdMtQpa9RUuhJq4H9Vu4EUOH3N+BRtAz7cwalLTl3zABhJkjVHzZVxVvurcrzsQXfZhB
+	9iTiA+1Szyo9GhSQCK/JG/zBCp1+QwbH180lAJabHgpoJQg1U3t79kDzJgSs1NzReA3CiBFVpdO
+	BzYs5lT/uhBgMdG+vwLHf0dHnR7TGlHN4iih2KvwckpKnaFkcxf8FbwIpFb6+pRaOEFF1FVjnV8
+	EIfB2Jx+joAqve0pGkLcxAL/sWzQCIcabEyOg4qMdIBrOR3NXspk+xDFR7CvNI16MhF/S6N+MWO
+	fVBNz9+EhH6JUUponCg4=
+X-Received: by 2002:a05:6870:96a1:b0:4e2:f53d:160e with SMTP id 586e51a60fabf-51a77bf32ebmr10658684fac.11.1798227344391;
+        Fri, 25 Dec 2026 11:35:44 -0800 (PST)
+Received: from sh170r6.taild616b6.ts.net ([47.221.188.53])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512098aed69sm17702131fac.4.2026.12.25.11.35.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 11:35:44 -0800 (PST)
+From: Matt DeVillier <matt.devillier@gmail.com>
+To: Benson Leung <bleung@chromium.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: chrome-platform@lists.linux.dev,
+	Matt DeVillier <matt.devillier@gmail.com>
+Subject: [PATCH] platform/chrome: chromeos_laptop: skip I2C clients already in ACPI
+Date: Fri, 25 Dec 2026 13:35:36 -0600
+Message-ID: <20261225193536.3188834-1-matt.devillier@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -65,78 +94,251 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
 
-On Wed, Dec 23, 2026 at 03:25:43PM +0100, Andrei Kuchynski wrote:
-> On Mon, Nov 23, 2026 at 10:33 AM Andrei Kuchynski
-> <akuchynski@chromium.org> wrote:
-> >
-> > On Tue, Oct 20, 2026 at 10:21 AM Andrei Kuchynski
-> > <akuchynski@chromium.org> wrote:
-> > >
-> > > On Sun, Oct 18, 2026 at 4:34 AM Myeonghun Pak <mhun512@gmail.com> wrote:
-> > > >
-> > > > DisplayPort and Thunderbolt port altmodes queue work to deliver VDM
-> > > > responses to partner drivers. Partner altmode unregistration does not
-> > > > drain this work, so it can run while the partner driver is being removed
-> > > > and access released driver data.
-> > > >
-> > > > Look up the corresponding port altmode with typec_altmode_get_partner()
-> > > > and disable its work before unregistering the partner altmode. Keep the
-> > > > work disabled while the partner driver is removed, then clear pending
-> > > > response and DP status state before re-enabling it for a new connection.
-> > > > Use the same cleanup when list-node allocation fails after registering
-> > > > an altmode.
-> > > >
-> > > > This issue was identified as part of our ongoing research while
-> > > > reviewing kernel code.
-> > > >
-> > > > Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
-> > > > Cc: stable@vger.kernel.org
-> > > > Assisted-by: LLM
-> > > > Co-developed-by: Ijae Kim <ae878000@gmail.com>
-> > > > Signed-off-by: Ijae Kim <ae878000@gmail.com>
-> > > > Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-> > >
-> > > Tested-by: Andrei Kuchynski <akuchynski@chromium.org>
-> > > ---
-> > > > +void cros_typec_enable_altmode(const struct typec_altmode *alt, bool enable)
-> > > > +{
-> > > > +       struct cros_typec_altmode_data *adata = dev_get_drvdata(&alt->dev);
-> > > > +       struct cros_typec_dp_data *dp_data;
-> > > > +
-> > > > +       /* An altmode without its optional implementation has no work. */
-> > > > +       if (!adata)
-> > > > +               return;
-> > > > +
-> > > > +       if (!enable) {
-> > > > +               disable_work_sync(&adata->work);
-> > > > +               return;
-> > > > +       }
-> > > > +
-> > > > +       mutex_lock(&adata->lock);
-> > >
-> > > That won't be necessary, as there is no activity at the moment.
-> >
-> > Hi Myeonghun,
-> >
-> > Could you please send V4 without `mutex_lock`?
-> 
-> Hi Tzung-Bi,
-> 
-> What if we apply this patch and remove `mutex_lock` as part of
-> a subsequent fix?
+On boards such as HP Chromebook 14 (Falco), firmware describes the
+touchpad as ACPI CYAP0000. chromeos_laptop still matches the DMI
+table and instantiates a legacy cyapa client from board info. That
+client races ACPI enumeration: the legacy probe can fail to request
+the DMI IRQ, occupy I2C address 0x67, and prevent the ACPI device
+from registering. The touchpad then fails to probe.
 
-That works, though it's suboptimal and I'd prefer not to split it into
-two steps.  I'd suggest taking over the patch and sending either your
-own version or v4.
+This has been reported on ChromeOS Flex as:
 
-Or even simpler: if the patch looks good to you, please provide your
-Reviewed-by tag as well, and I can apply v3 while dropping the lock
-acquisition in cros_typec_enable_altmode().
+  cyapa 8-0067: failed to request threaded irq: -22
+  cyapa 8-0067: probe with driver cyapa failed with error -22
+  i2c i2c-8: Failed to register i2c client CYAP0000:00 at 0x67 (-16)
 
-Note: since the v7.5 merge window is currently open, we aren't applying
-new patches until v7.5-rc1 is out.
+Skip legacy I2C instantiation when the matching ACPI device is ready
+for enumeration, and attach any leftover software-node properties to
+the ACPI client instead.
+
+Signed-off-by: Matt DeVillier <matt.devillier@gmail.com>
+---
+ drivers/platform/chrome/chromeos_laptop.c | 136 ++++++++++++++++++++--
+ 1 file changed, 124 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/platform/chrome/chromeos_laptop.c b/drivers/platform/chrome/chromeos_laptop.c
+index c3c4cb6704d13..9d6ff538c1b72 100644
+--- a/drivers/platform/chrome/chromeos_laptop.c
++++ b/drivers/platform/chrome/chromeos_laptop.c
+@@ -16,6 +16,7 @@
+ #include <linux/pci.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
++#include <linux/string.h>
+ 
+ #define ATMEL_TP_I2C_ADDR	0x4b
+ #define ATMEL_TP_I2C_BL_ADDR	0x25
+@@ -77,6 +78,69 @@ struct chromeos_laptop {
+ 
+ static const struct chromeos_laptop *cros_laptop;
+ 
++/*
++ * Firmware that already describes a peripheral in ACPI does not need a
++ * legacy I2C board-info client. Instantiating one races ACPI enumeration
++ * and can occupy the address so the ACPI device fails to probe.
++ */
++static const struct {
++	const char *type;
++	const char *hid;
++} chromeos_laptop_acpi_hids[] = {
++	{ .type = "cyapa",		.hid = "CYAP0000" },
++	{ .type = "elan_i2c",		.hid = "ELAN0000" },
++	{ .type = "atmel_mxt_tp",	.hid = "ATML0000" },
++	{ .type = "atmel_mxt_ts",	.hid = "ATML0001" },
++	{ .type = "isl29018",		.hid = "ISL29018" },
++};
++
++static const char *chromeos_laptop_i2c_acpi_hid(const char *i2c_type)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(chromeos_laptop_acpi_hids); i++) {
++		if (!strcmp(i2c_type, chromeos_laptop_acpi_hids[i].type))
++			return chromeos_laptop_acpi_hids[i].hid;
++	}
++
++	return NULL;
++}
++
++/*
++ * acpi_dev_present() matches HID even when _STA reports the device as
++ * absent. Only treat the HID as present when ACPI will enumerate it.
++ */
++static bool chromeos_laptop_acpi_hid_present(const char *hid)
++{
++#ifdef CONFIG_ACPI
++	struct acpi_device *adev = NULL;
++	bool present = false;
++
++	if (!hid)
++		return false;
++
++	for_each_acpi_dev_match(adev, hid, NULL, -1) {
++		if (!acpi_bus_get_status(adev) &&
++		    acpi_dev_ready_for_enumeration(adev)) {
++			present = true;
++			break;
++		}
++	}
++	acpi_dev_put(adev);
++
++	return present;
++#else
++	return false;
++#endif
++}
++
++static bool chromeos_laptop_i2c_acpi_present(const struct i2c_peripheral *i2c_dev)
++{
++	const char *hid = chromeos_laptop_i2c_acpi_hid(i2c_dev->board_info.type);
++
++	return chromeos_laptop_acpi_hid_present(hid);
++}
++
+ static struct i2c_client *
+ chromes_laptop_instantiate_i2c_device(struct i2c_adapter *adapter,
+ 				      struct i2c_board_info *info,
+@@ -743,20 +807,35 @@ chromeos_laptop_prepare_i2c_peripherals(struct chromeos_laptop *cros_laptop,
+ 	struct i2c_peripheral *i2c_peripherals;
+ 	struct i2c_peripheral *i2c_dev;
+ 	struct i2c_board_info *info;
++	int n_peripherals = 0;
+ 	int i;
++	int j;
+ 	int error;
+ 
+ 	if (!src->num_i2c_peripherals)
+ 		return 0;
+ 
+-	i2c_peripherals = kmemdup_array(src->i2c_peripherals,
+-					src->num_i2c_peripherals,
+-					sizeof(*i2c_peripherals), GFP_KERNEL);
++	for (i = 0; i < src->num_i2c_peripherals; i++) {
++		if (!chromeos_laptop_i2c_acpi_present(&src->i2c_peripherals[i]))
++			n_peripherals++;
++	}
++
++	if (!n_peripherals)
++		return 0;
++
++	i2c_peripherals = kzalloc_objs(*i2c_peripherals, n_peripherals);
+ 	if (!i2c_peripherals)
+ 		return -ENOMEM;
+ 
+-	for (i = 0; i < src->num_i2c_peripherals; i++) {
+-		i2c_dev = &i2c_peripherals[i];
++	for (i = 0, j = 0; i < src->num_i2c_peripherals; i++) {
++		if (chromeos_laptop_i2c_acpi_present(&src->i2c_peripherals[i])) {
++			pr_debug("skipping %s, already described in ACPI\n",
++				 src->i2c_peripherals[i].board_info.type);
++			continue;
++		}
++
++		i2c_peripherals[j] = src->i2c_peripherals[i];
++		i2c_dev = &i2c_peripherals[j];
+ 		info = &i2c_dev->board_info;
+ 
+ 		error = chromeos_laptop_setup_irq(i2c_dev);
+@@ -771,16 +850,18 @@ chromeos_laptop_prepare_i2c_peripherals(struct chromeos_laptop *cros_laptop,
+ 				goto err_out;
+ 			}
+ 		}
++
++		j++;
+ 	}
+ 
+ 	cros_laptop->i2c_peripherals = i2c_peripherals;
+-	cros_laptop->num_i2c_peripherals = src->num_i2c_peripherals;
++	cros_laptop->num_i2c_peripherals = n_peripherals;
+ 
+ 	return 0;
+ 
+ err_out:
+-	while (--i >= 0) {
+-		i2c_dev = &i2c_peripherals[i];
++	while (--j >= 0) {
++		i2c_dev = &i2c_peripherals[j];
+ 		info = &i2c_dev->board_info;
+ 		fwnode_remove_software_node(info->fwnode);
+ 	}
+@@ -795,26 +876,39 @@ chromeos_laptop_prepare_acpi_peripherals(struct chromeos_laptop *cros_laptop,
+ 	struct acpi_peripheral *acpi_peripherals;
+ 	struct acpi_peripheral *acpi_dev;
+ 	const struct acpi_peripheral *src_dev;
++	const struct i2c_peripheral *src_i2c;
++	const char *hid;
+ 	int n_peripherals = 0;
+ 	int i;
+ 	int error;
+ 
+ 	for (i = 0; i < src->num_acpi_peripherals; i++) {
+-		if (acpi_dev_present(src->acpi_peripherals[i].hid, NULL, -1))
++		if (chromeos_laptop_acpi_hid_present(src->acpi_peripherals[i].hid))
++			n_peripherals++;
++	}
++
++	/*
++	 * ACPI-described devices that still need the legacy software-node
++	 * properties, such as the Pixel touchpad keymap.
++	 */
++	for (i = 0; i < src->num_i2c_peripherals; i++) {
++		src_i2c = &src->i2c_peripherals[i];
++		if (src_i2c->properties &&
++		    chromeos_laptop_i2c_acpi_present(src_i2c))
+ 			n_peripherals++;
+ 	}
+ 
+ 	if (!n_peripherals)
+ 		return 0;
+ 
+-	acpi_peripherals = kzalloc_objs(*src->acpi_peripherals, n_peripherals);
++	acpi_peripherals = kzalloc_objs(*acpi_peripherals, n_peripherals);
+ 	if (!acpi_peripherals)
+ 		return -ENOMEM;
+ 
+ 	acpi_dev = acpi_peripherals;
+ 	for (i = 0; i < src->num_acpi_peripherals; i++) {
+ 		src_dev = &src->acpi_peripherals[i];
+-		if (!acpi_dev_present(src_dev->hid, NULL, -1))
++		if (!chromeos_laptop_acpi_hid_present(src_dev->hid))
+ 			continue;
+ 
+ 		*acpi_dev = *src_dev;
+@@ -832,13 +926,31 @@ chromeos_laptop_prepare_acpi_peripherals(struct chromeos_laptop *cros_laptop,
+ 		acpi_dev++;
+ 	}
+ 
++	for (i = 0; i < src->num_i2c_peripherals; i++) {
++		src_i2c = &src->i2c_peripherals[i];
++		if (!src_i2c->properties ||
++		    !chromeos_laptop_i2c_acpi_present(src_i2c))
++			continue;
++
++		hid = chromeos_laptop_i2c_acpi_hid(src_i2c->board_info.type);
++		strscpy(acpi_dev->hid, hid, sizeof(acpi_dev->hid));
++		acpi_dev->swnode.properties =
++			property_entries_dup(src_i2c->properties);
++		if (IS_ERR(acpi_dev->swnode.properties)) {
++			error = PTR_ERR(acpi_dev->swnode.properties);
++			goto err_out;
++		}
++
++		acpi_dev++;
++	}
++
+ 	cros_laptop->acpi_peripherals = acpi_peripherals;
+ 	cros_laptop->num_acpi_peripherals = n_peripherals;
+ 
+ 	return 0;
+ 
+ err_out:
+-	while (--i >= 0) {
++	for (i = 0; i < n_peripherals; i++) {
+ 		acpi_dev = &acpi_peripherals[i];
+ 		if (!IS_ERR_OR_NULL(acpi_dev->swnode.properties))
+ 			property_entries_free(acpi_dev->swnode.properties);
+-- 
+2.53.0
+

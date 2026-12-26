@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798292652;
-	b=VXmQF6mqpdWnfAuX0AtN/EPF/4Hzy2URH8E2Ni8HiKk2dSXdKoOlbrxvfNvC4bhKEiz7
-	 BS3vMNE3gca0ACtMnGwdPTKiAhR/i2UpdY31Z2vTXPbiFYrd5FQUluNCmgNqC4O4E0p0Q
-	 27mODaNT0f2X4LAk1rsuCZhTOy4xqHLmnX+USVY5vnwR0nOhSZaPKPH0gMlTh4Erk85De
-	 bvLAte+tFHrUaon7pnTr94Pi8qWpvMzFQchL4ZizZzLwKCC5o5HTGNSE95APfZ3MfAu+J
-	 qyYKTA2wlcjHBhRfuNc7rxhAQI5PsWvpTt87LvlqlC6DROhQsBSKUkpCI3g/p7bYD4g==
+	b=Hwg0EmIqpgA0dHznwa3lkgIIpeSKhR/0tNv2u/F9z5ebkAR6wVM3NkgMkus0g4wkjHNJ
+	 1Xq8RUK8kxX85r3IPEvVk0F0o0oZiTM4Ob4f4ZeOVswrVYr1e8I5+UkNFiEVKjOmowaDX
+	 53PIvbnqJW87G01v8vlQB+fmWauRC/6zOpQzPKvcNoroGueWlJgN0xdc7pdetpBmXcWQN
+	 284NNQg7i1OTMaJOnKkTnSQdCPgc+cVKzIzw4duKcM9ftjE348u08FDFHKaQtRdVAWEgT
+	 400tLjDWK+8Xhsu5Cq+kHPPmd0fXGgcoSDp4vdWVYeo+1cjGErYqSdiwd5beScit1qQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798292652;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=cgQS2yOb8L+X+tJ1A7A2pZwdxl5P0tZCtjZ9BkQcR8I=;
-	b=1i26+EQD7NN6ptzNBioKpulkHLaHFCmm0IUhAkf0GklEzs77Rh6fsgdGTMxIzjP3QKax
-	 iRWswqTwkgkKguxvicD2L4OER6u1PGT+18F9CORHx/T5X1gN8aUM49EkpvtT/Pw2lRPWk
-	 zAOOyFL1hAYqbm1BTYp6KOS5QEHJj/5lmp9kG+2pqXOtKg8YqNBybcnzh2ZOmKWqDHgxS
-	 /yo2Mc5ccEJzEoeoDYtlv5BrZXRqAKKzfDgUsoY5th/jJZM+Y53jfD9jveaqpPYNQocKM
-	 aDzEkQg1puhWoXXpatEIKthA6zFv1iKFTrNepvj5LUFHLuZPYZvgst2dh1hXQHPv2RA==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bJC3A1vR0zSXO9owHLYpQg23KKZV3jQma3SkdWNjjD0=;
+	b=yeKlEUseLjv3FW5xs/8OF49O6MFLoCwZGKYxbHf9kVBWdispfnRJoLtdWHWJLWlmjug6
+	 VQgOCzTroFTF/0MZ8YgGzg8dSOW3d9QRTbQEU4K1yiMl1S2PFfOiE3mmyheN8sK1PRO8X
+	 TyU1KrrWZPitQUntWJHb2tS4jsKMK6AB5hF06RrUrFZGconj4Z068xS9DiwTCuIdsiTsV
+	 0m24iyAUZTFasOUwORIkl4HEYpT4DTH17b9mTfVPaqML8RAZsx26cWott2KTEsxQp2OMu
+	 7qpYdjAaLjNcNpx/Ad6Sg19WXXiwain4lpLU+xyD1i4eWHMzWSzkQ87yiJzd1oMvllg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UY1cN5BH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQBoh6Bk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C93606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD1A606A687;
 	Sat, 26 Dec 2026 13:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UY1cN5BH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQBoh6Bk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798292652;
-	b=wbO82yyYqnf+TRmtEI+mYMvLENRnTw5yK8Lv6zxm3cMNojhxA7KSMyMkT/uN2acNUuEm
-	 CIBRg6ppGD0rq6Et+eJt34AOOt0lL7AILzbTMKWqsguWGyWc4tyHPsTNu60wKbgzqSE+4
-	 K2UU5rPRZ5n8y2Eof7ckqNbPDqb3Wc6JR1yTpHHOlHVsFZw9dQJrV5KrTeYPHm72Gvxm9
-	 0QThPR4KkRMaRJcAdTBoNbTUbdn21OGl/rUxiY66ii/YcbwaV5vk+oT4eSdxN5KEVMdZz
-	 MjzPd3ie0ksCnhrokADbZo/BBQ6DqKDC4Nu86DaN62xvbJeSFtCT9I1B9ZxSZi7NkiQ==
+	b=OkCzjPDZ7knJ6u4BNNF4vVU6TiECota8cbVihzTWV/LeosNvca6UQAJ0rqYGKX//Lm5P
+	 T6lIv7Ks5FTK4pbCu8hSbtm0TBX0WAXgpbKV2pjTfNBQFAQ5wTmw4ExEyNIHU7qo1IgwT
+	 kQU6UZ84MtmQKvA3aXA26FV8SUTxZdxCqFKWagpSLyPBnrhgyAR7K4a9eJ2t6EQW7rU3a
+	 XqUNJFClgbIzWUQLShSvxM6azwEfyYkdrUsmjt3YngsWHxFqZ8Vbee4k466ezr+/rFI4O
+	 9cj0hBWSQvH2+Mj/64hO/FzEMXEHwut14bZYGHeL55hknVY+CsrTYi5yGajk5RtHBAw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798292652;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cgQS2yOb8L+X+tJ1A7A2pZwdxl5P0tZCtjZ9BkQcR8I=;
-	b=hICRaVL8Aqc8NL6X239SBKcisJ1+5itKkEyFulRtOvSUwdjXH4upuGtu8RGrdoR7UGY6
-	 2x80376I41W01c1rm0gqxG5vuU/9nEMSBXw6qip+z1MRgY/r3pjX7ppSVx6MSCWnaeDKi
-	 rfKXP1+Hb4ggJTtyCt++h58TaMeSM1yUxJD3sYAOb+K18uCEkttOlJ03mPE62QVYT+HmP
-	 a+i1UVROg0LO4hqvH+FP2XTm48yVdYvZ/QO4OXZfqNi5/L7Mm0AqQaun4SVJEYPVNARau
-	 HifKqAfHq5M6KwBL5ghjUVNU/qj7G1f6jDmMBNmPYzF0bFN9csu0tC5+jkaz7I98Jcw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bJC3A1vR0zSXO9owHLYpQg23KKZV3jQma3SkdWNjjD0=;
+	b=aEyu44sZEsXeWWMfJ1osTqSj5Ang79Q4Hg9bAB8wYzcgMcAZrdbZ6qavL83VSDVxTzqv
+	 UAwGD/F9Qwk3f+sfR2dvOjq/LSQ3CY9h8GulKJ1QSLBGh4mHCyqaNgv6sk76c0qPB2Wux
+	 CrxO3hwwHIlG1x7qxIOC6KVnmpmTNQyPT4CwsPd7nkZEAm0eMOoGbgs6joVbcwcdVwjGE
+	 YLno6y+iyfORqCA+2a8//ImrMCt+zYG8+4YUiSZQUFdjp9wGdD/e3QV2+GKorZ07czUI6
+	 LliYjh3JQafgeBu1OeB51ARlD4sQB+0TJiAOeuFgxsEbw8h7GEIb8iJVJ9tER5q75Mw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB5AA1F000DC;
-	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1265C1F000DE;
+	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292651;
-	bh=cgQS2yOb8L+X+tJ1A7A2pZwdxl5P0tZCtjZ9BkQcR8I=;
+	s=k20260515; t=1798292652;
+	bh=bJC3A1vR0zSXO9owHLYpQg23KKZV3jQma3SkdWNjjD0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UY1cN5BHi/hl5J0rDXvo+YmD0RVX+rkU11peYtyj1cNzjwKyI7QrBCQIxle3hqNed
-	 UuV0XPg7iQl3ikJrq1m1lNS5WamJw43e0OHIs6CHQ8bCRsUIF75Uf9S4XGLzZ2Yjiu
-	 izVMPFWCKeFJBv14hkCti1eDwBKQIVECDyzhNtGfnQFirRydubEkphQ0hIVg4QHOlq
-	 fqXrutuhprhDX1m6LSRAYw69nQsPWBwNPgVShQvDWeYU4mqzZpazcr6d+eMwCo+uS5
-	 a0DM9oO99YsoEYIZfs+uZTrlhSXlIecCi14aZfPjizwxP7c9F8vKpiCCPBCgFOwOe+
-	 0YatMcWJDLcdA==
+	b=iQBoh6Bk/awg25vUGa91Wyx7oCa/T4gVaGjo2TdytAj5EpkfSLUO2BPqyZYYdKPo8
+	 EJeXZaYMc/nhJWCSl+BAC1BpwFjc9b+MgTvYTK0TdB00NUixK871YafSJ3OsE91Zhw
+	 iNdDNleAEqnB5AKr65PNjMn5zkx/fuKdcaIC6QpIBH4IYOnb4JZoFT7NbD7l0GmvMw
+	 3ccKO+5CIUO1/7fNIM99O6PPdLxDtrIhFIY2Uazl4UEovPC0uEusg52axJHyVN+cNn
+	 d5rw1yg9dJMQs9lUoCAsvqU7/n6YkhI7UjPTlXiqluQ7wvHh3IQwiCmNah927loE7v
+	 NwRTeMqS65/TQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 525CC57CF4;
+	by lkml.kernel.org (Postfix) with ESMTP id 9233657CF8;
 	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:40 +0200
-Subject: [PATCH v2 08/35] usb: typec: ucsi: glink: use le32 for message
- data
+Date: Sat, 26 Dec 2026 15:43:41 +0200
+Subject: [PATCH v2 09/35] usb: typec: mux: ps883x: handle the audio and
+ debug accessory modes
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -84,8 +84,7 @@ List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-ucsi-glink-altmode-v2-8-1f61ceb72f8f@oss.qualcomm.com>
+Message-Id: <20261226-ucsi-glink-altmode-v2-9-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -100,98 +99,55 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
  Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Dmitry Baryshkov <lumag@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2669;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1131;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=etcoz0Kvcsw5Xf/CKstOHbKozpk+LvpHW5hQPPzgBg0=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8STZ7cFYJzmSzXPrYjl8jiqIeI3AZZ2ZqP1U
- 14B9MuzBIGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EkwAKCRCLPIo+Aiko
- 1bwUB/95cI6/HGcLKQWcvGc6SdujzFL5h+++8z4c2dHk7boxbLjDpQf52jaOKn3fw6JQ/NcNVVb
- Xb9FEADKchN3DpMr4ElW5sWicmw8tlnBZJ6PylJcNxE8bHP0EqB/GzQeswFVnYofF+FDVkm4yU/
- TchbEWe91K3PsV9kXPdV9ybqHLF31RUV2pBDuFWzqbB1hN/bFvYEeg9SVJYGtdEQEZdRacxpD7b
- QwD7Z5NCk0ciR2yru1Oj71rhQylJaHffRHTbqawBbCp9U7mXUanj4Tioy2Q0vfesp/Eifb+nyFP
- MHp3YvvxEnUMaiZCwsdPiX/yO9QuMjFQnYgFro90BO5max0v
+ bh=fzmsIeSzdDxpgawMHxeRWavelfHOthqSF7JAnqQt5oM=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SUHhPCHASngZeumaxrpZevXCN/OD6iLwST3
+ UoyxK33BCyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/ElAAKCRCLPIo+Aiko
+ 1T/LCACZyVrwmL1iJ/Tm1IipCiScGXYmoDG4keHLsNEsGIasqhmdf+70q+5L7tFxmJcjvlYRQwp
+ oyTcSiJrocE3PYjzyQd8LWuPBceZFkOvAoy3KmjpTQkrQ61QLOWydVmegXvw9jhhsajpbp+XJeN
+ dOnRvFqDGSRgCpKnOoZ0xt+nuX9oRQ/Im3ueZKX/s7XS1x6g2rTZlICWLgGA26irlQ9uM4C0/OC
+ EIeH8f8J4/OY9c0r0iUp2PucSIzlnZaXhn8kvIUefBv7fIAi7bVilVmYiPzk2Xjs5hLuMt+N7UM
+ ynisYXc007g4766kCEnuUlkI9reGAgJUQaxIWtHPCfcK1ZWx
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-From: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The message structures as transferred by the PMIC_GLINK use le32 for
-data encoding, the header included. Correct struct accessors to follow the
-lead of the main pmic_glink.c driver.
+The retimer rejects the audio and debug accessory modes with -EOPNOTSUPP.
+The port drivers set them with typec_set_mode(), so once it configures the
+retimers as well, setting them fails before the port mux, such as an audio
+switch, gets configured.
 
-Fixes: 62b5412b1f4a ("usb: typec: ucsi: add PMIC Glink UCSI driver")
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
+The retimer has no configuration for either mode: the audio accessory
+only uses the USB 2.0 pins, which don't go through it, and the debug
+accessory signals are up to the accessory. Reset it, as for USB 2.0.
+
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/usb/typec/ucsi/ucsi_glink.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/usb/typec/mux/ps883x.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index a9afb0224d44..c48f467aa464 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
-@@ -36,7 +36,7 @@ struct __packed ucsi_read_buf_resp_msg {
- 		u8 v2_buf[UCSI_BUF_V2_SIZE];
- 		u8 v1_buf[UCSI_BUF_V1_SIZE];
- 	} buf;
--	u32                     ret_code;
-+	__le32                  ret_code;
- };
- 
- struct __packed ucsi_write_buf_req_msg {
-@@ -50,13 +50,13 @@ struct __packed ucsi_write_buf_req_msg {
- 
- struct __packed ucsi_write_buf_resp_msg {
- 	struct pmic_glink_hdr   hdr;
--	u32                     ret_code;
-+	__le32                  ret_code;
- };
- 
- struct __packed ucsi_notify_ind_msg {
- 	struct pmic_glink_hdr   hdr;
--	u32                     notification;
--	u32                     receiver;
-+	__le32                  notification;
-+	__le32                  receiver;
- 	u32                     reserved;
- };
- 
-@@ -89,9 +89,9 @@ static int pmic_glink_ucsi_read(struct ucsi *__ucsi, unsigned int offset,
- 	unsigned long left;
- 	int ret;
- 
--	req.hdr.owner = PMIC_GLINK_OWNER_USBC;
--	req.hdr.type = MSG_TYPE_REQ_RESP;
--	req.hdr.opcode = UC_UCSI_READ_BUF_REQ;
-+	req.hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_USBC);
-+	req.hdr.type = cpu_to_le32(MSG_TYPE_REQ_RESP);
-+	req.hdr.opcode = cpu_to_le32(UC_UCSI_READ_BUF_REQ);
- 
- 	mutex_lock(&ucsi->lock);
- 	memset(ucsi->read_buf, 0, sizeof(ucsi->read_buf));
-@@ -143,9 +143,9 @@ static int pmic_glink_ucsi_locked_write(struct pmic_glink_ucsi *ucsi, unsigned i
- 	int ret;
- 	u8 *buf;
- 
--	req.hdr.owner = PMIC_GLINK_OWNER_USBC;
--	req.hdr.type = MSG_TYPE_REQ_RESP;
--	req.hdr.opcode = UC_UCSI_WRITE_BUF_REQ;
-+	req.hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_USBC);
-+	req.hdr.type = cpu_to_le32(MSG_TYPE_REQ_RESP);
-+	req.hdr.opcode = cpu_to_le32(UC_UCSI_WRITE_BUF_REQ);
- 
- 	if (ucsi->ucsi->version >= UCSI_VERSION_2_0) {
- 		buf_len = UCSI_BUF_V2_SIZE;
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index 66072a08d3bd..7dcfe617090b 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -283,6 +283,8 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+ 			break;
+ 		/* USB2 pins don't even go through this chip */
+ 		case TYPEC_MODE_USB2:
++		case TYPEC_MODE_AUDIO:
++		case TYPEC_MODE_DEBUG:
+ 			reset = true;
+ 			break;
+ 		case TYPEC_STATE_USB:
 
 -- 
 2.47.3

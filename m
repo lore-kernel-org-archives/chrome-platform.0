@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798292660;
-	b=S+0/P9Z1iC9rPd0KF0K3iT7ZPLyGefhrD1Xy7OouclDhhS5EDI1TkwFVtHK3o2ryAWpo
-	 WJJJNQ9nXKcPbG97AsbFwdxD23ljKl5ddMucJQN/TgYAhB96ZVza8pFV7yf6BDG9lzcN/
-	 wuH1ZTOf77W2ypuTvb8OWk3jp3t0cDLQ30oVHiGQAvXmxFPuOSz5X2pfqbIED4Jp+og4N
-	 fEAMlW3SriJYoExzopZbEQy8fAAt4Y5DhDACNL/6At0wtWnXBNHcwvYBQs6QOk30rezj5
-	 TCHpSs/9EJJVq/naKxcRhBhngidC7UuvmakzWmleSaiqnJef70NQdLPGyndTjRjDO9w==
+	b=DB5xgPKR+8GXP7Kmr8d88RGmfnlw56Bwk5b5ABilf2vYDGUm+ni1nZu8GKhFfv+msR8i
+	 slLUShLDVNegd3ydci3ptinYUuQLvi9BH0gzjATPcvdyi90HeW58nYuscOABZMOMPKlEl
+	 AEI+u6738gl86Ny6z9TUmNfbTdnPTfAUl0FuAYRQjbC+5jkBkSvBmHqs4QqBqzB+Av9D9
+	 DwwwoY7oUtBsMFMCTP0S/zSdwShwLb5GItfPpBKTNfSrNS2mo2fXjXWZs/DFN81//cDpm
+	 KBkuzSyUfcD/f3V5nD/1X1IWi3b4duUJpNMqbteYEL3BY6OUyjfvb30OWCXtD2HoHzA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798292660;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iP6TetoGlc5yOfIp4lEsbrqf3osFIcKwlnv1ARqUjWA=;
-	b=xnYe/PrfTtZVYmH6BOp4DBMmd1RRtf7doarfSYmKlvOnsk91ikmo6wGk9CLNd4eZtXV/
-	 AShLMe8o893Ihgt+IYbNHAC0Qr0bHBFru0sFSMJM51QptfhRAouE+3VsFuNxhT+OY28zy
-	 aFhc4HxizKpl+G2Pl5dzU8toRXMu23C9+L5MQmRiaQR54J27A3GJRXOLxg3fIIVhue0h5
-	 hFw0cvwpCg/yBbWfuJ6mlnhcnx6ecXhY0s79JpN0gNEaiGAgWvuSTfzoUJNIJpSQ94VAF
-	 jbKAivMZ2BYXcP5n5ohJo4mS+wjkjGj7YIXL7ZFaZGAQZHBT6rJhePgcLQJGruy9X4Q==
+	bh=ZboZOJOMoXLkmP70QCrIXAaoaAU/85Zq3UcHUdVuUDw=;
+	b=oHP01Z7Jz59/D5vC8I31tefL+ql3NOv5Tk4KrQF2LxTlqfXNGTgbLSkO5SaqaH4pKODW
+	 4BwokRDE4pgRXxXP3TBmmojfpUvAp5N+NVcdgS+9d8Lo7U4o5JtYX+wml5xocLK7K6kz/
+	 08AMF1UC9F8gXVETn9O8IUBA+sILlg1l/2ceITdL1CQBBM1CnVkPLfUWubOV9vqa9ndI8
+	 DJkCoL6Jrrp8BdrgZokaN3NB5R0+eJe7V9bvzpiJz674NbBbPV8W3VEUGI82TMZ8G21+w
+	 NIHxrFyqvRt/d8zsTRl+XMbMPP3ympEd/mOy+bHf526/L8CqzZCWUVPVTCbsAh7jt5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+TAEQVo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo3qtr5A;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C6F60A6F56;
-	Sat, 26 Dec 2026 13:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C3260A6F55;
+	Sat, 26 Dec 2026 13:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+TAEQVo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo3qtr5A
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292659;
-	b=HK/yZICNMzbSCejGDBR9tDE978ZHy/pbB9zddKPkzOnJZNvyS8Jqv2KCly00ojK60cK2
-	 KUxP/Vd+jslbp4WN6boYjfzgW0isTY59oI1eFNZ3O9sEIRmsw9RI6p0uIpaYE7yvuFsUs
-	 8DtiBypYqrr2Vjn62/58dEbPFq1d3NUHBiUb1Df1QqIz2J299B5r6QmXXwkA+sP4TVX/J
-	 mKNd9+sItYNDPBqOWgz+KMHTmT0Wo5sw70KSMeNz1/QQ+3r1MX1xisU1EEXqRI91VfV0D
-	 aK16sHo3Iu3HgLii8Hnyec+a1KMRduax9ng3VKA5TNqm929KBtoaxUSZpIBNRspxjvg==
+	t=1798292660;
+	b=jrOdxLzqyt+nOt6nafu0DTmHrGZLpuLXEI58lLC+4Pa8OSL5XFyRtN/DPkLFs9jkpMZR
+	 7zua5tpn0/StPycC2HqeabgG9XujJuDFFOBpmPehAw0KcVsOu6ljomYr5XnUU6IH24pIZ
+	 V8bE3/xdXv6jKJDv0isxwh+yMN/nOWI7RvtTsrXuFejqOIIu9oJTsqOXAefXnib5KCRJ4
+	 eDnjeAWUGsGvhdTtGy1gRo4qCzO3tlbtDTyWL3/4sYPcuTi1Rx2RyN3qSpxLz9LqXpTkf
+	 Y/BA/K2NbEScllEgjVraa1rViWssEafsDKZUQF8y0bEdOu7KaCf7c/zomlwHSCCms5A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292659;
+	c=relaxed/relaxed; t=1798292660;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iP6TetoGlc5yOfIp4lEsbrqf3osFIcKwlnv1ARqUjWA=;
-	b=FfCfWFN8Z+0T7mxOSDfejeB+s8J2puTqkroRs6e5IcUSjSVco0e1EPeHF86xdczaSApp
-	 /xy6HHmFGq/nFYMJ+FSBC4rUD97Wqjx5CCup0Un/v/cT4CgpqeJIW/+YWIKLo10jGLvT0
-	 /5Er2yzURjSVsbLAzzv1+ueTxI48Ee7E4Ai4/NkpqMbrXgtnWd/5XoObFeW2XYPtUB1Id
-	 ELRxWE5qtHckYQjYACdST8G+BJ7mfGvgojL0VxkboWhP4EDYXchwr5eeJbz9Ebi6S0SwP
-	 USrh1JjXC8KcbAItgGqQpTLgYhh2/GhMqbo02OYKrfW42wdW0arpycXrTFtR8LohDsQ==
+	bh=ZboZOJOMoXLkmP70QCrIXAaoaAU/85Zq3UcHUdVuUDw=;
+	b=qJH0vhCVwAxxC2eoNkFS4QxHXtOWjAjGK9LJUmEFw4C7wzBnbjNR88lQt99tmEB+elMT
+	 pHKeHItYcC/olB0pv9AACoDKdO7cj5X5MFYK+V5F+MzsPfoM/xaFMf7iyB6Wt18d0JEmW
+	 3cLoXaxx+IabEnjAFtY4dtqwQNXgV5/AdpIkfTsH+c9qsRhP5AyTKMXoe30UDB+5vNUfW
+	 Djgu8D4ywBTeWOz0jOFuy/Ztpdl2+dG6ep8pXnCfYvv9DL0Ko7wfh4IyoVi9ryKAbOrkE
+	 At956iuXtEL6TT+dfHmKZZONr7jws/Fd7IwQYpIxtRzNmUdOhd3BVEJ5FJTohnMTzYQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 276031F00AEC;
+	by smtp.kernel.org (Postfix) with ESMTPS id A9DE31F000DE;
 	Sat, 26 Dec 2026 13:44:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798292659;
-	bh=iP6TetoGlc5yOfIp4lEsbrqf3osFIcKwlnv1ARqUjWA=;
+	bh=ZboZOJOMoXLkmP70QCrIXAaoaAU/85Zq3UcHUdVuUDw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l+TAEQVo7h5iFcfHm87jbE4JHYJTiPzC0UgmqLi4yYifv6I9TLCwuyVpPL1iQ6KM7
-	 TWA5casid11XnsUty2ngf00Gfnp/ylbVZiEhpvWQJ8F75KIfy0Ks56aU+lDzmWKryr
-	 D5M4XJSh+9ePw7lZHzaSq2QWl7iysbM+eItzMduhgDHtwtIWEl8kMd2S3NEnvlWDDU
-	 ruF69kT78B8SjF4MJSp/TMJNCo/nRleYs0hdJhOjuUbUFVCdBNUA8UsQGkil6hhtuc
-	 sT8pdVT5PWRE2fGAX8S8KB3g2nqNmFcRZTYWASEdG8H2TmKFES3JneGTZ2uMyPabyE
-	 /jAxzpMStBb8g==
+	b=Xo3qtr5AWx6/4ukm8L6f39G+2tj0cGzR1w7K0fo9jrBqwiXGZ8f1SJgdv6JBdgrOE
+	 zfP6WZgguNy2P5Xseul2kVH/BUZJQqZWwk0F5Ao8nBOFpssB8Y7oOO21ZSrN9lu765
+	 8xNGuNH6yUv+hr4wSubgJTLbG5QGD2JdHbn1bhD4kyM+1XDE8bR7QNtRsQzEosRKGH
+	 ahCui/LC0dPthA7mTzp6z/ihS8FFuOPHSqtU7CxWz5g3SXjrAH8dlgfd8hAsG5VUcS
+	 OLVscOEaa2V+hd3jIgEuqlsrv4Qn8igu6cYtM4Jroi1W3O80Ljm+MOXNtol728JBLj
+	 3mwri2L2wGPNQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A186557D35;
-	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C5E557D3B;
+	Sat, 26 Dec 2026 13:44:16 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:44:00 +0200
-Subject: [PATCH v2 28/35] usb: typec: ucsi: use the USB4 partner flags
- reported by X1E
+Date: Sat, 26 Dec 2026 15:44:02 +0200
+Subject: [PATCH v2 30/35] usb: typec: ucsi: read the cable again on a
+ Supported CAM change
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-28-1f61ceb72f8f@oss.qualcomm.com>
+Message-Id: <20261226-ucsi-glink-altmode-v2-30-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -101,16 +101,16 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3717;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4619;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=6URh0N9rcZmOoryNZ2TClGqflyz0Lq0rWFAlMc87/e0=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8ShkUD11lKrCLUDHy0Q36jJrh5o/Sfrc3Bt4
- 1C5SP4cwe2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EoQAKCRCLPIo+Aiko
- 1Z/iB/0YZJLPiyfg0tQAvnt/Jd/isKAaDATmtpu98vwHEi4tV/upjINrPdiMuCyntwPZnUfrbiN
- 7cVR8bR8vfLgYCjNVNNDISofJr8jZhqq1g0U6Obwz2iwUEkDDmLRJSWYZqcwhx1jjwOhyMmWDH/
- 9jAJJqFH5zBcH+cXmSx6FP2rMScDn871kIb3FekWLpIhaVh1e+CcXNqM0/tCxe8pFlsbn2X79lW
- EDDWivS9iiG+NAQCqasCgMCHZQHTn6WkHCTAlac7suX+fI0ZMhHpD1+kY84DhhTEr00fwzyMpJA
- O7VVqOSpswSCgZb2piQhBEd5qrdmAbycHLIRq0MZFHXGms+9
+ bh=WuuYTeyJFng/VCGpC/3GyGKGdHNEV1tamF/II6OZYgM=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7b+kUVt/qdKuHKs3WzjimOM16lF3jJrvO4mmnDWUr3uy
+ Xzz1RadjMYsDIxcDLJiiiw+BS1TYzYlh33YMbUeZhArE8gUBi5OAZiIJiP7/yJxB5cLHutem6pP
+ FfaJSWiSrj/duvzp+zdt/4JUrznY7kzUS/z8MVGe/aDQo0cFrxRVd4XXs+5tO/BQpl9/zvoplu+
+ PLpLQfbOcV9FlwvdoZT2vaJ5v0uuyZ/msZqtY8dHRav22dkW/CKbZDIGyzWKsNye2hJhFJLM+n5
+ 7Lf/z5mqL13wt03GbLrSzuz3/JxPmquin2n2H2uy3nguef5453jNP0k1qU27HsSIK7ZV/OMdeNd
+ ytuFhXcP6bAmCTi+kzeJqR2t/W9xyeOCVl9kuj9c0ozqGD1lkvbPSrKj99Vrrlww2L/8bC9TKyc
+ 17mnVggbKgYyXdmecr5B3+ke/8FYtXlnnkeICLi5SW0HAA==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -121,96 +121,142 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The X1E PPM claims UCSI 1.2, but reports USB4 partners with the USB4
-Gen3 partner flag. The core only looks at the USB4 flags from UCSI 2.0
-on, so the partner never gets the USB4 mode.
+The cable is read once, a second after the connection. A glue driver
+emulating the cable details may only learn them later: the PMIC GLINK
+firmware reports the cable speed and type only when it enters the
+Thunderbolt mode or USB4. By then the cable has been registered without
+them, and the Thunderbolt mode and USB4 get configured for a passive cable
+at the lowest speed.
 
-Add a quirk to honour the USB4 partner flags below UCSI 2.0 and set it
-for X1E.
+The cable plug modes are among the supported alternate modes. Read the
+cable properties again on a Supported CAM change and register the cable
+again if they have changed, before the partner modes that may depend on
+it. Check the cable right away when the partner turns out to be a USB4
+one as well, so the port is configured for USB4 without waiting for the
+delayed cable check.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/usb/typec/ucsi/ucsi.c       | 23 ++++++++++++++---------
- drivers/usb/typec/ucsi/ucsi.h       |  3 +++
- drivers/usb/typec/ucsi/ucsi_glink.c |  3 ++-
- 3 files changed, 19 insertions(+), 10 deletions(-)
+ drivers/usb/typec/ucsi/ucsi.c | 42 +++++++++++++++++++++++++++++++++++-------
+ drivers/usb/typec/ucsi/ucsi.h |  2 ++
+ 2 files changed, 37 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index a2e13d7a375b..d8971d571658 100644
+index 1351d5a1874f..3a1d646df891 100644
 --- a/drivers/usb/typec/ucsi/ucsi.c
 +++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -1328,6 +1328,18 @@ static void ucsi_pwr_opmode_change(struct ucsi_connector *con)
- 	}
+@@ -1086,10 +1086,15 @@ static int ucsi_get_cable_identity(struct ucsi_connector *con)
+ 	return ret;
  }
  
-+static bool ucsi_partner_usb4(struct ucsi_connector *con)
-+{
-+	bool flags = con->ucsi->quirks & UCSI_USB4_PARTNER_FLAGS;
++static int ucsi_check_cable(struct ucsi_connector *con);
 +
-+	if (UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4) &&
-+	    (flags || con->ucsi->version >= UCSI_VERSION_3_0))
-+		return true;
-+
-+	return UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN3) &&
-+	       (flags || con->ucsi->version >= UCSI_VERSION_2_0);
-+}
-+
- static int ucsi_register_partner(struct ucsi_connector *con)
+ static int ucsi_check_altmodes(struct ucsi_connector *con)
  {
- 	u8 pwr_opmode = UCSI_CONSTAT(con, PWR_OPMODE);
-@@ -1372,11 +1384,7 @@ static int ucsi_register_partner(struct ucsi_connector *con)
+ 	int ret, num_partner_am;
  
- 	con->partner = partner;
++	if (con->ucsi->cap.features & UCSI_CAP_CABLE_DETAILS)
++		ucsi_check_cable(con);
++
+ 	ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_SOP);
+ 	if (ret && ret != -ETIMEDOUT)
+ 		dev_err(con->ucsi->dev,
+@@ -1199,7 +1204,7 @@ static void ucsi_unregister_plug(struct ucsi_connector *con)
  
--	if (con->ucsi->version >= UCSI_VERSION_3_0 &&
--	    UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4))
--		typec_partner_set_usb_mode(partner, USB_MODE_USB4);
--	else if (con->ucsi->version >= UCSI_VERSION_2_0 &&
--		 UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN3))
-+	if (ucsi_partner_usb4(con))
- 		typec_partner_set_usb_mode(partner, USB_MODE_USB4);
- 
- 	return 0;
-@@ -1435,10 +1443,7 @@ static void ucsi_partner_change(struct ucsi_connector *con)
- 				typec_set_mode(con->port, TYPEC_STATE_USB);
- 		}
- 
--		if (((con->ucsi->version >= UCSI_VERSION_3_0 &&
--		    UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4)) ||
--		    (con->ucsi->version >= UCSI_VERSION_2_0 &&
--		    UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN3))) && con->partner)
-+		if (ucsi_partner_usb4(con) && con->partner)
- 			typec_partner_set_usb_mode(con->partner, USB_MODE_USB4);
+ static int ucsi_register_cable(struct ucsi_connector *con)
+ {
+-	struct ucsi_cable_property cable_prop;
++	struct ucsi_cable_property cable_prop = {};
+ 	struct typec_cable *cable;
+ 	struct typec_cable_desc desc = {};
+ 	u64 command;
+@@ -1243,9 +1248,24 @@ static int ucsi_register_cable(struct ucsi_connector *con)
  	}
  
+ 	con->cable = cable;
++	con->cable_prop = cable_prop;
+ 	return 0;
+ }
+ 
++static bool ucsi_cable_changed(struct ucsi_connector *con)
++{
++	struct ucsi_cable_property cable_prop = {};
++	u64 command;
++	int ret;
++
++	command = UCSI_GET_CABLE_PROPERTY | UCSI_CONNECTOR_NUMBER(con->num);
++	ret = ucsi_send_command(con->ucsi, command, &cable_prop, sizeof(cable_prop));
++	if (ret < 0)
++		return false;
++
++	return memcmp(&cable_prop, &con->cable_prop, sizeof(cable_prop));
++}
++
+ static void ucsi_unregister_cable(struct ucsi_connector *con)
+ {
+ 	if (!con->cable)
+@@ -1254,6 +1274,7 @@ static void ucsi_unregister_cable(struct ucsi_connector *con)
+ 	ucsi_unregister_plug(con);
+ 	typec_unregister_cable(con->cable);
+ 	memset(&con->cable_identity, 0, sizeof(con->cable_identity));
++	memset(&con->cable_prop, 0, sizeof(con->cable_prop));
+ 	con->cable = NULL;
+ }
+ 
+@@ -1510,11 +1531,13 @@ static void ucsi_partner_change(struct ucsi_connector *con)
+ 			typec_set_mode(con->port, TYPEC_MODE_AUDIO);
+ 			break;
+ 		default:
+-			if (ucsi_partner_usb4(con))
+-				ucsi_enter_usb4(con);
+-			else if (UCSI_CONSTAT(con, PARTNER_FLAG_USB) &&
+-				 !UCSI_CONSTAT(con, PARTNER_FLAG_ALT_MODE))
++			if (ucsi_partner_usb4(con)) {
++				if (con->ucsi->cap.features & UCSI_CAP_CABLE_DETAILS)
++					ucsi_check_cable(con);
++			} else if (UCSI_CONSTAT(con, PARTNER_FLAG_USB) &&
++				   !UCSI_CONSTAT(con, PARTNER_FLAG_ALT_MODE)) {
+ 				typec_set_mode(con->port, TYPEC_STATE_USB);
++			}
+ 		}
+ 
+ 		if (ucsi_partner_usb4(con) && con->partner)
+@@ -1563,8 +1586,12 @@ static int ucsi_check_cable(struct ucsi_connector *con)
+ {
+ 	int ret, num_plug_am;
+ 
+-	if (con->cable)
+-		return 0;
++	if (con->cable) {
++		if (!ucsi_cable_changed(con))
++			goto out;
++
++		ucsi_unregister_cable(con);
++	}
+ 
+ 	ret = ucsi_register_cable(con);
+ 	if (ret < 0)
+@@ -1593,6 +1620,7 @@ static int ucsi_check_cable(struct ucsi_connector *con)
+ 		}
+ 	}
+ 
++out:
+ 	if (UCSI_CONSTAT(con, CONNECTED) && ucsi_partner_usb4(con))
+ 		ucsi_enter_usb4(con);
+ 
 diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index ca89d67d26b1..0236819e85b1 100644
+index 0236819e85b1..46a38ebd0c3e 100644
 --- a/drivers/usb/typec/ucsi/ucsi.h
 +++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -531,6 +531,9 @@ struct ucsi {
- 
- /* USB4 connection can imply that USB communication is supported */
- #define UCSI_USB4_IMPLIES_USB	BIT(2)
+@@ -598,6 +598,8 @@ struct ucsi_connector {
+ 	/* USB PD identity */
+ 	struct usb_pd_identity partner_identity;
+ 	struct usb_pd_identity cable_identity;
 +
-+/* The PPM reports the USB4 partner flags below UCSI 2.0 */
-+#define UCSI_USB4_PARTNER_FLAGS	BIT(3)
++	struct ucsi_cable_property cable_prop;
  };
  
- #define UCSI_MAX_DATA_LENGTH(u) (((u)->version < UCSI_VERSION_2_0) ? 0x10 : 0xff)
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index c48f467aa464..470745d175c5 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
-@@ -380,7 +380,8 @@ static void pmic_glink_ucsi_destroy(void *data)
- static unsigned long quirk_sc8180x = UCSI_NO_PARTNER_PDOS;
- static unsigned long quirk_sc8280xp = UCSI_NO_PARTNER_PDOS | UCSI_DELAY_DEVICE_PDOS;
- static unsigned long quirk_sm8450 = UCSI_DELAY_DEVICE_PDOS;
--static unsigned long quirk_x1e80100 = UCSI_DELAY_DEVICE_PDOS | UCSI_USB4_IMPLIES_USB;
-+static unsigned long quirk_x1e80100 = UCSI_DELAY_DEVICE_PDOS | UCSI_USB4_IMPLIES_USB |
-+				      UCSI_USB4_PARTNER_FLAGS;
- 
- static const struct of_device_id pmic_glink_ucsi_of_quirks[] = {
- 	{ .compatible = "qcom,glymur-pmic-glink", .data = &quirk_sm8450, },
+ int ucsi_send_command(struct ucsi *ucsi, u64 command,
 
 -- 
 2.47.3

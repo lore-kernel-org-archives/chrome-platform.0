@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292654;
-	b=aMtIuJno3dAoBTUPN39okPv7FKd43tqUA6M8aKDc0/ke6m/K+llddPam+r0S/0kxreAD
-	 CZUIZeWG40Nhu8/2tCJilNP/4wMtf8O+YLHiU8tzkBHYIoqy/hPyaON/mnTsunBhdft3X
-	 osp6wSq5znSElU/lmOQSBWahjaTHzMmmqKa+Lxl4qbRYJMR0zKK6vutiLz2Er0nOB/1D3
-	 NYUCX1Z2wvkGxA7NybSMKZYptDGuHzS1zLcf0yOD6MVKSUpUvqBXIdd+VAVxZ6fcYGVr3
-	 t5fwK+eax8Rxzo6lkGmDJf6GQ/yorLhVSwO9oWZNfr/shbWC/k+o8GUEGacDSHfuHeg==
+	t=1798292655;
+	b=5SBHNQ1IHeYGUA5pqxW151QQ4U1rGFINVbf67TJHo2/A3flwYF+k80fMWWI1oJ7X+Py2
+	 v5A4ZqV3GaAlzRinMON1u3QRYz6Cn7c/wBA0U5yhatWUH6uGCXCPemraPcBu4iwQtvhQB
+	 8i/19uiDUQK0ic0Yvn7guQsnYvx8G4EzdZ0jlCIL8mu6BnrUIFTqWiXOMQhahC8ATeSpK
+	 0TEP9kLAOWgLa/e7AdLgolimT4IuESuOdoLo2hc8br/kNY+yPw+F+Q+Xq28yl3ifrDV9z
+	 MobSttgK5QL7naqA4MXuVSjtxSioPOoJXwF611b2JTEz1A2wtRrIWKx0Rk2N9LtNwDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292655;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EBETrP0LJH92FS3z9I7vfWk5KNVqxw23zpsrKdAzfYA=;
-	b=eh6Geo/EsljMZAAvaRL/6FCBy4rEf4BdKWXE0ZwPKQcdM1GBnhOaVcd3KXpybBCP0Car
-	 le+cYQ+ZTqRMNW9WzX5EuSV7+M7pQzv81inKzeb+cT8V/JKvI5aJwlTH29xTJs0xDeL2l
-	 EZ5uYz/eu4ZGWktb2wNW/LbqFYH1VyQUFFIsQdYQLNT8PALSvR3eV24rj/P1ioYQHYkar
-	 dgePYuiO+DJBm/WtzpCgrXNAkhOGBA19oiHKnD1Ay8oMnDgYGMV6A2tGy4VRSYERQy2Bn
-	 YjWMdFte/RuZijK5rvQdcBJNhuLgxmLsjx1odI66EnDgoocj7bbCQTGcd3fuQcaSi1g==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Navwlwk7aimeBQcxiJHLOkr56bNsj6IIMVA4djqbKg4=;
+	b=u0EysvyDTTa2mUsfvT4VZYQ+FSL6fBMX6l+bwVmn2L2ldlzDSEplRZtwYd9j4wZpD2Ne
+	 bMfEQluwhTGTM61gKdx6OgqEwJZcuiVsqLfAEAlqaHc3NTuUjpLmmgIUN0wqMsJ21MeUo
+	 7nesq+vRI14kaA3XVAQnKE9VK72h4JRZsyAXLAnrFMQ2shmE4k/sZtPJaywKL0dGWbg7e
+	 k15PVjPsmu0UKL3tSt5l5vseEb6omjrvg5LsjxhqbbzbZYASnMM9ra+TPgL2fqUFQhiXF
+	 UjIcHd5AZzk8AMPtJjUr8E/EVtBXJtAXjGUeUFGb31Z+e+yTSfT1ejWRhEYblZ4JTew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVYEXNJ/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDYalIx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CCD606A697;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C19606A6A1;
 	Sat, 26 Dec 2026 13:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVYEXNJ/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDYalIx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798292654;
-	b=X11T/5zSu874lPUq00oBqZGHnmNLiNizqQ3eE8ttc8qE5VP6jm0aXSnT+PcW+ovH/2gW
-	 9pMEgszWeWdmp5qF85QGtFXh7ZhFl9Y7TyRvY/CWwy+JhbnWoowo25ijvopvzyby2DwgY
-	 M5/V+Ut+NFAN7w9Vdj2BGmXRYOeXHSmsVYA6qk0gY5zWTx1LslePg+W5ZG2a+Lt8krM9A
-	 Y0YgUEsRTNsgpbm7GnnxyT4OzAf9G5Dzu9t/k8N/dmMbqGT9UjtymhFMySQsOahdOvVnN
-	 CSX4x3D963a6C5NA9eDUbqwHbvWCItOLmBwHk4O1rLfFhDe6ABGv0Wt3wkIfPP4CyZQ==
+	b=Cnzucxg6YvTmP5oRVOLy1XvZsohndHkP5PRoCm/OESSOS61MUIf4liSoQCHv2TUxxZRf
+	 dyPJ+e/QWqE18j/ALArXH7mj+cKyQ4VEe8zCX6PZVPUA4mMSWVtSGj8e+4/BK1ZEadJJX
+	 O4GomH/Q40+Y5hsGBj5ZtuFjZq2zE6cE9bYAJ17yAg0e8BdPeJU04nWWHafRQ+SWEWXRV
+	 X6kT1Z41qwMV0idiaNdoDZ01JF7JRMId5O2cWfJ+em5NmsppFRId9aak4Ywty8gvnPyXj
+	 3TDHDmjMRdVmUyFy1LoiB/mj5rWdA4Fe8tsAVIO0PTlR0LRHqLada8UZ26PNoDWsd2Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798292654;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EBETrP0LJH92FS3z9I7vfWk5KNVqxw23zpsrKdAzfYA=;
-	b=cjxJgtBLGlD7N4sS4A/4sXAZQbXCxA8E9PHJ9Hd6+TTVLPPLJCCX9+MztHOZG0sb1Vp/
-	 fSrKiu8ToSq1g254/oWGj4ROXxTE2u3WmdYGZrXIZOxbifIDX1B6lDLwCgQqtHGAQKepC
-	 pkN5DGHaDlSRP47SFD5xmoCmYVDW0If/dsrlIO9zlsKQVEFlnSKnRvU5oNUKhgzM5DAcg
-	 JgFKtWoEsh7Ebf0Of6NWMZq/wtoSNaVy5VzcJwfKziDTl6QH8yzD8y9lEOmrYHbAwyT3I
-	 wfRClHZUVW4RPWoV++so2mzb9WmCroYqr3yqiYI/kseJCyXLXFEKsfoy6nJu1mcYBHg==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Navwlwk7aimeBQcxiJHLOkr56bNsj6IIMVA4djqbKg4=;
+	b=zgJ+R0fKZOaDZZBHsQXMAJ1BS36KC6nbsV+I5iuTgeJIaUWc4PXlAxiZF30Q+YL5HLDX
+	 Vfb9+hoPLxTMfjf9O0BggzZLinuWY72BUrSqwpf4CuBPi7CZ+5OaOGPeY020jece4JQVv
+	 lgOjavKS1uZwsLMa+zOROPCqTuol6k+iu9aNc12jE9Hdf7bwTr5eC5HbcwAkoXqNccZGJ
+	 Pp/x6pQQSVvyW8xsXkrcDG+eca+Xk5JgVGQMV38IHQjJvkR58+wXB3AmJ95j7noBm70Dc
+	 YXTdwoYH6/QxVSV+fXwnAhtqQ/RXBe5IdrcsUs5qsiYmUfpEACh3PXNFpX3JtN2LZoQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87D931F000E8;
-	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F159D1F000DE;
+	Sat, 26 Dec 2026 13:44:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798292654;
-	bh=EBETrP0LJH92FS3z9I7vfWk5KNVqxw23zpsrKdAzfYA=;
+	bh=Navwlwk7aimeBQcxiJHLOkr56bNsj6IIMVA4djqbKg4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gVYEXNJ/dLs9y0QQGWslI4SJr7n/9c0vpOXAapuRgfPGRIztiGhJjww8b7LufCKr8
-	 ovO/mdGoHcW9yclx4ERShINEg6qAd07tiThiz1jOOcZj4rpBudiVVMJoxiiScnfK4u
-	 8paBvVCkB8SqKx31hSNnbsYWJa71GobMNN0AgGpM9Vdr/3WwOAtdbrGEgstVdqjcAS
-	 0I+LXuVS8OilST1+fd7Flj3msgTPmoEPj4dWEzAOAMkJo5DH7Fm5TPBjGGCcuJVEH3
-	 lccKq/kU1p7+8HUu4cRCVAUAZaq24qgqzc7Rg20G+iABjbD5Hl/qy8cH1k2CRvhAz2
-	 8iI21VyRdCZUA==
+	b=lMDYalIxSuotE49gpVmGAdzcsxGaJP+mUKNt+c0nRHZz7by1sHpCcFbDPTBcv0zC2
+	 YoCjC15AOVVphr5pubv8Yd14uNUaYmgqEbMR8+xnxgz2A1cB1rIerkR8ILBj1JWM35
+	 YU9BAn9rBa+TI0+L+6wQjFGAOKWJR62nB+FAbuR9wZ4Yo6EdUnTFnlSjl90wMxrcs5
+	 B6Ria2E9jzIuaiuycNCU+ydV4BDCGwA9k6OFWyF0nGpCvDe+JQVR20+o3/r2rVfk1y
+	 6h5Kg9SW2Cz6keqiQIHxzTA6WJlohcXYv59GOrgLsM91L9WhHMCT2aO03+bf2uWZOO
+	 SgJRVnsfQkR4A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 12B4157CF1;
-	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7888757D0E;
+	Sat, 26 Dec 2026 13:44:12 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:39 +0200
-Subject: [PATCH v2 07/35] usb: typec: ucsi: glink: check message data sizes
+Date: Sat, 26 Dec 2026 15:43:48 +0200
+Subject: [PATCH v2 16/35] usb: typec: ucsi: displayport: follow the
+ configuration chosen by the PPM
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -83,8 +84,7 @@ List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-ucsi-glink-altmode-v2-7-1f61ceb72f8f@oss.qualcomm.com>
+Message-Id: <20261226-ucsi-glink-altmode-v2-16-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -99,87 +99,250 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
  Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Dmitry Baryshkov <lumag@kernel.org>
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2405;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7684;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=Ye5RcRr3RkOvG/E259JTN1zuNkNflGcs1FEYgqhtXK8=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8ST19fDRMAJkuduzcctT+lRWCMeExh8+r5bd
- DVfyif5xBuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EkwAKCRCLPIo+Aiko
- 1dwlCACBEfmUDWsFvoIZVuH6WQWH4WnF3a22OQlcBk3jtS6ArALhcb5kRsZHAk3SUx64wcoDvnw
- SJByXRWNq2/6Ors97MgzyxlWo1s3ZYM3kNpqWRDBujmXeRSppMXD4s9mSI8CJyCLqnux3Xhx9Z9
- p3W9nVdjM51R+0GtKYxEXICJMUoUkYS4DjzwHvLB3WF/pxT8LYDsWO3CCM8+seOSLgx5hAcLjuo
- hTgJ5qAIFzUF/zp0IUQoZyLT/nnkTyiNxLLxUHcnDUtj8siVQmgDw2YpUY8Lu6JI/k13F+CPLDV
- Ohvbz3Zfr7uWtUrQHiOK0MXS3YvIrRYx4mrngC+yb37cdtv3
+ bh=a3kK0JzErL3uhpMmdWTl4IaaL/RlCGEDndHzh6aXWbY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SZmd1KUkq/YfJphuJiVSM7tYjI1mIHbdvJL
+ crW9gTOsyOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EmQAKCRCLPIo+Aiko
+ 1UVVB/9U+Mqfp6kwga+4Z8fSBCntmV4pk9mH7WLpme/UV/XzxlziWUHIhETw1pxMPlUTRiNxGut
+ 33Zo8gqX+JP2KnBH9HCrg+GasXdWoXrpKTk24DKRNp077Qm9l08XCKdrNJ6FCa77uEgSSnLjC7C
+ A74E1Bro0zoLC250xPOGjGhmx1SokdJmuQCtzv1tBhSamoNBS0IkAAKH2W9aB4pKVHwXaDnlfco
+ 205PxyZowc2OHyPmkpwqqVOuH6l42LGkjiOQLgN5m+Yq19/EM2piFpbB9ieqx7DiSwEvzILAuhN
+ dU5C/epvtAAnKqfNHnrMJoqaCbM6aDlVsqawycf25zIMqdyr
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-From: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver gets data from the DSP firmware. Sanitize data size before
-reading corresponding message structures. With the exact size check
-the read buffer length no longer needs clamping, drop it.
+A PPM without alternate mode override selects the pin assignment
+itself, while the DisplayPort alternate mode driver selects one from the
+port and partner capabilities, and the Configure command is acknowledged
+without reaching the PPM. The mux can then be set up for a different pin
+assignment than the one the PPM uses. Once the mode is configured, any
+following Configure command is refused, so a change made by the PPM
+can't be followed either.
 
-Fixes: 62b5412b1f4a ("usb: typec: ucsi: add PMIC Glink UCSI driver")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
+Since UCSI 2.0 the PPM reports the current configuration with
+GET_CAM_CS. Before the driver selects the pin assignment, limit the
+port to the one the PPM has configured, and acknowledge only a Configure
+command matching it. Until the PPM has entered the mode, make the
+driver wait for it instead of pretending the mode was entered.
+
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/usb/typec/ucsi/ucsi_glink.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ drivers/usb/typec/ucsi/displayport.c | 80 +++++++++++++++++++++++++++++++++++-
+ drivers/usb/typec/ucsi/ucsi.c        |  8 ++++
+ drivers/usb/typec/ucsi/ucsi.h        | 10 +++++
+ 3 files changed, 97 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index 2696e0b978f6..a9afb0224d44 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
-@@ -238,7 +238,7 @@ static const struct ucsi_operations pmic_glink_ucsi_ops = {
- 	.connector_status = pmic_glink_ucsi_connector_status,
- };
+diff --git a/drivers/usb/typec/ucsi/displayport.c b/drivers/usb/typec/ucsi/displayport.c
+index 424677b176bb..330373bd3cc7 100644
+--- a/drivers/usb/typec/ucsi/displayport.c
++++ b/drivers/usb/typec/ucsi/displayport.c
+@@ -6,6 +6,7 @@
+  * Author: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+  */
  
--static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *data, int len)
-+static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *data, size_t len)
- {
- 	u32 ret_code, resp_len, buf_len = 0;
- 	u8 *buf;
-@@ -270,12 +270,10 @@ static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *d
++#include <linux/bitfield.h>
+ #include <linux/usb/typec_dp.h>
+ #include <linux/usb/pd_vdo.h>
  
- 	resp_len = sizeof(struct pmic_glink_hdr) + buf_len + sizeof(u32);
+@@ -21,6 +22,8 @@ struct ucsi_dp {
+ 	struct typec_altmode *alt;
+ 	struct work_struct work;
+ 	int offset;
++	u8 pin_assignments;
++	u32 ppm_conf;
  
--	if (len > resp_len)
-+	if (len != resp_len) {
-+		dev_err_ratelimited(ucsi->dev, "Unexpected read ack struct size %zd\n", len);
- 		return;
--
--	/* Ensure that buffer_len leaves space for ret_code to be read back from memory */
--	if (buf_len > len - sizeof(struct pmic_glink_hdr) - sizeof(u32))
--		buf_len = len - sizeof(struct pmic_glink_hdr) - sizeof(u32);
+ 	bool override;
+ 	bool initialized;
+@@ -51,6 +54,64 @@ struct ucsi_dp {
+  * -EOPNOTSUPP.
+  */
+ 
++static bool ucsi_displayport_follows_ppm(struct ucsi_dp *dp)
++{
++	return !dp->override && ucsi_cam_cs_supported(dp->con->ucsi);
++}
++
++static void ucsi_displayport_follow_ppm(struct ucsi_dp *dp)
++{
++	struct ucsi_connector *con = dp->con;
++	struct ucsi_cam_cs cs = {};
++	u8 pins = 0;
++	u64 command;
++	u8 cur;
++	int ret;
++
++	if (!ucsi_displayport_follows_ppm(dp))
++		return;
++
++	dp->ppm_conf = 0;
++
++	command = UCSI_GET_CURRENT_CAM | UCSI_CONNECTOR_NUMBER(con->num);
++	ret = ucsi_send_command(con->ucsi, command, &cur, sizeof(cur));
++	if (ret < 0 || cur >= UCSI_MAX_ALTMODES || con->port_altmode[cur] != dp->alt)
++		goto out;
++
++	command = UCSI_GET_CAM_CS | UCSI_CONNECTOR_NUMBER(con->num) |
++		  FIELD_PREP(UCSI_GET_CAM_CS_OFFSET_MASK, cur);
++	ret = ucsi_send_command(con->ucsi, command, &cs, sizeof(cs));
++	if (ret < 0) {
++		dev_err(&dp->alt->dev, "GET_CAM_CS failed (%d)\n", ret);
++		goto out;
 +	}
++
++	if (ret < offsetof(struct ucsi_cam_cs, vdo[1]) || cs.cur != cur || !cs.num_vdos)
++		goto out;
++
++	dp->ppm_conf = cs.vdo[0];
++	pins = DP_CONF_GET_PIN_ASSIGN(dp->ppm_conf) & dp->pin_assignments;
++
++out:
++	if (!pins)
++		pins = dp->pin_assignments;
++
++	/* Make the alternate mode driver pick the pin assignment the PPM uses */
++	dp->alt->vdo &= ~GENMASK(23, 8);
++	dp->alt->vdo |= FIELD_PREP(GENMASK(15, 8), pins) |
++			FIELD_PREP(GENMASK(23, 16), pins);
++}
++
++/* Only the pin assignment chosen by the PPM can be configured */
++static bool ucsi_displayport_conf_mismatch(struct ucsi_dp *dp, int cmd,
++					   const u32 *data, int count)
++{
++	if (cmd != DP_CMD_CONFIGURE || count < 2)
++		return false;
++
++	return DP_CONF_GET_PIN_ASSIGN(data[0]) != DP_CONF_GET_PIN_ASSIGN(dp->ppm_conf);
++}
++
+ static int ucsi_displayport_enter(struct typec_altmode *alt, u32 *vdo)
+ {
+ 	struct ucsi_dp *dp = typec_altmode_get_drvdata(alt);
+@@ -79,6 +140,12 @@ static int ucsi_displayport_enter(struct typec_altmode *alt, u32 *vdo)
+ 			goto err_unlock;
+ 	}
  
- 	memcpy(&ret_code, buf + buf_len, sizeof(u32));
- 	if (ret_code)
-@@ -285,9 +283,16 @@ static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *d
- 	complete(&ucsi->read_ack);
++	/* The PPM enters the mode on its own, wait for it */
++	if (cur == 0xff && ucsi_displayport_follows_ppm(dp)) {
++		ret = -EBUSY;
++		goto err_unlock;
++	}
++
+ 	if (cur != 0xff) {
+ 		if (cur < UCSI_MAX_ALTMODES)
+ 			ret = dp->con->port_altmode[cur] == alt ? 0 : -EBUSY;
+@@ -209,6 +276,8 @@ static u32 ucsi_displayport_get_status(struct ucsi_dp *dp)
+ 
+ static int ucsi_displayport_status_update(struct ucsi_dp *dp)
+ {
++	ucsi_displayport_follow_ppm(dp);
++
+ 	dp->data.status = ucsi_displayport_get_status(dp);
+ 	dp->status_reported = dp->data.status;
+ 	dp->vdo_data = &dp->data.status;
+@@ -240,7 +309,9 @@ static int ucsi_displayport_vdm(struct typec_altmode *alt,
+ 	if (!ucsi_con_mutex_lock(dp->con))
+ 		return -ENOTCONN;
+ 
+-	if (!dp->override && dp->initialized) {
++	if (!dp->override &&
++	    (ucsi_displayport_follows_ppm(dp) ?
++	     ucsi_displayport_conf_mismatch(dp, cmd, data, count) : dp->initialized)) {
+ 		const struct typec_altmode *p = typec_altmode_get_partner(alt);
+ 
+ 		dev_warn(&p->dev,
+@@ -368,6 +439,10 @@ void ucsi_displayport_remove_partner(struct typec_altmode *alt)
+ 	dp->attention_sent = false;
+ 	dp->status = 0;
+ 	dp->status_reported = 0;
++	dp->ppm_conf = 0;
++	dp->alt->vdo &= ~GENMASK(23, 8);
++	dp->alt->vdo |= FIELD_PREP(GENMASK(15, 8), dp->pin_assignments) |
++			FIELD_PREP(GENMASK(23, 16), dp->pin_assignments);
  }
  
--static void pmic_glink_ucsi_write_ack(struct pmic_glink_ucsi *ucsi, const void *data, int len)
-+static void pmic_glink_ucsi_write_ack(struct pmic_glink_ucsi *ucsi, const void *data, size_t len)
- {
--	const struct ucsi_write_buf_resp_msg *resp = data;
-+	const struct ucsi_write_buf_resp_msg *resp;
-+
-+	if (len != sizeof(*resp)) {
-+		dev_err_ratelimited(ucsi->dev, "Unexpected write ack struct size %zd\n", len);
-+		return;
-+	}
-+
-+	resp = data;
+ /* Called with the connector lock held */
+@@ -383,6 +458,8 @@ void ucsi_displayport_attention(struct typec_altmode *alt, u32 status)
+ 	dp->status = status;
+ 	dp->status_valid = true;
  
- 	if (resp->ret_code)
- 		return;
++	ucsi_displayport_follow_ppm(dp);
++
+ 	/*
+ 	 * Entering the mode reports the status, unless the mode is active
+ 	 * already or the driver waits for the status.
+@@ -429,6 +506,7 @@ struct typec_altmode *ucsi_register_displayport(struct ucsi_connector *con,
+ 
+ 	INIT_WORK(&dp->work, ucsi_displayport_work);
+ 	dp->override = override;
++	dp->pin_assignments = all_assignments;
+ 	dp->offset = offset;
+ 	dp->con = con;
+ 	dp->alt = alt;
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index e18c32d06e31..f1b1ca5fd448 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1465,6 +1465,14 @@ static int ucsi_check_cable(struct ucsi_connector *con)
+ 	return 0;
+ }
+ 
++bool ucsi_cam_cs_supported(struct ucsi *ucsi)
++{
++	if (!(ucsi->cap.features & UCSI_CAP_ALT_MODE_DETAILS))
++		return false;
++
++	return ucsi->version >= UCSI_VERSION_2_0;
++}
++
+ static bool ucsi_attention_supported(struct ucsi *ucsi)
+ {
+ 	if (!(ucsi->cap.features & UCSI_CAP_GET_ATTENTION_VDO))
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index 59a6967d1b4f..2526572915df 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -243,6 +243,7 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num);
+ #define UCSI_SET_NEW_CAM_AM_MASK		(0xff << 24)
+ #define UCSI_SET_NEW_CAM_SET_AM(x)		(((x) & 0xff) << 24)
+ #define UCSI_CMD_CONNECTOR_MASK			(0x7)
++#define UCSI_GET_CAM_CS_OFFSET_MASK		GENMASK_ULL(31, 24)
+ 
+ /* Data structure filled by PPM in response to GET_CAPABILITY command. */
+ struct ucsi_capability {
+@@ -293,6 +294,14 @@ struct ucsi_attention_vdo {
+ 	u32 vdo;
+ } __packed;
+ 
++/* Data structure filled by PPM in response to GET_CAM_CS command. */
++struct ucsi_cam_cs {
++	u8 cur;
++	u32 status;
++	u8 num_vdos;
++	u32 vdo[2];
++} __packed;
++
+ /* Data structure filled by PPM in response to GET_CABLE_PROPERTY command. */
+ struct ucsi_cable_property {
+ 	u16 speed_supported;
+@@ -595,6 +604,7 @@ int ucsi_write_message_out_command(struct ucsi *ucsi, u64 command,
+ 				   void *msg_out, size_t msg_out_size);
+ 
+ void ucsi_altmode_update_active(struct ucsi_connector *con);
++bool ucsi_cam_cs_supported(struct ucsi *ucsi);
+ int ucsi_suspend(struct ucsi *ucsi);
+ int ucsi_resume(struct ucsi *ucsi);
+ 
 
 -- 
 2.47.3

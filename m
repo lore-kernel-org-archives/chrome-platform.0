@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798292653;
-	b=CbehStIytSaN4FjNmO/Zd+AevjJkcAlsLyJ6ZiMANr6ztrCDlXG1l+tQA+0agk4T90TE
-	 jHJyM8IfGGkejpvLM1lbYiJAxXrvtz7dy6G0rqFhPDEo9QB2n16MdV+pMDW5XacMtk25g
-	 2nd26fSsIKbB46Wh2JdqwqdOy8/SjreAyWorzPlQIhfLaBgRfcIP+cWi+GwPOzneAGarv
-	 AyIW+3M0DPnFuitHSZbk6YW4VrELfGqHj87Hd/fiwnnq1OU8xInQAD/CSVTBW203zz5/J
-	 NJD6vNUZlyi3LxtXk33LYl7jJdmz5F5aGyWTtO+vFUIRxAFWIujRElG5Wu2YEWg+vlQ==
+	b=HYJ0NK9Ui6pYHHcX3alcMSbyxojADAkoM/0YZctH1wKGDt10gqthmKG2OnOwscx+RRTp
+	 I3Wq3A8cvFwN07tzd78XVburuWRr1r+mc1OzTkdow7HSYBaEyJYrfG4rwpecsSRK8A9+o
+	 r/xh0XwVy4ZyyN/9u1BNVfVxECBV1RPUTAC2PgwKarQRpaz3YkUC+CspeMz6HRbO2rv7W
+	 ZOxCIM6U/5wBc9h+TYDGv49+9yBkaPPKlDMDz5f2/nmlPcQir+c94fbL3OgBQx/rgADwE
+	 jOsSVdO3e4B0tEx0HKSK7Obpy78MAvrtQsKSyEDgU0ixydUoBtHbdkjdlY6FNXrrgeg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798292653;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UEWfunueZKVZxhRXuqAOeY4fpQnGAcHri+hgfn5hDqc=;
-	b=lcPVUt3yacoPuKvExByKyp5Jp8nh6y0BF9lLQON0TOdSZaCaQ3/pAOHkE1FYu2DYth8p
-	 4qip+GKeM7ughSPfqV3roM28bL2ElMCQRq5V+QNbLiaO9qVRk/N4CDS/05kmpCDyiow38
-	 iw2mKEcVfBGOURyb0oANwqSAMcvaUn+eeZMmwIOk4bJ+Cop5C8lQJZvIUH4HijV2GvlcT
-	 8RpHYJ2OvEDNrfZEbDiGwMkjbHv9x9tfZmnSOZGYvHiwe89ev8SwTkcJUW42/+y1Af+/T
-	 PDZgzx3iTEINXHIdONd4yV8BM3XbLW2NxzdHVchVWHwFpKarJ3Kjw/nZuLs4VqMAeyg==
+	bh=klWKomChir0CU3uiG799LmYAquFEcWXDfYvLlnfh5dE=;
+	b=oHtBFvwN6tVUTCKnTRxD3v8mPsl8KlsKZVz7c83staYbsstckB3U8KB1/m51p7gXAX/y
+	 3jIWtus99JCj7AJaBiX05hCzLqwFbpjRHws9o2tptjAUa9t46pM7lgXNKlJMiszCBXRek
+	 MUiyPbRrZ4e0Ijr3FWtlsNdggTCk63CBfsCctm+IdulqKiG9MNC1QcQ99fSbx0P0SfVFK
+	 zSlSwHWYvHxqd8KOIuPzDy+s52JL8sfITQ4edDQvYCy774/cgYIv0qpGk8h/DtFerp8os
+	 QaYr1dfQa21UJEusF+lhq5vYAQiuCIweXwlmgoa3s46b5YpjKxvvmN84ab7QsMyLS7w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch1sJLIF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYh8WcMr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CF5606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487C1606A6BA;
 	Sat, 26 Dec 2026 13:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch1sJLIF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYh8WcMr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292652;
-	b=qg3bVK8EFhHNZmBpdgSLnMTOyWpyefenurUFjxBxB2DqIoPwzCgI8JEKYu7rHUs/NwxY
-	 zSoSV9S6XFMiZhrbYH4AtSo5n3i5RLrHmM1Y2yJauWMv+9GvGhTfKzWpNjPaFIj0Ua/Bn
-	 gCk2mV5VCqUN3BAgo3wLkMwOEZniTXJDqd4qsGWQFVjr3L2ze1K5XgYCUE1kJwVdR/lJ9
-	 qaIoTGo0XS5Xbh3G02hibWbuCJj5v8hXU9jrEfXBVhIiC/owo47pAkYWrHL/OVUQWqCT2
-	 G3mY9PZtABjZbIec0DQKcuGZTa/8QkjKwECILPq9oioHGr09JQ3Hd2FwatZIGilTqWQ==
+	t=1798292653;
+	b=BOhFNVixpqB26FqhocBrw668bMwQaVHpxsEJ3UWgtUHeqyh5IgSj1nrF4JfDmDj+7VOX
+	 ldrXcsqPja+urg7AEVUXhiMi4QUBN5DVKiHLX8jj32r4uC9jOPl73FjHe0NK4gdRFkyeF
+	 a17d2tPfG5V20d7DtPWobtEhQqY7KGX60nRR4oEmXCL9C5MECwPP7zNww4yJTsErvINyp
+	 DkawDQYrNecnDZEKH2Ap5CeTIKzZu7bACebQgs8Ae7fAND8QdkHwTc+HvtMUynnfWvFki
+	 nUVqV6WprhwodWtDW7koz9TUj+uL+wyqPJmpFqqfGqa7PresjYEWau+4ddPwi7PxBMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292652;
+	c=relaxed/relaxed; t=1798292653;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UEWfunueZKVZxhRXuqAOeY4fpQnGAcHri+hgfn5hDqc=;
-	b=h1PW7XBC5uoUqMRpfsMwQdSbwyA0rL0Vve58iUowPF5pCBjMN1WD5PinhJM3DIPzOjCy
-	 V3g5T9tnpnRh1Z9IevpA1THRHrVYxlruBDVK08iPdrl2X5ji2kproMtd8yCePhw+japQL
-	 XQcfIWPmIFN/dMoCCJEPGgsn2SnkmiKVqYVr5qgA/hoV8TkEUMF3MinhSPy+CLZuxY6N0
-	 rt4AmKstYhUa8dwEg6KzUMzoTNRii81J2oGPd10FVElbbd8KqJDuyXk+ZnXeq2wk/Pt6y
-	 zChbuzXUqLMsGFNI4jcZzTQbs0ZlS6llFJQ8zjs5U9IDQWs4MrVn1tslvoFwFk3NwAg==
+	bh=klWKomChir0CU3uiG799LmYAquFEcWXDfYvLlnfh5dE=;
+	b=0sozPK+Z5tmewDJsiW5selIYK/dEsrWsdQ8NZ4ejxUCngtD542pYU23rpdWkyIgmwfNi
+	 ntFtuZHi+tJxK5Mio0i1UtXIAE8AoGwVPoZgD51UaXgePY9WSC8zcN2SfZnu9aYkzP/pn
+	 o9eydxMX9F4wxvo5SKsK2z1JQE5+hIP6x/humEmPHd+f/4bKxEB+aC9a+nloTr5zPVB1Y
+	 GoiNLxQxPIve1QhJ7XjFKTZVjL+zO2/DAEIcAZsBPoq7tZ4xvqefqbj9qnTvc3jq8a1Fi
+	 33jeY7YyIcX0sH3HuDZFRVFYBKpu4/g3AFtamVfUV4cRIEvTxodp4Dl1J49h0wykDMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0177D1F000E7;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5E7301F000DB;
 	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292652;
-	bh=UEWfunueZKVZxhRXuqAOeY4fpQnGAcHri+hgfn5hDqc=;
+	s=k20260515; t=1798292653;
+	bh=klWKomChir0CU3uiG799LmYAquFEcWXDfYvLlnfh5dE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ch1sJLIFvh6JrtWwmWu2nkyrZ2/3txFEMfPNJc8pynLvZskKNA6Ii6L8SR6xkGLfF
-	 nlm9NbL/t/1HYwqfHLjv1vGW2XqdZacyAwH4v9qgGPMioFMe653EKHSu3ljT95n7Eq
-	 XKc5C7qwERVx4EGElnjuc3YINtjhA3ySN38l9SMNWMqTS9C1lLjUlgsivYTawWmg0f
-	 Mt8WT/YHNCDvHq/HNqMJJQgFdI886oS9v+G6dkUdBUbRvd0WjY1tmhCAuX05bV73NO
-	 YRkc3DEMqKZcnWdkVWvE+IbqHzok7TiFoK86XubxVriOXTsL9HixLe9CpQD0oW90lb
-	 Sr8/eEJThr0Vw==
+	b=AYh8WcMrKg9VHYdJ1NhfAac8wZ7b68xe3y4QGdrI7/qK3F6pJfh2nVXnxpQ9KZm3P
+	 KLrHanmRn+o0emnKB2puxONqqGmtVu2NwyiZIIWSLiTCg/b1Jb8DAFCGrA8M24rBpI
+	 RL9rIucBZc/49k1yPf9E+Z5WIscz34KIZAijvCdOuLO+G0fgp4vXYPj42Pyq9FJGtZ
+	 Ijoi3OCkf7GD+qzmLFB+H7PZREQ+rTCVapMrlRSbny+uI4XePSQO6Dm8lW0XccfY1D
+	 Ej2F064DPaCMtqXEQD+n/1uBd/Zv2i0ongmi4aC1qtjz49+a4dqc+5+oORfoYTBbF3
+	 ace8yhcAEUcxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D98857D00;
-	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DF13557CFB;
+	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:44 +0200
-Subject: [PATCH v2 12/35] platform/chrome: cros_typec_switch: skip the
- modes the EC isn't asked for
+Date: Sat, 26 Dec 2026 15:43:42 +0200
+Subject: [PATCH v2 10/35] usb: typec: mux: nb7vpq904m: handle the audio and
+ debug accessory modes
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-12-1f61ceb72f8f@oss.qualcomm.com>
+Message-Id: <20261226-ucsi-glink-altmode-v2-10-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -101,16 +101,16 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1260;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1381;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=XQGOdvJ98xHgZovUR/Wfh8FDgSrXvSmI4+qd0dxnxyc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SWOS78nlV3uzu0MRiuDNxTGSMOaqff+1M9o
- npg2ues9H2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/ElgAKCRCLPIo+Aiko
- 1RwbCACOdluUEJNeOrmsMocpet9eRnbgWwm/bPl7TI8UfTgLjIcKQhSAaq3TFvL8YOlmhU1rIt1
- 66A+8NmkUVDETmg7rDKW84LOdTdUI0+eqkuMIE7s2s92wl0LyBgfQQr9eHqdFTaROrFqZtY+ugN
- 9Pmb7QC2DmLCSF9SsnRIbkAGqk+02HBuZyhbQokgabz5x2QODDhqMImULbDb7JCrJG7IN1+iNFd
- G65KZtZUq8wr6lXk5b/sjJkU9qqbHdhvYqTq7I3nbhK95Lnz7a9KdUK/gyYX82nnXp5bPI7Qqtl
- wabcxV02nVcwMYDGk4B71L3H2DFwqsNhoap3t57xH/kDXa6f
+ bh=8L1rwUtbJk22xQB9VoRDkqBWQQLMHvcngIMEjIyoTZg=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SV4RKqKTz7faPKmYQCAOHhGK4UP22g3GKJA
+ IIu3GTEnBGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/ElQAKCRCLPIo+Aiko
+ 1dm0B/9O+Aba3ao6v6gvFZs9JX5FCEzUTiL25MzjYC2j2l7rSSj40N1GYhGMWtPn7tTIXEzTz6X
+ vDV4ci238siHLT9NPxYkbRdSVQt6PuKyNzbfOOdFc4REwcrHrjzbHneTbH8eLIW91M2ganBRAXs
+ RJ4qQShY4AEUT3+Dlu4pRUvOQe5MNKm01vi2ZgKUm9TDKCMr66IUMblBOJqnMuNubS1EStBwTYv
+ kEXc0G7G6zBdtRem2K81fm7ODCMb9LxD7BMTSDRbYCetn6SAuTV39gHP3tC0zabUtuVM+58QT6l
+ rUnpJQ0kztqsAS4dJ9/3eQIQVNKeSDAeWKXO5BHRfV+S1QoA
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -121,35 +121,38 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The switch maps only the safe, USB and DisplayPort states to the EC mux
-flags and rejects the rest with -EOPNOTSUPP. A port driver configuring
-the retimer for an accessory mode, USB4 or Thunderbolt fails before the
-mux gets configured.
+The retimer rejects the audio and debug accessory modes with -EINVAL,
+without passing them on to the next mux. The port drivers set them with
+typec_set_mode(), so once it configures the retimers as well, setting them
+fails before the port mux, such as an audio switch, gets configured.
 
-The kernel has never requested these modes from the EC: cros_ec_typec
-doesn't pass them to the retimer, and the muxes ignore -EOPNOTSUPP.
-Accept them without sending a request, leaving the EC as it is.
+Neither mode uses the SuperSpeed lanes. Handle them as the safe state.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/platform/chrome/cros_typec_switch.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/usb/typec/mux/nb7vpq904m.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/chrome/cros_typec_switch.c b/drivers/platform/chrome/cros_typec_switch.c
-index 81e2857ab452..69d7e1a89fa4 100644
---- a/drivers/platform/chrome/cros_typec_switch.c
-+++ b/drivers/platform/chrome/cros_typec_switch.c
-@@ -113,6 +113,10 @@ static int cros_typec_configure_mux(struct cros_typec_switch_data *sdata, int po
- 	u8 mux_state;
- 	int ret;
+diff --git a/drivers/usb/typec/mux/nb7vpq904m.c b/drivers/usb/typec/mux/nb7vpq904m.c
+index d1856a3fd60c..f710e14028c6 100644
+--- a/drivers/usb/typec/mux/nb7vpq904m.c
++++ b/drivers/usb/typec/mux/nb7vpq904m.c
+@@ -107,8 +107,14 @@ static void nb7vpq904m_set_channel(struct nb7vpq904m *nb7, unsigned int channel,
+ static int nb7vpq904m_set(struct nb7vpq904m *nb7)
+ {
+ 	bool reverse = (nb7->orientation == TYPEC_ORIENTATION_REVERSE);
++	unsigned long mode = nb7->mode;
  
-+	/* The EC has only been asked for the safe, USB and DisplayPort states */
-+	if (mode >= TYPEC_STATE_MODAL && (!alt || alt->svid != USB_TYPEC_DP_SID))
-+		return 0;
+-	switch (nb7->mode) {
++	/* The accessory modes share their values with the DP states */
++	if (nb7->svid != USB_TYPEC_DP_SID &&
++	    (mode == TYPEC_MODE_AUDIO || mode == TYPEC_MODE_DEBUG))
++		mode = TYPEC_STATE_SAFE;
 +
- 	ret = cros_typec_get_mux_state(mode, alt);
- 	if (ret < 0)
- 		return ret;
++	switch (mode) {
+ 	case TYPEC_STATE_SAFE:
+ 		regmap_write(nb7->regmap, GEN_DEV_SET_REG,
+ 			     GEN_DEV_SET_CHIP_EN |
 
 -- 
 2.47.3

@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798429064;
-	b=QKN+IbiqU7xmXqslOY9YktkeE4tZqDs4GaXHHK8n/G9h9WgzK3l4MJlVdU5m3InzxW9+
-	 ZeZtgbCpRx8K+YxzR+nuEmVwzzHFfYU5kBMNP21qJ5GQPqm/1ntxXyjh83EKquL9jTCrx
-	 NWfxXbMjoS67Nr4n6EVSxjtKnDW3RHb+vYzMXBBukANH1XWFHmzQoUw4BRIuxXE611QlZ
-	 TYrOBv7omCAvlFEET5NAO52UK4BfZOeOvHJ88ubTMUGnVUsBxfwCngxepIXT1Il+0vIxI
-	 5eSp3oRtfAK5MLaqZvgA40+cdTZ5zCWTXqN91HP4ep0jw4CuHip24APWm+gtOY1VRag==
+	t=1798437245;
+	b=AIwpQlYfUbK/RJnGmep9+aqLEx326jO7NHgvkn7PXUPX2UQAxdUR/etomJPvq5nSW1Ga
+	 mJbTVKqhUYKwZVzD3+5k7CVR5AjpUGC8MtiddJkExqHTDkmm8pr88BX/MIt54cHWbamXs
+	 GCVSWrGiNVZYQg+KNEbEBs4LKEuj3Ec6ofocnv9TKPrvS5VOwEfw2vx0bKyfNl/V3B5FC
+	 rXCSVhe2/Owo/FLcz3yFoSIfg7+4XrBV4NVa243MWLRZpRBXW7dgiZ8byv9c4/NDLX1W9
+	 sfXZYpd6twWvs1ogF7RBG8CGKbYnWscDING4mhZEGiGgO9v8fba/JcX3Xg+EZ5dYG9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798429064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437245;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XdJVaQAIZHt6hJnHgH8Ynr8jwIXDPZ6Pgzv9nLjyBmM=;
-	b=kScLTZiPmRLldl2nMh3710bMTehdXrqpa9ouWGXkOrUEbV5XiYV+8pri1qYBweWkXKLe
-	 jZlZgsGEFyct+Ah63iTE9AQwYcA1MagPxYG0qYHwp2sTMCkwgaaJY/Gr3RHilvc+5+Izn
-	 INvYfVizPVwezSoYTk1/GwX6VBsKQr2chz6OK1Tb6d6jXxEOCJWgZjpxAWIpTu4+dMVlD
-	 8AJPHBHNgw4BcUNpkjjtEYBgvschWsJnieo0um9Su0KIc6LZXpRG04XMsXwkQwxs+f48f
-	 nohbxGFUnin9I8SeWxwWK3pFjz4U2xDGhw7foM8EhFyvSndUxejJuqnzzRmRCDApciw==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=etg/sj0YgAWCXgbS3ToFIuMsAFD6ZqjVd7IjaurghKU=;
+	b=zra5D1/UsIwkd/Y2yfRe9FsMQejC73FZyKxWLJ+VCGQfdNOEc6iLJudcBZb5hMvMsq7W
+	 TprJiXQHIR957Qa2SlGl4JwMvPmDLWwNe97gAiCuPmvqxcv9V053jryatsqi4gxuMzmwa
+	 i2McIS2UGYhYb5lOJDafp2XGMucfBhQzuH7Zt9icUVUtj7pD0u6+0tvJ925ghMctcXCsH
+	 pjWWWb5swFySyf/ZBleGBKkjafhew8ndZR10+lhnOPlHrMldmvZlP7OSZfpK4dMIS3Hjm
+	 DIFzgWPH60CkBmLK5MpPB9JWc57Fk6WXPcUzDKUgxypIgPTsUEz5vP0wjaVF58aAREQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=YBMXnpCU;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzseL8Aj;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B96E606A31F
-	for <chrome-platform@lists.linux.dev>; Mon, 28 Dec 2026 03:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B96E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACB0606A31F
+	for <chrome-platform@lists.linux.dev>; Mon, 28 Dec 2026 05:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACB0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=YBMXnpCU
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzseL8Aj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798429053; bh=XdJVaQAIZHt6hJnHgH8Ynr8jwIXDPZ6Pgzv9nLjyBmM=;
-	h=From:To:Cc:Subject:Date;
-	b=YBMXnpCUVewSLEnE+BEerI+BE6E2VilLVlOKZxNZZtUGCR6fThP5rxydY+QvMB5l6
-	 noGnmTujiiaPNUQpjRDbkWh2sZUTBR6m6H+yujiK8cWH6IgRxg9UaXWFVBvDtnuNZP
-	 7Wr22AaTDZ5uFyOQiUpZJkIA5XZUtFMM+OU9k8Pw=
-Received: from localhost.localdomain ([157.119.172.167])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 95E090B3; Mon, 28 Dec 2026 11:37:30 +0800
-X-QQ-mid: xmsmtpt1798429050tv5b3ayo0
-Message-ID: <tencent_368F1916E8D311B3DDEB4FCC6F2157CADC06@qq.com>
-X-QQ-XMAILINFO: Mg/13mbJq/RunIoe9hhgaMJ98RiLwSHubD3Hjz/7yW/zZVm3KNMgnCGBUCf/yZ
-	 v4fD5bg9Vc+zjF1mGFUJikOJn6xEEJIdt4Ho/bDaDbjkAtk3OYDH9l6tspyUQ9brXl47OCznaBxt
-	 dHdlTQou4XW89z662qu85xfUZlvtDhrX6s4rcT1hpE6m6Ac1hLjr7AdQ2OfeWF1AeCdCdrgnUdcf
-	 2zpe5axBGSO1vMJu4vdrGuGqI7oXUjH1ABGCLBNbAp0aiIGBY43qKLdyQH7LSHQwyoeDZzA4D6Iu
-	 1Na7skXbtJbmRs4BAX+URnxTlYb+GKNeyGbdEov8I/Hjcw0gM8z7b5h7Lw5g8enkDSJem3kfVHof
-	 L9qbFpDlzETK2hiuS8/PYXWDV8eWtZ/ClcMEVWx19BSDgp1O365MyvcQg5K/GRwggtu1Xap3poJo
-	 arvHv0Ar5D0NK+IbKVoNzrCkKEcTz0Tro/XWFDeiMO6tDAvUtzzOJdoda2ZUPuGn3U5TpnUhWhUC
-	 Wof4UJCnV05YRo80qbbFJITXIHbkKbeBVP4H5JGd6QGJqpq14MA4Fw+IiZouGFLCVOBCiZXxZSfA
-	 tF4uG3Dr5EdJw4EPBCsHJKTzIL5yvyzUxgpCyvKhLiNDXFUxb9rJG4fhGcVL2CMtHdTCzV3pNO8/
-	 LLAU8PNqvpj87eeQ9bePvJs62jpUpjbj8qoACOyj9ZaPWyDqfpiRxdUO4lGdLAlqGF5NTTxVVq0d
-	 6ihw+3QBeVxX3EEFKKKLiEsb2/+SzFm7V3CB49xpspMIi2ABVpN4K4pJ3N6OgdITLjag/oQHyFWb
-	 SzELf14KJeTvZJPdXQ0LE4pUHNnqcryfFwamyDQSDZmL9D7x097ldriN6hLEQ3enZzDm27nDS7Oj
-	 rW8/0VM1/DeDE9dC+YmIzfXDaA5rjpK1TcY1Ki0KZphV56vTZl9Fy0cLf6q/3eu0n7WXylU2eoyM
-	 aZHE8owhNmaQ6Ngo0HzLvIIAqWXXaEgiUG5g/Rs43Olf+kjIFPVDpJyzPLBIAYk3MKYB1e/Gra5g
-	 0ZlJ9AGQsOxYNEGN2QYdlTCmj+eCxS045LIMv8ylQV4WqfidjxQAEl9da4W0Z6zS3bjSKAtf6IhF
-	 3TPh9+WUe+9MxGuV0=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+	t=1798437235; bh=etg/sj0YgAWCXgbS3ToFIuMsAFD6ZqjVd7IjaurghKU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=pzseL8AjPr4DV/5+P7TqTcP5uNj9lEIHJNJbm6Ttoe5P40kJ/qncwkAf60ePIZATn
+	 J0DQn8dfQ+svirpTbLG8U9Hu3G0WH0fTiDV07NgJz65ZOcz8Wi924sC2vy5G9s+IVf
+	 Nh3a1d9TWm/Ek12udm4jPB6zkcAfAFgZ7e9AYdiM=
+Received: from [127.0.1.1] ([157.119.172.167])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id D751D873; Mon, 28 Dec 2026 13:53:53 +0800
+X-QQ-mid: xmsmtpt1798437233tlmsd09i2
+Message-ID: <tencent_960703EBE3299939F27521A6AFD036E5EC05@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+KR6GquPbW3i9zpLa5Ph6cZqCNC+sM6Yft3ihn+owpy5J5A8r6V
+	 ibfm+szCbIIvKRnypsX6wgDPRr2c5UubFXXd70TqpZ11mZ6OCaMkaFhJBP4iL6pAscznvZxHbWar
+	 M9FA/8qdExdvtuJwiii7xcH3pCaefrgvmpAHxogeYFq6yUfw2gu2AxR7PhKLg7JeA/hjMBjvK+n/
+	 4dnpJuVbTEDvagobwQ56DNEBR4Xzz8hNV/I/pYRAzBKumRUoghGMm0E9GdIJecfLToS5WKrmcFdB
+	 Waqb7tKQk8ypDtlGcyTaYE74f+DewvUlNOzc61ixaW0qv0txBjgS0DTJU7PAo9tzE2iy5T0k4e3h
+	 OaGxeXYBM6x/IZx1XKWA3Zp+oH/Guvhm1nTF8VeGYxkATyVG2BHfJ0vcgFBr7vHzZE4880NA8bbZ
+	 lK97C6f9yY7A86deA7ZhDVwarCFYHbJzcLXBp67QmGN56yKXBeTzbLzgDFCgpyIG/cm8+TyMuJoB
+	 1Qj1un8I7pftQlQM1SQBngMT6BrygtjapisD3mUDlaWBUfN+ieCBrmrm3NUBZUyYwZUNSENolTEU
+	 FVi2X4Zh0ucaomXfEkZZF7uJXI8UM7V36ijH3WhBzx9cpaG3qGee1FoVcvVMG89TjdUPTfIz+1NK
+	 8JkE8xS6L/0OwALh12AaC1WFAyaxrAvSS18NvaXcGqLaoCeXn6ZK2x6KdEVMVhg/FCAWTTg+o77z
+	 obf8Uj6Q7pAdQ6pYp5iLKevE3B7ZDkRWR7P5Dvmqj8ATQBRFgF6e8pEN5yuErxiIBi5x0qSrA+Ao
+	 Wk28EQAqtaN/eFDctWti119C0kOXSSvV3ip8fOkbv5QszDnh4YxktcwoyUy669ch3hUSXYhIIzRk
+	 BUMzHMAVL9Zp6Ungfd9XtJ6KbY4V2AKoMmQ2V4WeTWKGxqJor5AbJXoltml/iOJUsm1KEi+Br9gS
+	 4vSVMKb/sofQUsjk6RRshiMuGH3LCA/XQ1DCuGTjIQ2D36UGCIKzUNrGooIPYpr+ImfzoAVBH//E
+	 DcX6lPPJVM6rrPsdD3ycP5Dv+knxwMXLapW/nAdv4RgmIzvykEHIGo2KdZfgPtu0ndD1MJLFENEH
+	 H++Mzh
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Xianzhao Yang <xzyangplus@qq.com>
 To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	linux-media@vger.kernel.org,
-	chrome-platform@lists.linux.dev,
-	Xianzhao Yang <xzyangplus@qq.com>
-Subject: [PATCH] media: platform: cros-ec: Add Kench to the match table
-Date: Mon, 28 Dec 2026 11:37:29 +0800
-X-OQ-MSGID: <20261228033729.124115-1-xzyangplus@qq.com>
-X-Mailer: git-send-email 2.25.1
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
+ linux-media@vger.kernel.org, chrome-platform@lists.linux.dev
+Subject: Re: [PATCH] media: platform: cros-ec: Add Kench to the match table
+Date: Mon, 28 Dec 2026 13:53:52 +0800
+X-OQ-MSGID: <179843723291.183490.9076367225088531114@qq.com>
+In-Reply-To: <tencent_368F1916E8D311B3DDEB4FCC6F2157CADC06@qq.com>
+References: <tencent_368F1916E8D311B3DDEB4FCC6F2157CADC06@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -81,32 +82,26 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The Google Kench (HP Chromebox G2) uses the same HDMI CEC wiring as the
-Google Fizz, with the EC CEC port connected to DDI-B ("Port B"). Add a
-DMI match entry for it so the cros-ec-cec driver binds and registers the
-CEC adapter.
+Hi all,
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222463
-Signed-off-by: Xianzhao Yang <xzyangplus@qq.com>
----
- drivers/media/cec/platform/cros-ec/cros-ec-cec.c | 2 ++
- 1 file changed, 2 insertions(+)
+A quick follow-up on this patch: I should have mentioned the earlier
+attempt by Pedro Nariyoshi when sending it:
 
-diff --git a/drivers/media/cec/platform/cros-ec/cros-ec-cec.c b/drivers/media/cec/platform/cros-ec/cros-ec-cec.c
-index aa517950c..eb8cb9aee 100644
---- a/drivers/media/cec/platform/cros-ec/cros-ec-cec.c
-+++ b/drivers/media/cec/platform/cros-ec/cros-ec-cec.c
-@@ -339,6 +339,8 @@ static const struct cec_dmi_match cec_dmi_match_table[] = {
- 	{ "Google", "Moxoe", "0000:00:02.0", port_b_conns },
- 	/* Google Dirkson */
- 	{ "Google", "Dirkson", "0000:00:02.0", port_ab_conns },
-+	/* Google Kench */
-+	{ "Google", "Kench", "0000:00:02.0", port_b_conns },
- };
- 
- static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,
--- 
-2.25.1
+https://lore.kernel.org/all/20250628181530.873795-1-pedro.nariyoshi@gmail.com/
+
+That series also added an entry for "Kench" (along with several other
+Fizz variants), but it was not merged and I could not find a v2 after
+the review comments suggesting matching DMI_PRODUCT_FAMILY instead of
+growing the per-product table.
+
+This patch is just for the HP Chromebox G2 (Kench) from Bugzilla
+#222463 and follows the current mainline style of per-product-name
+entries, as used by the recent Kulnex/Moxoe and Dirkson additions.
+
+If you would prefer that we rework this to match DMI_PRODUCT_FAMILY
+and cover the Fizz variants together, I can do that instead.
+
+Thanks,
+Xianzhao Yang
 

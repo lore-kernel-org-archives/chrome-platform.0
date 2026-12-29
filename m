@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798578573;
-	b=Ukjp6wdSGVpt0WqR94sulQbNCr6pArkIYCE0AzqG1ADPvY7EXFMUECXl4C75Tn/gmTrX
-	 qMmldb0qRdHlwCXr1G/8M10Y1FGqtrX5LGw6Z7sRfRvAZZm1fZwPWv6nDeJrllnZSVUyp
-	 RZb6BKI8/BahDRwOkiUyDrRcEGMqmqBOt6r2G8o479sh1Kq2iRCG0QVmifTdEQ3ig4gGA
-	 0sE+5Hwwd2O0O/h9E0mtHIFZOMxnAMzNWHk8AAvu/75quvG+XujgK2dXp6vaEZWVwxX/P
-	 Ludiu+eYkUcy4ZhrkoCXsAD8steKO/yFkEcS7Ikd4PMguFJ/HnebRHEYG9w+Ug2QLVg==
+	t=1798578577;
+	b=Jr4awk8jrKCa9bZbgOUNKnlgxA3PLsVg97WUmOlVgus/QgIjLkX2UvIX0A+TPT9jGxz7
+	 ffFMKHRrU4cFPMzDOKbLoz+bM1gMOEM8FGpJUnJhuT6USzzqdS9w8D966XkN68BhB4lQi
+	 S6GLk2k6Mkm9GKmtNFuKgkrMfmGIyjBZ5JOBSrGvuHVWsgRlX+VzcMPyxg6XDc+x5C6dp
+	 BcNDoOG651CEpjTqouvW9/UZRfWrokLWqaMbSFgskj1qQsjGTZ4BO0pSO/dIFl0yXaR5c
+	 ekVL49zbsN4dG2yCkBXnkz1qDGOj+hhy1/ZuaGNiPH+D6ZY5xVK4I7z/Om/0ccbjQ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798578573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798578577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=8wttfTJ05hyOV+ey59mdzc0sZlF5PjSTw3NvHK92yS8=;
-	b=WThGAYOvs2/ZsxOGeiMlV6uhoC/k9JV9Ws3RO/hEZ42aICx3qWIoDQoxHdKspG3wXHQy
-	 YXBrFUM+fJiALPRiQG3faENDvlpVWAF1vI7ZvNVNls3zHqthcbEV5FdtQKFUiygN2kLif
-	 Gr6rJDMKYEQk236iG5c6gdkfyJs/8rCd7DqK7DSm3DtFcucoyOqZ4y1Jf9lNGwRfrz/et
-	 dmf5eKnd2RM5EFggF6StRErqMj8LnhuZ9fAEvLnPMuHhHop3dcajrvpa0oFwDN3JZABcP
-	 UM5aWbI/UddUKbfM/uYQLji/kWCUYHKIoEt8PMXO7JezlEzmGSAy/ZBwSF4JNztlPGQ==
+	bh=5WzLM7sr7O1Uf1rJLmw8cAViCJzzfqcUvz4BnwYGwzA=;
+	b=NF+y/Ap9y93F1s6YONQIxndkwe/d6HoUNNmLemwOifKWxLhEKmiRCVIAO+KevaoEWXoa
+	 8+wLEAtBXbWL8SUk5SN+ThIxe5gSbq/xQoTR4nxUuI2qF0MUYwAXZtEeDkso4g9/U03MC
+	 u0tKF2pzjmIPVG1/n7fZVLZ0VVTgqB0n0BGmz369vnc1DdvXg+E5S6JH+DatE0xzYT/pt
+	 drRzB8bvL+M4iijiySDkjLXbiMJbm8K8mK3woxp+3fcrlZRehp69Wbqmi95SrDZRV79k+
+	 /yfJLslCIV4rnfr9KOXppTcxJ4KM1Q1Hr+MCW6YxqDbfXp8Ml+0ar6dF1TKKc8AMpyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JI3DWhxy;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gnoee+zn;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC09F606A682
-	for <chrome-platform@lists.linux.dev>; Tue, 29 Dec 2026 21:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC09F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED138606A683
+	for <chrome-platform@lists.linux.dev>; Tue, 29 Dec 2026 21:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED138606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JI3DWhxy
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1cd844d86daso2647803c88.1
-        for <chrome-platform@lists.linux.dev>; Tue, 29 Dec 2026 13:09:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gnoee+zn
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aa8523538so7389586eec.1
+        for <chrome-platform@lists.linux.dev>; Tue, 29 Dec 2026 13:09:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798578572; x=1799183372; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1798578576; x=1799183376; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8wttfTJ05hyOV+ey59mdzc0sZlF5PjSTw3NvHK92yS8=;
-        b=JI3DWhxyBtnXZmh86HEONn/NhRJhb4iwokBGUPI+tc0lI8umUlepDuvsPJe1r2VgU7
-         bJDZcpbYK3pEm59I2OYZjrz56ZhDDyIV/9JO8kH47Xs5LE2TQRTiWeJpcjeip4hRhSUa
-         2nOmfq38IbnD4qoWvAJrEKuvbbkTJOtKh/5/4InH4WXlLCJRgOm8UBcBpiWN/SMF9oq7
-         80SUlZrCHCuNr4RGl274LozeqR639ZTJhwxMVsIq9Ukx6y5DXOfRKmUAut2UiKBFlc+M
-         qSTbB5tnmpPA2uETvayZ5N+ku5RhBmQIhfuHnJsYKXIKPCZ5bE1tSsVzLdu0S5sT11TB
-         K42Q==
+        bh=5WzLM7sr7O1Uf1rJLmw8cAViCJzzfqcUvz4BnwYGwzA=;
+        b=Gnoee+znyjHdBeB49LvpqmhuntRBg6UzQgRAazST8RW90KaOyOtY2eB6lV8gmX9Z5J
+         fMG8TivaZMYda9/WKUHr42DLw79L7M6a3jAUkkEfYQA+QnT0/pKmJTtOqKLM++isAHQs
+         wDaofq8Ec2NNo0ZG/KioLm5I9Ct+jpA9IWyplHKjt5lQDkdC/aXbE8oCzZe/fqsc3Rji
+         vIEyACIL6LFiUlG0JGvAb8CRc9ipNeUl5HG28tYwa1FFxASbtwojHDFtqr5Q5UpqnuIC
+         v4qBihrJ1oM8BEUiLXekD6HfVxzLwYm4SptnM9Nwlnik6Y5oNyUiuUtlH9INaquKHfhB
+         hDWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798578572; x=1799183372;
+        d=1e100.net; s=20260707; t=1798578576; x=1799183376;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8wttfTJ05hyOV+ey59mdzc0sZlF5PjSTw3NvHK92yS8=;
-        b=qDtmJkGv+o4rxVrotPNDlw31qxPHoMIeldMiNC8xZyKFazW8g2oQ0iDnb4LuLA0HU/
-         j69z444waLCdCSRtUdyIIN5IjLwogRpqzD9rALI2YJ5pNXBwragK39uF3SJ1195IW7eX
-         0xc+hif38xRmDp7FDXfXkKqwyPXT0JXMH4JnJa8SJkpCEbqB+0dXqe6drHSUZhaFa9f8
-         igdDnWIVQjydDTxVsfjJaohoSpg7Hf0boKnljpff2aCv0VpVy+wTUjar+PEx/924pKoI
-         ZuS95wmDWGfvcHgX4afFTp62Acv8Gt4ovo8h6fkC/1wIcVEXtuWxGioeQes4GnV2fv1Q
-         yUNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFR0np1RigJpLSneLgmKHVjQ9I4QmpK03zaRUbVZxDOrqKoPbqwt6M17luzcl1Sf+HpRrgT3q59u0YqTqiG/Rw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH8Ehfe9A05cU4ao/nfRHfT72EqX9E9REE/Ds5e4F/wY0+wHMf/
-	RHSJ+HqKu3RarFGLuZXwKs/NvEfqzDqJG5rYWBa+jGfqtqV32aVnvmRVYdaqJuFBt/bAjMVruRh
-	P54i/qA1qIQhFOw==
-X-Received: from dlgu13-n1.prod.google.com ([2002:a05:701a:cc0d:10b0:1c4:f7b8:8e9e])
+        bh=5WzLM7sr7O1Uf1rJLmw8cAViCJzzfqcUvz4BnwYGwzA=;
+        b=Vob5qyHnAxhs7B3OQYPpsF9ClaSRk4FIFOEMflavPrnPj4SjHTbBFmTiRED5LV5jGL
+         8czJKl6QXk5uRK/Me+Nb16Gale+GHp9GISGgIOpdWJYrBQA7NJUowT0C6hcNYIOpiIE0
+         wQMm0JpfL/hc6UINQKxh1a0xHKeFeYqjzLZVDQp90DzqIgFu8HqGanJ579wg8KjOOwfp
+         OsY2+s3UnjudJJjPHmXL0DxNvXljfcXJi1y65y/uFEaqc4NGYCDPs0YjnuDTJbn/OXuR
+         EVthy2RcOdRv1kmr14U6N7t8PFtwKdxFjhn5cQCOl0DlTjx7ucWEByGIS0UpUAZgIz7z
+         6xkA==
+X-Forwarded-Encrypted: i=1; AL+hErE0eIeBz8CYij2GtMbr2FyM4UUQJDGL4z4r0LpA8pONYmfr3dQTZLJmu06cHK2Kxhvpe/0mlULV89gV0j2kZZw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE8wvsgidmDb9yF6iJoZjyaQufJ5wkvIybZRikXGWXy2whpK+eI
+	3SF/BzzSiUR+IsN9YXllkOQMGvA9Xz5kQHxaJFv2PPuYK2y8GVgHFMCzAs0aN6XjBh67GKwS/c2
+	yklO3fIF4j73a5w==
+X-Received: from dycmq16.prod.google.com ([2002:a05:7301:790:b0:38a:adc2:db69])
  (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:8162:20b0:1b7:743c:39bc with SMTP id a92af1059eb24-1c9b8f0cd0bmr22153188c88.14.1798578571586;
- Tue, 29 Dec 2026 13:09:31 -0800 (PST)
-Date: Tue, 29 Dec 2026 13:09:22 -0800
+ 2002:a05:7300:f692:b0:38a:cc6b:bbbe with SMTP id 5a478bee46e88-38b2788a73emr36545486eec.18.1798578575289;
+ Tue, 29 Dec 2026 13:09:35 -0800 (PST)
+Date: Tue, 29 Dec 2026 13:09:23 -0800
 In-Reply-To: <20261229210923.3313101-1-scollyer@google.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261229210923.3313101-1-scollyer@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229210923.3313101-2-scollyer@google.com>
-Subject: [PATCH v3 1/2] platform/chrome: sensorhub: Reset FIFO state on EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <20261229210923.3313101-3-scollyer@google.com>
+Subject: [PATCH v3 2/2] iio: cros_ec: Restore sensor configuration on EC_HOST_EVENT_INTERFACE_READY
 From: Scott Collyer <scollyer@google.com>
 To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
 	Jonathan Cameron <jic23@kernel.org>
@@ -95,352 +95,408 @@ Content-Type: text/plain; charset="UTF-8"
 
 When an integrated sensor hub running ChromeOS EC firmware (such as an
 Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
-the AP stays running, its 32-bit microsecond timestamp counter restarts
-from zero and its sensor FIFO interrupt defaults back to disabled before
-emitting EC_HOST_EVENT_INTERFACE_READY. Without resetting the host-side
-FIFO timestamp tracking and re-enabling FIFO interrupts, timestamps go
-stale and sensor FIFO events stop arriving.
+the AP stays running (for example, following a firmware panic or a
+host-initiated ISHTP reset), the firmware reinitializes its motion
+sensors to default settings with sampling disabled (ODR = 0), then emits
+EC_HOST_EVENT_INTERFACE_READY. Active userspace sensor streams stall
+until clients close and reconfigure the sensors.
 
-Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() under
-sensorhub->cmd_lock:
-- Clear overflow_b, filter, future-timestamp statistics, and batch
-  spreading fields (preserving batch_state[].newest_sensor_event so AP
-  timestamp monotonicity is maintained across the reset), and reset
-  CROS_EC_SENSOR_LAST_TS.
-- Re-enable the sensor FIFO interrupt via
-  cros_ec_sensorhub_ring_fifo_enable_locked() when FIFO interrupts are
-  active (tracked via sensorhub->fifo_enabled so a reset during suspend
-  does not re-enable interrupts while suspended).
-- Handle history_len == 0 and large elapsed gaps before computing
-  dy * M_PRECISION in cros_ec_sensor_ring_ts_filter_update() to avoid
-  signed 64-bit overflow after >18.3 minutes of AP uptime and stale
-  y_offset when the first post-reset IRQ has timestamp 0.
-- Hold sensorhub->cmd_lock across FIFO info copy, batch spreading, and
-  CROS_EC_SENSOR_LAST_TS updates in cros_ec_sensorhub_ring_handler() so
-  concurrent events cannot race with the reset path.
-- Set notifier.priority to -1 so cros_ec_ready_event() (priority 0)
-  refreshes EC protocol state first, and unregister sensorhub->notifier
-  before disabling the FIFO in cros_ec_sensorhub_ring_remove() so an
-  in-flight reset cannot re-enable interrupts during teardown.
+Cache each sensor's sampling frequency (ODR), report latency (EC rate),
+and explicit calibration updates (offset and scale in st->calib[]) in
+struct cros_ec_sensors_core_state alongside the existing cached range,
+and register an event_notifier callback at priority -2 via
+devm_blocking_notifier_chain_register() in
+cros_ec_sensors_core_register() for FIFO-backed sensors before calling
+devm_iio_device_register() so early userspace writes cannot miss a reset.
+
+On EC_HOST_EVENT_INTERFACE_READY, wait for physical sensors to finish
+initializing by polling MOTIONSENSE_CMD_INFO while the sensor hub
+returns -EBUSY, then replay cached range, calibration offset/scale,
+EC rate, and ODR after cros_ec_ready_event() (priority 0) and
+cros_ec_sensorhub_event() (priority -1) complete. Skip restoring ODR if
+restoring an updated range fails so userspace does not receive
+mis-scaled samples.
 
 Signed-off-by: Scott Collyer <scollyer@google.com>
 ---
- .../platform/chrome/cros_ec_sensorhub_ring.c  | 166 ++++++++++++++----
- .../linux/platform_data/cros_ec_sensorhub.h   |   3 +
- 2 files changed, 130 insertions(+), 39 deletions(-)
+ .../common/cros_ec_sensors/cros_ec_sensors.c  |  15 +-
+ .../cros_ec_sensors/cros_ec_sensors_core.c    | 189 ++++++++++++++++--
+ drivers/iio/light/cros_ec_light_prox.c        |   8 +-
+ .../linux/iio/common/cros_ec_sensors_core.h   |  16 ++
+ 4 files changed, 203 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/platform/chrome/cros_ec_sensorhub_ring.c b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
-index a2fe7be96ba7..c166fe1729e5 100644
---- a/drivers/platform/chrome/cros_ec_sensorhub_ring.c
-+++ b/drivers/platform/chrome/cros_ec_sensorhub_ring.c
-@@ -9,6 +9,7 @@
- #include <linux/device.h>
- #include <linux/iio/iio.h>
+diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
+index 2839714f5bc8..e7ce8e2eaff2 100644
+--- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
++++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
+@@ -159,33 +159,38 @@ static int cros_ec_sensors_write(struct iio_dev *indio_dev,
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_CALIBBIAS:
+-		st->core.calib[idx].offset = val;
+-
+ 		/* Send to EC for each axis, even if not complete */
+ 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
+ 		st->core.param.sensor_offset.flags =
+ 			MOTION_SENSE_SET_OFFSET;
+ 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
+ 			st->core.param.sensor_offset.offset[i] =
+-				st->core.calib[i].offset;
++				(i == idx) ? val : st->core.calib[i].offset;
+ 		st->core.param.sensor_offset.temp =
+ 			EC_MOTION_SENSE_INVALID_CALIB_TEMP;
+ 
+ 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
++		if (ret == 0) {
++			st->core.calib[idx].offset = val;
++			st->core.calib_offset_updated = true;
++		}
+ 		break;
+ 	case IIO_CHAN_INFO_CALIBSCALE:
+-		st->core.calib[idx].scale = val;
+ 		/* Send to EC for each axis, even if not complete */
+ 
+ 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
+ 		st->core.param.sensor_scale.flags = MOTION_SENSE_SET_OFFSET;
+ 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
+ 			st->core.param.sensor_scale.scale[i] =
+-				st->core.calib[i].scale;
++				(i == idx) ? val : st->core.calib[i].scale;
+ 		st->core.param.sensor_scale.temp =
+ 			EC_MOTION_SENSE_INVALID_CALIB_TEMP;
+ 
+ 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
++		if (ret == 0) {
++			st->core.calib[idx].scale = val;
++			st->core.calib_scale_updated = true;
++		}
+ 		break;
+ 	case IIO_CHAN_INFO_SCALE:
+ 		if (st->core.type == MOTIONSENSE_TYPE_MAG) {
+diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
+index b0204f34b702..a4a2b7caa87c 100644
+--- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
++++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
+@@ -17,6 +17,7 @@
+ #include <linux/iio/triggered_buffer.h>
  #include <linux/kernel.h>
-+#include <linux/lockdep.h>
  #include <linux/module.h>
- #include <linux/overflow.h>
++#include <linux/notifier.h>
+ #include <linux/slab.h>
  #include <linux/platform_data/cros_ec_commands.h>
-@@ -117,22 +118,14 @@ void cros_ec_sensorhub_unregister_push_data(struct cros_ec_sensorhub *sensorhub,
+ #include <linux/platform_data/cros_ec_proto.h>
+@@ -30,6 +31,7 @@
+  * byte fifo and will trigger an interrupt when fifo is 2/3 full.
+  */
+ #define CROS_EC_FIFO_SIZE (2048 * 2 / 3)
++#define CROS_EC_SENSOR_RESET_RETRIES 50
+ 
+ static int cros_ec_get_host_cmd_version_mask(struct cros_ec_device *ec_dev,
+ 					     u16 cmd_offset, u16 cmd, u32 *mask)
+@@ -115,6 +117,8 @@ static ssize_t cros_ec_sensor_set_report_latency(struct device *dev,
+ 		mutex_unlock(&st->cmd_lock);
+ 		return ret;
+ 	}
++	if (st->param.ec_rate.data >= 0)
++		st->curr_ec_rate = st->param.ec_rate.data;
+ 
+ 	/*
+ 	 * Flush samples currently in the FIFO, especially when the new latency
+@@ -207,6 +211,141 @@ int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
  }
- EXPORT_SYMBOL_GPL(cros_ec_sensorhub_unregister_push_data);
+ EXPORT_SYMBOL_GPL(cros_ec_sensors_push_data);
  
--/**
-- * cros_ec_sensorhub_ring_fifo_enable() - Enable or disable interrupt generation
-- *					  for FIFO events.
-- * @sensorhub: Sensor Hub object
-- * @on: true when events are requested.
-- *
-- * To be called before sleeping or when no one is listening.
-- * Return: 0 on success, or an error when we can not communicate with the EC.
-- *
-- */
--int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
--				       bool on)
-+static int
-+cros_ec_sensorhub_ring_fifo_enable_locked(struct cros_ec_sensorhub *sensorhub,
-+					  bool on)
- {
- 	int ret, i;
- 
--	mutex_lock(&sensorhub->cmd_lock);
-+	lockdep_assert_held(&sensorhub->cmd_lock);
-+
- 	if (sensorhub->tight_timestamps)
- 		for (i = 0; i < sensorhub->sensor_num; i++)
- 			sensorhub->batch_state[i].last_len = 0;
-@@ -144,7 +137,6 @@ int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
- 	sensorhub->msg->insize = sizeof(struct ec_response_motion_sense);
- 
- 	ret = cros_ec_cmd_xfer_status(sensorhub->ec->ec_dev, sensorhub->msg);
--	mutex_unlock(&sensorhub->cmd_lock);
- 
- 	/* We expect to receive a payload of 4 bytes, ignore. */
- 	if (ret > 0)
-@@ -164,6 +156,30 @@ int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
- 	return ret;
- }
- 
-+/**
-+ * cros_ec_sensorhub_ring_fifo_enable() - Enable or disable interrupt generation
-+ *					  for FIFO events.
-+ * @sensorhub: Sensor Hub object
-+ * @on: true when events are requested.
-+ *
-+ * To be called before sleeping or when no one is listening.
-+ * Return: 0 on success, or an error when we can not communicate with the EC.
-+ *
-+ */
-+int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
-+				       bool on)
++static int cros_ec_motion_send_host_cmd_retry(struct cros_ec_sensors_core_state *st)
 +{
++	int retries = CROS_EC_SENSOR_RESET_RETRIES;
 +	int ret;
 +
-+	mutex_lock(&sensorhub->cmd_lock);
-+	ret = cros_ec_sensorhub_ring_fifo_enable_locked(sensorhub, on);
-+	if (on || !ret)
-+		sensorhub->fifo_enabled = on;
-+	mutex_unlock(&sensorhub->cmd_lock);
++	do {
++		ret = cros_ec_motion_send_host_cmd(st, 0);
++		if (ret != -EBUSY)
++			break;
++		usleep_range(5000, 6000);
++	} while (--retries);
 +
 +	return ret;
 +}
 +
- static void cros_ec_sensor_ring_median_swap(s64 *a, s64 *b)
- {
- 	s64 tmp = *a;
-@@ -297,10 +313,32 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
- 	/* y is the offset between AP and EC times, in ns */
- 	y = c - b * 1000;
- 
-+	if (state->history_len == 0) {
-+		dx = 0;
-+		dy = 0;
-+		m = 0;
-+		goto seed_history;
-+	}
++static int cros_ec_sensors_set_range(struct cros_ec_sensors_core_state *st)
++{
++	st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
++	st->param.sensor_range.data = st->curr_range;
++	st->param.sensor_range.roundup = 1;
++	return cros_ec_motion_send_host_cmd_retry(st);
++}
 +
- 	dx = (state->x_history[0] + state->x_offset) - x;
- 	if (dx == 0)
- 		return; /* we already have this irq in the history */
- 	dy = (state->y_history[0] + state->y_offset) - y;
++static int cros_ec_sensors_set_offset(struct cros_ec_sensors_core_state *st)
++{
++	int i;
++
++	st->param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
++	st->param.sensor_offset.flags = MOTION_SENSE_SET_OFFSET;
++	for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
++		st->param.sensor_offset.offset[i] = st->calib[i].offset;
++	st->param.sensor_offset.temp = EC_MOTION_SENSE_INVALID_CALIB_TEMP;
++	return cros_ec_motion_send_host_cmd_retry(st);
++}
++
++static int cros_ec_sensors_set_scale(struct cros_ec_sensors_core_state *st)
++{
++	int i;
++
++	st->param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
++	st->param.sensor_scale.flags = MOTION_SENSE_SET_OFFSET;
++	for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
++		st->param.sensor_scale.scale[i] = st->calib[i].scale;
++	st->param.sensor_scale.temp = EC_MOTION_SENSE_INVALID_CALIB_TEMP;
++	return cros_ec_motion_send_host_cmd_retry(st);
++}
++
++/*
++ * Restore cached sensor configuration after an in-place sensor hub reset.
++ * When the sensor hub restarts, its firmware resets sensors to default range,
++ * calibration, zero report latency (EC rate), and sampling disabled (ODR = 0),
++ * then emits EC_HOST_EVENT_INTERFACE_READY. Wait for the sensor to finish
++ * initializing, then reapply range, calibration, and EC rate before ODR so the
++ * sensor resumes streaming with the expected settings.
++ */
++static int cros_ec_sensors_reset_event(struct notifier_block *nb,
++				       unsigned long queued_during_suspend,
++				       void *_notify)
++{
++	struct cros_ec_sensors_core_state *st =
++		container_of(nb, struct cros_ec_sensors_core_state, notifier);
++	u32 host_event = cros_ec_get_host_event(st->ec);
++	int ret;
++
++	if (!(host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)))
++		return NOTIFY_DONE;
++
++	mutex_lock(&st->cmd_lock);
++	if (!st->range_updated && !st->calib_offset_updated &&
++	    !st->calib_scale_updated && st->curr_ec_rate <= 0 &&
++	    st->curr_freq <= 0)
++		goto unlock;
 +
 +	/*
-+	 * Empty filter if we haven't seen any action in a while or if the EC
-+	 * and the AP disagree on the elapsed time (dy, in ns), for instance
-+	 * when b was unwrapped to the wrong overflow period after a long gap
-+	 * without events. Check before computing dy * M_PRECISION to avoid
-+	 * signed 64-bit overflow when dy is large.
++	 * EC_HOST_EVENT_INTERFACE_READY may arrive while physical sensors are
++	 * still initializing on the sensor hub. Poll MOTIONSENSE_CMD_INFO
++	 * until the sensor is ready before replaying configuration.
 +	 */
-+	if (-dx > TS_HISTORY_BORED_US ||
-+	    abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC) {
-+		state->history_len = 0;
-+		m = 0;
-+		goto seed_history;
++	st->param.cmd = MOTIONSENSE_CMD_INFO;
++	ret = cros_ec_motion_send_host_cmd_retry(st);
++	if (ret) {
++		dev_warn(st->ec->dev,
++			 "Sensor %u not ready after reset: %d\n",
++			 st->param.info.sensor_num, ret);
++		goto unlock;
 +	}
 +
- 	m = div64_s64(dy * M_PRECISION, dx);
- 	/*
- 	 * Clamp the slope to the maximum expected clock drift. Interrupt
-@@ -323,18 +361,7 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
- 			state->history_len = 0;
- 	}
- 
--	/* Empty filter if we haven't seen any action in a while. */
--	if (-dx > TS_HISTORY_BORED_US)
--		state->history_len = 0;
--
--	/*
--	 * Also empty it if the EC and the AP disagree on the elapsed time
--	 * (dy, in ns), for instance when b was unwrapped to the wrong
--	 * overflow period after a long gap without events.
--	 */
--	if (abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC)
--		state->history_len = 0;
--
-+seed_history:
- 	/* Move everything over, also update offset to all absolute coords .*/
- 	start = min_t(int, state->history_len,
- 		      CROS_EC_SENSORHUB_TS_HISTORY_SIZE - 1);
-@@ -882,10 +909,15 @@ cros_ec_sensor_ring_spread_add_legacy(struct cros_ec_sensorhub *sensorhub,
-  * cros_ec_sensorhub_ring_handler() - The trigger handler function
-  *
-  * @sensorhub: Sensor Hub object.
-+ * @info: FIFO info snapshot from the MKBP sensor FIFO event.
-+ * @new_ts: AP timestamp when the FIFO event arrived.
-  *
-  * Called by the notifier, process the EC sensor FIFO queue.
-  */
--static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
-+static void
-+cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub,
-+			       const struct ec_response_motion_sense_fifo_info *info,
-+			       ktime_t new_ts)
- {
- 	struct ec_response_motion_sense_fifo_info *fifo_info =
- 		sensorhub->fifo_info;
-@@ -898,6 +930,9 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
- 
- 	mutex_lock(&sensorhub->cmd_lock);
- 
-+	memcpy(fifo_info, info, sizeof(*fifo_info));
-+	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] = new_ts;
-+
- 	/* Get FIFO information if there are lost vectors. */
- 	if (fifo_info->total_lost) {
- 		int fifo_info_length =
-@@ -998,7 +1033,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
- 			}
- 		}
- 	}
--	mutex_unlock(&sensorhub->cmd_lock);
- 	last_out = out;
- 
- 	if (out == sensorhub->ring)
-@@ -1042,8 +1076,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
- 
- ring_handler_end:
- 	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] = current_timestamp;
--	return;
--
- error:
- 	mutex_unlock(&sensorhub->cmd_lock);
- }
-@@ -1052,12 +1084,54 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
- 				   unsigned long queued_during_suspend,
- 				   void *_notify)
- {
-+	struct ec_response_motion_sense_fifo_info fifo_info;
- 	struct cros_ec_sensorhub *sensorhub;
- 	struct cros_ec_device *ec_dev;
-+	ktime_t new_ts;
- 
- 	sensorhub = container_of(nb, struct cros_ec_sensorhub, notifier);
- 	ec_dev = sensorhub->ec->ec_dev;
- 
-+	/*
-+	 * Reset FIFO timestamp tracking and re-enable FIFO interrupts after an
-+	 * in-place sensor hub reset.
-+	 */
-+	if (cros_ec_get_host_event(ec_dev) &
-+	    EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)) {
-+		int i, ret = 0;
-+
-+		mutex_lock(&sensorhub->cmd_lock);
-+		memset(&sensorhub->overflow_b, 0, sizeof(sensorhub->overflow_b));
-+		memset(&sensorhub->filter, 0, sizeof(sensorhub->filter));
-+		if (sensorhub->tight_timestamps) {
-+			/*
-+			 * Reset batch spreading state while preserving
-+			 * newest_sensor_event so AP timestamp monotonicity is
-+			 * maintained across the reset.
-+			 */
-+			for (i = 0; i < sensorhub->sensor_num; i++) {
-+				sensorhub->batch_state[i].penul_ts = 0;
-+				sensorhub->batch_state[i].penul_len = 0;
-+				sensorhub->batch_state[i].last_ts = 0;
-+				sensorhub->batch_state[i].last_len = 0;
-+			}
++	if (st->range_updated) {
++		ret = cros_ec_sensors_set_range(st);
++		if (ret) {
++			dev_warn(st->ec->dev,
++				 "Failed to restore sensor %u range: %d\n",
++				 st->param.info.sensor_num, ret);
++			goto unlock;
 +		}
-+		sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
-+			cros_ec_get_time_ns();
-+		sensorhub->future_timestamp_count = 0;
-+		sensorhub->future_timestamp_total_ns = 0;
-+		if (sensorhub->fifo_enabled)
-+			ret = cros_ec_sensorhub_ring_fifo_enable_locked(sensorhub,
-+									true);
-+		mutex_unlock(&sensorhub->cmd_lock);
-+
++	}
++	if (st->calib_offset_updated) {
++		ret = cros_ec_sensors_set_offset(st);
 +		if (ret)
-+			dev_warn(sensorhub->dev,
-+				 "Failed to re-enable FIFO after reset: %d\n",
-+				 ret);
-+		return NOTIFY_OK;
++			dev_warn(st->ec->dev,
++				 "Failed to restore sensor %u offset: %d\n",
++				 st->param.info.sensor_num, ret);
 +	}
-+
- 	if (ec_dev->event_data.event_type != EC_MKBP_EVENT_SENSOR_FIFO)
- 		return NOTIFY_DONE;
- 
-@@ -1069,11 +1143,9 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
- 	if (queued_during_suspend)
- 		return NOTIFY_OK;
- 
--	memcpy(sensorhub->fifo_info, &ec_dev->event_data.data.sensor_fifo.info,
--	       sizeof(*sensorhub->fifo_info));
--	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] =
--		ec_dev->last_event_time;
--	cros_ec_sensorhub_ring_handler(sensorhub);
-+	fifo_info = ec_dev->event_data.data.sensor_fifo.info;
-+	new_ts = ec_dev->last_event_time;
-+	cros_ec_sensorhub_ring_handler(sensorhub, &fifo_info, new_ts);
- 
- 	return NOTIFY_OK;
- }
-@@ -1162,15 +1234,27 @@ int cros_ec_sensorhub_ring_add(struct cros_ec_sensorhub *sensorhub)
- 	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] =
- 		cros_ec_get_time_ns();
- 
--	/* Register the notifier that will act as a top half interrupt. */
-+	/*
-+	 * Register the notifier that will act as a top half interrupt.
-+	 * Use priority -1 so cros_ec_ready_event() (priority 0) refreshes EC
-+	 * protocol state before this handler resets and re-enables the FIFO.
-+	 */
- 	sensorhub->notifier.notifier_call = cros_ec_sensorhub_event;
-+	sensorhub->notifier.priority = -1;
- 	ret = blocking_notifier_chain_register(&ec->ec_dev->event_notifier,
- 					       &sensorhub->notifier);
- 	if (ret < 0)
- 		return ret;
- 
- 	/* Start collection samples. */
--	return cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
-+	ret = cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
-+	if (ret < 0) {
-+		blocking_notifier_chain_unregister(&ec->ec_dev->event_notifier,
-+						   &sensorhub->notifier);
-+		return ret;
++	if (st->calib_scale_updated) {
++		ret = cros_ec_sensors_set_scale(st);
++		if (ret)
++			dev_warn(st->ec->dev,
++				 "Failed to restore sensor %u scale: %d\n",
++				 st->param.info.sensor_num, ret);
 +	}
++	if (st->curr_ec_rate > 0) {
++		st->param.cmd = MOTIONSENSE_CMD_EC_RATE;
++		st->param.ec_rate.data = st->curr_ec_rate;
++		ret = cros_ec_motion_send_host_cmd_retry(st);
++		if (ret)
++			dev_warn(st->ec->dev,
++				 "Failed to restore sensor %u EC rate: %d\n",
++				 st->param.info.sensor_num, ret);
++	}
++	if (st->curr_freq > 0) {
++		st->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
++		st->param.sensor_odr.data = st->curr_freq;
++		st->param.sensor_odr.roundup = 1;
++		ret = cros_ec_motion_send_host_cmd_retry(st);
++		if (ret)
++			dev_warn(st->ec->dev,
++				 "Failed to restore sensor %u ODR: %d\n",
++				 st->param.info.sensor_num, ret);
++	}
++unlock:
++	mutex_unlock(&st->cmd_lock);
 +
-+	return 0;
++	return NOTIFY_OK;
++}
++
+ static void cros_ec_sensors_core_clean(void *arg)
+ {
+ 	struct device *dev = arg;
+@@ -365,25 +504,41 @@ int cros_ec_sensors_core_register(struct device *dev,
+ {
+ 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
+ 	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
++	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+ 	struct cros_ec_dev *ec = sensor_hub->ec;
+ 	int ret;
+ 
+-	ret = devm_iio_device_register(dev, indio_dev);
+-	if (ret)
+-		return ret;
++	if (push_data &&
++	    cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO)) {
++		ret = cros_ec_sensorhub_register_push_data(sensor_hub,
++							   sensor_platform->sensor_num,
++							   indio_dev,
++							   push_data);
++		if (ret)
++			return ret;
+ 
+-	if (!push_data ||
+-	    !cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO))
+-		return 0;
++		ret = devm_add_action_or_reset(dev, cros_ec_sensors_core_clean,
++					       dev);
++		if (ret)
++			return ret;
+ 
+-	ret = cros_ec_sensorhub_register_push_data(
+-			sensor_hub, sensor_platform->sensor_num,
+-			indio_dev, push_data);
+-	if (ret)
+-		return ret;
++		/*
++		 * Register before exposing sysfs via devm_iio_device_register()
++		 * so early configuration is not lost on a reset. Run after
++		 * cros_ec_ready_event() (priority 0) and
++		 * cros_ec_sensorhub_event() (priority -1) so protocol state
++		 * and FIFO interrupts are restored before re-enabling sensors.
++		 */
++		st->notifier.notifier_call = cros_ec_sensors_reset_event;
++		st->notifier.priority = -2;
++		ret = devm_blocking_notifier_chain_register(dev,
++							    &st->ec->event_notifier,
++							    &st->notifier);
++		if (ret)
++			return ret;
++	}
+ 
+-	return devm_add_action_or_reset(
+-			dev, cros_ec_sensors_core_clean, dev);
++	return devm_iio_device_register(dev, indio_dev);
  }
+ EXPORT_SYMBOL_GPL(cros_ec_sensors_core_register);
  
- void cros_ec_sensorhub_ring_remove(void *arg)
-@@ -1178,8 +1262,12 @@ void cros_ec_sensorhub_ring_remove(void *arg)
- 	struct cros_ec_sensorhub *sensorhub = arg;
- 	struct cros_ec_device *ec_dev = sensorhub->ec->ec_dev;
+@@ -445,6 +600,7 @@ static ssize_t cros_ec_sensors_calibrate(struct iio_dev *indio_dev,
+ 		/* Save values */
+ 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
+ 			st->calib[i].offset = st->resp->perform_calib.offset[i];
++		st->calib_offset_updated = true;
+ 	}
+ 	mutex_unlock(&st->cmd_lock);
  
--	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
--	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
-+	/*
-+	 * Unregister the notifier first so no in-flight reset event can
-+	 * re-enable FIFO interrupts after we disable them.
-+	 */
- 	blocking_notifier_chain_unregister(&ec_dev->event_notifier,
- 					   &sensorhub->notifier);
-+	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
-+	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
- }
-diff --git a/include/linux/platform_data/cros_ec_sensorhub.h b/include/linux/platform_data/cros_ec_sensorhub.h
-index 96eaad22bae2..e9ee7934b6c7 100644
---- a/include/linux/platform_data/cros_ec_sensorhub.h
-+++ b/include/linux/platform_data/cros_ec_sensorhub.h
-@@ -126,6 +126,8 @@ struct cros_ec_sensors_ts_batch_state {
-  * @fifo_timestamp: Array for event timestamp and spreading.
-  * @fifo_info: Copy of FIFO information coming from the EC.
-  * @fifo_size: Size of the ring.
-+ * @fifo_enabled: True when FIFO interrupts should be enabled (tracks active
-+ *		  state across suspend/resume).
-  * @batch_state: Per sensor information of the last batches received.
-  * @overflow_b: For handling timestamp overflow for b time (ec interrupts)
-  * @filter: Medium fileter structure.
-@@ -160,6 +162,7 @@ struct cros_ec_sensorhub {
- 	ktime_t fifo_timestamp[CROS_EC_SENSOR_ALL_TS];
- 	struct ec_response_motion_sense_fifo_info *fifo_info;
- 	int fifo_size;
-+	bool fifo_enabled;
+@@ -835,6 +991,8 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
+ 		ret = cros_ec_motion_send_host_cmd(st, 0);
+ 		if (ret)
+ 			break;
++		if (frequency >= 0)
++			st->curr_freq = frequency;
  
- 	struct cros_ec_sensors_ts_batch_state *batch_state;
+ 		/* Flush the FIFO when a sensor is stopped.
+ 		 * If the FIFO has just been emptied, pending samples will be
+@@ -862,10 +1020,7 @@ static int cros_ec_sensors_resume(struct device *dev)
  
+ 	if (st->range_updated) {
+ 		mutex_lock(&st->cmd_lock);
+-		st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
+-		st->param.sensor_range.data = st->curr_range;
+-		st->param.sensor_range.roundup = 1;
+-		ret = cros_ec_motion_send_host_cmd(st, 0);
++		ret = cros_ec_sensors_set_range(st);
+ 		mutex_unlock(&st->cmd_lock);
+ 	}
+ 	return ret;
+diff --git a/drivers/iio/light/cros_ec_light_prox.c b/drivers/iio/light/cros_ec_light_prox.c
+index b1c92de7922a..6a723eaa0fce 100644
+--- a/drivers/iio/light/cros_ec_light_prox.c
++++ b/drivers/iio/light/cros_ec_light_prox.c
+@@ -133,15 +133,17 @@ static int cros_ec_light_prox_write(struct iio_dev *indio_dev,
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_CALIBBIAS:
+-		st->core.calib[idx].offset = val;
+ 		/* Send to EC for each axis, even if not complete */
+ 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
+ 		st->core.param.sensor_offset.flags = MOTION_SENSE_SET_OFFSET;
+-		st->core.param.sensor_offset.offset[0] =
+-			st->core.calib[0].offset;
++		st->core.param.sensor_offset.offset[0] = val;
+ 		st->core.param.sensor_offset.temp =
+ 					EC_MOTION_SENSE_INVALID_CALIB_TEMP;
+ 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
++		if (ret == 0) {
++			st->core.calib[idx].offset = val;
++			st->core.calib_offset_updated = true;
++		}
+ 		break;
+ 	case IIO_CHAN_INFO_CALIBSCALE:
+ 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
+diff --git a/include/linux/iio/common/cros_ec_sensors_core.h b/include/linux/iio/common/cros_ec_sensors_core.h
+index 25af3bfbef42..fc18f7422c47 100644
+--- a/include/linux/iio/common/cros_ec_sensors_core.h
++++ b/include/linux/iio/common/cros_ec_sensors_core.h
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/iio/iio.h>
+ #include <linux/irqreturn.h>
++#include <linux/notifier.h>
+ #include <linux/platform_data/cros_ec_commands.h>
+ #include <linux/platform_data/cros_ec_proto.h>
+ #include <linux/platform_data/cros_ec_sensorhub.h>
+@@ -37,8 +38,18 @@ typedef irqreturn_t (*cros_ec_sensors_capture_t)(int irq, void *p);
+  * @type:			type of motion sensor
+  * @range_updated:		True if the range of the sensor has been
+  *				updated.
++ * @calib_offset_updated:	True if the calibration offset has been
++ *				updated.
++ * @calib_scale_updated:	True if the calibration scale has been
++ *				updated.
+  * @curr_range:			If updated, the current range value.
+  *				It will be reapplied at every resume.
++ * @curr_freq:			Current sampling frequency in mHz, reapplied
++ *				after a sensor hub reset.
++ * @curr_ec_rate:		Current report latency in ms, reapplied after
++ *				a sensor hub reset.
++ * @notifier:			Notifier to restore sensor state after a
++ *				sensor hub reset.
+  * @calib:			calibration parameters. Note that trigger
+  *				captured data will always provide the calibrated
+  *				data
+@@ -61,7 +72,12 @@ struct cros_ec_sensors_core_state {
+ 	enum motionsensor_type type;
+ 
+ 	bool range_updated;
++	bool calib_offset_updated;
++	bool calib_scale_updated;
+ 	int curr_range;
++	int curr_freq;
++	int curr_ec_rate;
++	struct notifier_block notifier;
+ 
+ 	struct calib_data {
+ 		s16 offset;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 

@@ -1,52 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798607635;
-	b=LatKrZWyFh4wKhHxCKiTOQvOSvhOL2uSLXrezHZJrd1/nMRXzYok9BCa4BQrIwkIqbp1
-	 0CKibdSCrKaVCnCkt9BKr9ufEPzs1wzxhunxgahd599ZETagpQkYAtkGYOb2Bajx5qS+P
-	 CX3NA6bxydbGc9sAJEn3MDh43s1VZMasX/U+AC7L41rmVyWI+fALRECkIa5yjbXf/a5nG
-	 L59pIJd3xVDzDAMOtebSVCM9f49hX7gM/jWct9NGNAJ8kBFlXc/pdJB5CcOzbol2AUgA8
-	 4B1Vwo5LaXioEsg8hglgRJb9koBP/ZeHG68YgCvGWjPmp4+3ET7SSMHGJSBCoy3Dm1A==
+	t=1798634681;
+	b=hzXwWyqBTT0YAT6F8vTpywRsf95ejV09trUercLq+ZgOWq66VCZB87zV5xtm+nPZaIEJ
+	 sofVucgUMX3S7L+i/v+4Cj3WnP5hh2QAUzXxB0dahRqluziiNJRuMDYW8vWk/bqdG6TW9
+	 AP0oniw8zoe+ThyBCP3Ag2DICJ+zhIAiM5WVnLkwh5Dw8yJFkr8b79UtRv1XPSWrrZZ8V
+	 1mGxszpQxhV6c7bm01fTM7t8XRJ5+6r1ryBYmnd1C09EoM8rtOq1oE4LIAMbyItg666BN
+	 T4lzGexeL2DsepaoY73fSq+xJKQhy8wJxdZ2/xLyJCu8LsH1WuVBEZM0dBEnxf3za1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798607635;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ch61SzS3g/nvsEqnkPKqiS29E+P7X2ox4kKokC+CTuE=;
-	b=0SPSm/RuQ1eMr9X3YlA2/G7AffkJ8CSZ2rvf00coT9D8BuPSt8wUE1q9YXcRfRV6Ouot
-	 zdT4T7sZK3ARqidtWfURxJBIOXcEgi4SLZuklDSAcND0iGrKntRU/3OSc3b98WS0/TDRO
-	 zU84Bf+9uI1fwvOgkEEyI/zg0bx8sNEIx00xoeiKiwslHmHgLGrpgVCVD6yxB4u2GUhDw
-	 FV75UWAj7SIcgMXNTyd/hjnA2v4AW/aCMj75AkgzDZopj+glvVJlt7g/H4TMjm/TGFwb8
-	 ucxnaQqUWVfEsfkMDy39u3Iv/FKF3sEov8dSbLjF6vYiT/xs5oIlx0C7QM8xLEFQGFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=3RZckXKy68+KCPqqfFcgiO2QmEiBOf7Zm4h2YO4jlSQ=;
+	b=ay87niHtt7dqaZuuJO+Zv559gKN0gUl9y9wSAGsnu3oa4DPJEfWWdguaLHrDNOZ5ccbI
+	 ba212PqwaTAuj9hagXZNU5/7mI3lBNBxfKGoXpdkOJK72KDiLlM9mViWUrVevl+cuut9C
+	 BYDt3sc3saegMTG2qtkY5bG+gNAeDAggPBRuOt/8flU7hyCgPSAbKKFdTTXpdEW9EBIb6
+	 FfChqIRKkzZIJO/++jdfydWn7wrW8kJBt96FoTu0p73CZUapl9KqwvBG0wI4IG1cXa3ja
+	 eEBJVIwg/yUZn18HX5iIyOK1T8XHxMru3pWzP7we+Izz+o6krRWxvpoISh2395HdY3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR5XeYi+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--miguelquintero.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="MbTppxr/";
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1203C606A31F
-	for <chrome-platform@lists.linux.dev>; Wed, 30 Dec 2026 05:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E077F606A689
+	for <chrome-platform@lists.linux.dev>; Wed, 30 Dec 2026 12:44:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E077F606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--miguelquintero.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR5XeYi+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02271F000D9;
-	Wed, 30 Dec 2026 05:13:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798607634;
-	bh=ch61SzS3g/nvsEqnkPKqiS29E+P7X2ox4kKokC+CTuE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FR5XeYi+Y+00UAewnhth6z20Qh0xMrg48hdSQoe//sj+Fc5O9wWHfFct+Ze1DxwtM
-	 hm3nuxb9dyU6VSJIMIdoHPB7siLquisi3CuxdirurGSLWUH+uUH+hQhuVLi/HNp7mx
-	 /tr1NNj/ZOfDltM0F/3iw6PQp2wcdTIcmpbaVfxNrVw22NnQGdtJ3CrnzGDqTVgDEk
-	 zF09x18kuyUIsEI7xnBkXe5BrzlXbQNKEpRdOd3tyCLqTozQXQIl6QO53dl7lrhthS
-	 9BAauxdbbg0/PNuMPh5sh72XQkdsMcy9YcqLga3++bJqQ7pPhnLYEjTWvt8l/qYeiH
-	 PpZfb55SoxQeQ==
-Date: Wed, 30 Dec 2026 05:13:52 +0000
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Matt DeVillier <matt.devillier@gmail.com>
-Cc: Benson Leung <bleung@chromium.org>, chrome-platform@lists.linux.dev
-Subject: Re: [PATCH] platform/chrome: chromeos_laptop: skip I2C clients
- already in ACPI
-Message-ID: <azSTEHoBgvT0k1cj@google.com>
-References: <20261225193536.3188834-1-matt.devillier@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MbTppxr/
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so6965255a12.0
+        for <chrome-platform@lists.linux.dev>; Wed, 30 Dec 2026 04:44:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798634680; x=1799239480; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3RZckXKy68+KCPqqfFcgiO2QmEiBOf7Zm4h2YO4jlSQ=;
+        b=MbTppxr/a2NsIrB/Iy8CtXRB70plz1TQGmbIk514Gbp3Q3bdnZAHYNng0isFI4TY4f
+         py463PT6Jvpje1UfEaW5BZPonVquNXiHNr3uSYMFJjdQReCKXXbu4GGa2IwrBQdL4hVt
+         Vwu1BEDlNOTzK8zXgpF54J69+X/sXBRlemnK6k36ncPeINTSYLgh0Reu8ahOibwp0CTq
+         1f0/Vx9+m8qvnk/J+bn/EhKgbYRtkk2NRIJVzsWFRS3iV7dDHkgGcbXIWSpp01hAdkak
+         Gs/s7CT3YyxaaZiCCQ7iUaumK6jcsc99xHVD2TNG6xF6LOCwd7Ttvu5dpPo93i+mUcV1
+         2jWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798634680; x=1799239480;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3RZckXKy68+KCPqqfFcgiO2QmEiBOf7Zm4h2YO4jlSQ=;
+        b=j4d8zjS5io1lWd6ch1JlBgA47jE7yKyj6lvB3LOl9xxkp4VKu6O/y6KvPBHINrVYXT
+         nIEYXQrmGlNgt8GgZSkl/bnskUrYgOQJMfu6sbluOvqlBxbgKDFsf2+0VLwq0LuTuPHk
+         XkdHNVI/dTIeJpBjNO6cU1xKgs7u6p1WTVByOCRzdaT3i83DHk8kRs1UJ4dWlglqsAQf
+         u39v73HFhS8+0uXFSbN8a5O+xWPFaMtCMOLDdv1i9ZDmztqiIZlTKcv0+hpTAVkn+bVj
+         jfgq0wp1rI2WTXdPAEmApum0JytBR5AfICY672hwJ5CLwNMxDxeLNngSbnNmioxTbwJA
+         rLAQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5INEPSlybHTn4QBCLZzlel7BLCizySYXOjQek0hhHiH6C0Zb6j/RCxNj7wrFOOe3GT0K9TQNhW0RR6j+5qa0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF2E4E/7ok9Rd6CfBoJ+tKc/bzwfJYa+IZLeFjc37mdURHX1Oze
+	oakfLMt/Gi7xeSTeMzfcUdCmYfBeclKQBb4xt39I2tP7AQCXgZImxuN2e3Dkc1QEJ57TkvlPzLq
+	QUo8X3MoFCSAIXd4jiHuibuG+LDZcqGMSguRA1A==
+X-Received: from pjtf14.prod.google.com ([2002:a17:90a:c28e:b0:3b9:5476:bde6])
+ (user=miguelquintero job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:4b88:b0:3ac:b2e6:317d with SMTP id 98e67ed59e1d1-3bbbb4ba889mr22709047a91.35.1798634680004;
+ Wed, 30 Dec 2026 04:44:40 -0800 (PST)
+Date: Wed, 30 Dec 2026 12:44:29 +0000
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -55,180 +75,93 @@ List-Subscribe: <mailto:chrome-platform+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225193536.3188834-1-matt.devillier@gmail.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261230124433.755319-1-miguelquintero@google.com>
+Subject: [PATCH v1 0/4] platform/chrome: cros_ec: Fix parallel boot probe and
+ init race
+From: Miguel Quintero <miguelquintero@google.com>
+To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
+	chrome-platform@lists.linux.dev
+Cc: Guenter Roeck <groeck@chromium.org>, 
+	"=?UTF-8?q?=C5=81ukasz=20Bartosik?=" <ukaszb@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
+	Jameson Thies <jthies@google.com>, Ivan Chen <yulunchen@google.com>, 
+	Matt Davis <mattedavis@google.com>, linux-kernel@vger.kernel.org, 
+	Miguel Quintero <miguelquintero@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 25, 2026 at 01:35:36PM -0600, Matt DeVillier wrote:
-> @@ -77,6 +78,69 @@ struct chromeos_laptop {
->  
->  static const struct chromeos_laptop *cros_laptop;
->  
-> +/*
-> + * Firmware that already describes a peripheral in ACPI does not need a
-> + * legacy I2C board-info client. Instantiating one races ACPI enumeration
-> + * and can occupy the address so the ACPI device fails to probe.
-> + */
-> +static const struct {
-> +	const char *type;
-> +	const char *hid;
-> +} chromeos_laptop_acpi_hids[] = {
-> +	{ .type = "cyapa",		.hid = "CYAP0000" },
-> +	{ .type = "elan_i2c",		.hid = "ELAN0000" },
-> +	{ .type = "atmel_mxt_tp",	.hid = "ATML0000" },
-> +	{ .type = "atmel_mxt_ts",	.hid = "ATML0001" },
-> +	{ .type = "isl29018",		.hid = "ISL29018" },
-> +};
-> +
-> +static const char *chromeos_laptop_i2c_acpi_hid(const char *i2c_type)
+When parallel module loading is enabled on ACPI x86 systems with a
+ChromeOS EC, an ACPI child driver (such as cros_usbpd_notify for
+GOOG0003 under GOOG0004) can probe and send host commands while
+cros_ec_lpc is still initializing the EC inside cros_ec_register().
 
-The table and new helpers are only called from __init paths, so they could
-be marked __initconst / __init.
+Specifically, a colliding EC_CMD_PD_HOST_EVENT_STATUS (4 bytes) can race
+with an unlocked EC_CMD_GET_PROTOCOL_INFO (12 bytes) during
+cros_ec_query_all(). Because cros_ec_get_proto_info() does not validate
+the response length or packet-size fields, a truncated response leaves
+max_request_packet_size and max_response_packet_size at zero, shrinking
+din/dout below the header size and causing every subsequent host command
+to fail with -EINVAL.
 
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(chromeos_laptop_acpi_hids); i++) {
-> +		if (!strcmp(i2c_type, chromeos_laptop_acpi_hids[i].type))
-> +			return chromeos_laptop_acpi_hids[i].hid;
-> +	}
-> +
-> +	return NULL;
-> +}
-> +
-> +/*
-> + * acpi_dev_present() matches HID even when _STA reports the device as
-> + * absent. Only treat the HID as present when ACPI will enumerate it.
+This series fixes four parts of the race:
+- Patch 1 holds ec_dev->lock across cros_ec_rwsig_continue() and
+  cros_ec_query_all() in cros_ec_register().
+- Patch 2 initializes ec_dev fields and IRQ in cros_ec_lpc_probe()
+  before calling platform_set_drvdata(), and clears drvdata on
+  cros_ec_register() failure.
+- Patch 3 makes cros_usbpd_notify_probe_acpi() defer probe until
+  cros_ec_device_registered(ec_dev) is true when parented under
+  GOOG0004, matching cros_ec_keyb.
+- Patch 4 validates the EC_CMD_GET_PROTOCOL_INFO response length,
+  protocol_versions, and packet sizes before reallocating buffers or
+  updating ec_dev limits, and adds KUnit coverage.
 
-Are you sure about this?  acpi_dev_present() -> acpi_dev_match_cb() ->
-acpi_match_device_ids() -> __acpi_match_device() already checks
-device->status.present.
+Sibling ACPI child drivers (cros_ec_typec, cros_typec_switch, and
+i2c-cros-ec-tunnel) also read dev_get_drvdata(dev->parent) without
+checking cros_ec_device_registered(); those are left for a separate
+follow-up.
 
-If acpi_dev_present() is sufficient, chromeos_laptop_acpi_hid_present()
-can be dropped.
+Testing:
+- KUnit cros_ec_proto_test (ARCH=um): 70/70 passed.
+- ARCH=x86_64 W=1 build with CONFIG_PM=y and CONFIG_ACPI=y: 0 warnings
+  across all four modified drivers.
+- ARCH=x86_64 W=1 build with CONFIG_PM=n and CONFIG_ACPI=n: 0 warnings
+  across cros_ec, cros_ec_proto, and cros_usbpd_notify (cros_ec_lpc
+  depends on ACPI).
+- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
+- Runtime hardware testing: patches 1-3 verbatim and patch 4 adapted for
+  the pre-devm_krealloc cros_ec_get_proto_info() were tested on an x86
+  ACPI system with a ChromeOS EC running a 7.3-based kernel across boot,
+  reboot, power-button boot/wake, and s2idle suspend/resume (4 boots and
+  5 s2idle cycles; cros_ec_lpc, cros_ec_ishtp, and cros_ec_usb
+  registered cleanly with no -EINVAL, -EPROTO, or invalid protocol info
+  errors). Earlier runtime hardware testing was also performed on a
+  6.18-based kernel. On chrome-platform/for-next, the series has been
+  build-tested and KUnit-tested only.
 
-> @@ -743,20 +807,35 @@ chromeos_laptop_prepare_i2c_peripherals(struct chromeos_laptop *cros_laptop,
->  	struct i2c_peripheral *i2c_peripherals;
->  	struct i2c_peripheral *i2c_dev;
->  	struct i2c_board_info *info;
-> +	int n_peripherals = 0;
->  	int i;
-> +	int j;
->  	int error;
->  
->  	if (!src->num_i2c_peripherals)
->  		return 0;
->  
-> -	i2c_peripherals = kmemdup_array(src->i2c_peripherals,
-> -					src->num_i2c_peripherals,
-> -					sizeof(*i2c_peripherals), GFP_KERNEL);
-> +	for (i = 0; i < src->num_i2c_peripherals; i++) {
-> +		if (!chromeos_laptop_i2c_acpi_present(&src->i2c_peripherals[i]))
-> +			n_peripherals++;
-> +	}
+Tool-generated content disclosure:
+These patches were originally drafted with AI coding-assistant help
+(Gemini) from failure logs and root-cause analysis, then rebased onto
+chrome-platform/for-next with AI assistance (updating two additional
+KUnit mock sites for protocol_versions). All commits were inspected by
+the submitter and verified with the builds, KUnit suite, checkpatch.pl,
+and 7.3 runtime tests above.
 
-Some boards list multiple "trackpad" (e.g., dell_chromebook_11_peripherals).
-If ACPI describes only one of them, the other will still be in
-i2c_peripherals.  Should all entries sharing the same dmi_name be skipped
-once one is present in ACPI?
+Ivan Chen (4):
+  platform/chrome: cros_ec: Lock ec_dev during init
+  platform/chrome: cros_ec_lpc: Init ec_dev before drvdata
+  platform/chrome: cros_usbpd_notify: Defer until EC registered
+  platform/chrome: cros_ec_proto: Validate protocol info
 
-> +
-> +	if (!n_peripherals)
-> +		return 0;
-> +
-> +	i2c_peripherals = kzalloc_objs(*i2c_peripherals, n_peripherals);
->  	if (!i2c_peripherals)
->  		return -ENOMEM;
->  
-> -	for (i = 0; i < src->num_i2c_peripherals; i++) {
-> -		i2c_dev = &i2c_peripherals[i];
-> +	for (i = 0, j = 0; i < src->num_i2c_peripherals; i++) {
-> +		if (chromeos_laptop_i2c_acpi_present(&src->i2c_peripherals[i])) {
-> +			pr_debug("skipping %s, already described in ACPI\n",
-> +				 src->i2c_peripherals[i].board_info.type);
-> +			continue;
-> +		}
-> +
-> +		i2c_peripherals[j] = src->i2c_peripherals[i];
-> +		i2c_dev = &i2c_peripherals[j];
->  		info = &i2c_dev->board_info;
->  
->  		error = chromeos_laptop_setup_irq(i2c_dev);
-> @@ -771,16 +850,18 @@ chromeos_laptop_prepare_i2c_peripherals(struct chromeos_laptop *cros_laptop,
->  				goto err_out;
->  			}
->  		}
-> +
-> +		j++;
+ drivers/platform/chrome/cros_ec.c            |  12 +-
+ drivers/platform/chrome/cros_ec_lpc.c        |   4 +-
+ drivers/platform/chrome/cros_ec_proto.c      |  27 +-
+ drivers/platform/chrome/cros_ec_proto_test.c | 258 +++++++++++++++++--
+ drivers/platform/chrome/cros_usbpd_notify.c  |   6 +-
+ 5 files changed, 273 insertions(+), 34 deletions(-)
 
-Since it is a 2-pass scan, if the ACPI status changes between the two
-passes, j could exceed n_peripherals.
 
-> @@ -795,26 +876,39 @@ chromeos_laptop_prepare_acpi_peripherals(struct chromeos_laptop *cros_laptop,
->  	struct acpi_peripheral *acpi_peripherals;
->  	struct acpi_peripheral *acpi_dev;
->  	const struct acpi_peripheral *src_dev;
-> +	const struct i2c_peripheral *src_i2c;
-> +	const char *hid;
->  	int n_peripherals = 0;
->  	int i;
->  	int error;
->  
->  	for (i = 0; i < src->num_acpi_peripherals; i++) {
-> -		if (acpi_dev_present(src->acpi_peripherals[i].hid, NULL, -1))
-> +		if (chromeos_laptop_acpi_hid_present(src->acpi_peripherals[i].hid))
-> +			n_peripherals++;
-> +	}
-> +
-> +	/*
-> +	 * ACPI-described devices that still need the legacy software-node
-> +	 * properties, such as the Pixel touchpad keymap.
-> +	 */
-> +	for (i = 0; i < src->num_i2c_peripherals; i++) {
-> +		src_i2c = &src->i2c_peripherals[i];
-> +		if (src_i2c->properties &&
-> +		    chromeos_laptop_i2c_acpi_present(src_i2c))
->  			n_peripherals++;
->  	}
->  
->  	if (!n_peripherals)
->  		return 0;
->  
-> -	acpi_peripherals = kzalloc_objs(*src->acpi_peripherals, n_peripherals);
-> +	acpi_peripherals = kzalloc_objs(*acpi_peripherals, n_peripherals);
->  	if (!acpi_peripherals)
->  		return -ENOMEM;
->  
->  	acpi_dev = acpi_peripherals;
->  	for (i = 0; i < src->num_acpi_peripherals; i++) {
->  		src_dev = &src->acpi_peripherals[i];
-> -		if (!acpi_dev_present(src_dev->hid, NULL, -1))
-> +		if (!chromeos_laptop_acpi_hid_present(src_dev->hid))
->  			continue;
->  
->  		*acpi_dev = *src_dev;
-> @@ -832,13 +926,31 @@ chromeos_laptop_prepare_acpi_peripherals(struct chromeos_laptop *cros_laptop,
->  		acpi_dev++;
->  	}
->  
-> +	for (i = 0; i < src->num_i2c_peripherals; i++) {
-> +		src_i2c = &src->i2c_peripherals[i];
-> +		if (!src_i2c->properties ||
-> +		    !chromeos_laptop_i2c_acpi_present(src_i2c))
-> +			continue;
-> +
-> +		hid = chromeos_laptop_i2c_acpi_hid(src_i2c->board_info.type);
-> +		strscpy(acpi_dev->hid, hid, sizeof(acpi_dev->hid));
-> +		acpi_dev->swnode.properties =
-> +			property_entries_dup(src_i2c->properties);
-> +		if (IS_ERR(acpi_dev->swnode.properties)) {
-> +			error = PTR_ERR(acpi_dev->swnode.properties);
-> +			goto err_out;
-> +		}
-> +
-> +		acpi_dev++;
-> +	}
+base-commit: f7f3a34dd8db7dbb19b2373f30a8704997a22a57
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-Same 2-pass concern (though partly pre-existing): acpi_dev could go out
-of bounds if the status changes between the two passes.

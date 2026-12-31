@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651887;
-	b=bYyXWuup0jn0BvqkrwMCYQnyghsUALIquFN/692H54BllcAsLS6M9G2WdHHmli+r137B
-	 gJv6CPNoOQLBnZ+t/qn+67t4rojNv9OiqLk2TYsqdkK1E73s9WE6LbHO4m8uVq+va/LGV
-	 MMRmaWpfxAOR9k+k2kBVjjmRuNFsauDM+Aaf/NEespm6+NYEx1nVj6apklIHA0KFwmiQl
-	 +Un2+FbolAHkCkubgbGynocBRQv7EmQ/A12tw/C+Uo81oX9oxntJhqMjx+5RC1NK/AdW+
-	 AAdms7thSG/V7fWoo5bq6NS++yC14bT0jMYvJjvPEW7qCEg4/ffdT9cyvatS8y2BYEQ==
+	t=1798702711;
+	b=5c0+419+WRcuzRU7++8NCg4+86AM+45kYlWnPwDwPNSJRj7e4elIuGSrbotB8PwX/rIM
+	 bHhNIvT7mQlasDC1eHtgxIHw4KOkfh3YP/GUPFjJr5vj+Nd7Xc0xF4Vo3VWc+fft4Ayd3
+	 lPmcXy19g2MPRdMG0ghBokXjkQ4Snr7KfKhVScE1YevWWcDzZol+n9s6SelUxGi1yAvH8
+	 +h7g3wxY7ZmualFOmqy+XDSXo7w5tj1k6kCim26IRMDTsfCumRFk38hNCMxmwPl2BIsC+
+	 yKCy6B4JTSIv/6dGHNmYsXaeJY4D+Ebmlz5s4Jq+CPwuyL6mGIY5yzpCqVpl+zj8NHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ib4jWz8UCFndeI45E6bq1sB1kFtXBuNi+dY7qAYzU54=;
-	b=OAOGHVdtwIPX+aIK8hNeQepSepNoZHtHvIKhgcMZJX4Ek4pQ7wkGW7o0chWvvIK76g27
-	 7+97Dw2fVssvgpY+85E8Wa2YHJwfaxmjMy8DuIi6ajschPT5VvmVt2o0carL3hk75AQRq
-	 CNo7QL6iklDZeupvdpxCvy5JgWfRQ5G+lWgFnYohejohFVEnXUHNv9GE+t+SzFjgYYm9+
-	 aYQ1RWXkggdfJjFtvUl+ki4hgVDGoBkH6xEdrOIZK3XP1HQZ1coqLIAIuSFFMzzGllJ+5
-	 /o1fDMMFQawaQiQ7KIrRUbRyc6GsVHBc6JnLY13U1qRYHe3y8bjWyZUKIzNAJGJfukw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702711;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NZ28Clv334qL29CcnEZHxuYDAgeXBlnrt+G35GqhwNM=;
+	b=ZgGxU2vvbIvuqCKJW3++byYdZ3pvZdLU7ZlOWqwpqcG/eghUijAr4dIWXuRTYPtRSGVx
+	 tRRCdW+omdSIYuNU5jiqjRCg0+cPgJmNBJ2/D4+wnLT4j7DCBxCTSfT+0bFzwJNwAjMl9
+	 Q14Gr81Gu9eUkJ3SVYV6lAJMMj0eSZB1985Dk3RRwWhzWvwO7TvCCygUsZeRC+7157kCT
+	 A9LwtkWm10vFng6qPcmTVnqIBahgKi9YHWiM2y4lswvXpXlEDRAZ47I7C5E+fjgeJwhOA
+	 qC8Sbh5PfzVgzKaJLZMQp2oJh5NVT62nCAKgB9+kzrUO1hbqx4ehETDps48+uHAr4mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtC6Ko2+;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F0/i3fUX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7807E606A31F
-	for <chrome-platform@lists.linux.dev>; Wed, 30 Dec 2026 17:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7807E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1284D606A31F;
+	Thu, 31 Dec 2026 07:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtC6Ko2+
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-868794f0d31so852926a34.3
-        for <chrome-platform@lists.linux.dev>; Wed, 30 Dec 2026 09:31:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798651886; x=1799256686; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ib4jWz8UCFndeI45E6bq1sB1kFtXBuNi+dY7qAYzU54=;
-        b=xtC6Ko2+L20SEZ/P4cJp33Lz8ULrqh3oviD8zuAqUBmDoEq+u6RF7YHXWs/hP/L1/S
-         KaAIiKLtqoir3nLMVgNnCIbxhC4ei+BcH4/WwHC5ZGDfAXCxPvczW0ER1G53YwOdcYmb
-         cQqJa/KGNfzGVw4KCdmmS+fBViTzdw9cTzRHdOP4lOLBaMCDkY8lP/CDuM44rRDqylMf
-         PPb6nqJmpOa+7bAXJBJOCIWvQSegTaBFdxCqBj3cVyhycKhS/dmhX1oA0t2gY/EckMlf
-         EpwfkDreKVRdt9gS5qP7lD1C8kWrKen3EVQY/ybxFK87IKVyt3f4FIvLSL6Fd56b8joa
-         pF0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798651886; x=1799256686;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ib4jWz8UCFndeI45E6bq1sB1kFtXBuNi+dY7qAYzU54=;
-        b=F4VZD3k18weunxCOonQIX4jCM6LqTlk97D6Q3Rvd3xxk0nRbA27n4mznnuPl7nGGk8
-         t1eeFYj7J1G3A36UGUYaWk8ccNs3I+j8hEhNjAyquXo284dZ+ORkz6p0hQASe3aC3kF5
-         iL24mCUhnsNEJ/paUACUUsmvgfZplc1FeJ249VIqzSpnignoOBPvzcPgcnFvfN4ksPKT
-         3QfP9Frhlm6jxl/miqDgh0YNbcV6cn6HghvFytBG4ppCTYU7nGk9lDEUigJdRRHgj5lI
-         zN0i0LVi9qX63ZY8ldfW3i8A8fNd4D9D4SSw3vdr0HxQTWHPziwona80kAhY/0EyQJvo
-         N7zA==
-X-Gm-Message-State: AB4q+uGJaGnQg5CIqwcRY1R2R2fdU/dOTCUUXva0KPov1c8d/RJ8n7Tm
-	diAEJdqT883oZS4Px+EUd91NEJdq+IAC6D4uTz2E2J2g0wu2osiOmYAu
-X-Gm-Gg: AZFdTZcXUbu65Hnomokzt541lLaQIFmKymW7FmY6TouKoXzjzPBqgsrY2IUEn2zS5e6
-	bVr/uNiaYLPun61AKytLaWww2qPPvt5rXUP6LqcXdgYxU456JD0HbrOQqj7OuICG4etqtIqw2ro
-	JFCma9l1HbugO+6fJCFAtm9BCnS3Nd1LzgRduBLT9cZwc+Ffp/rhCTvLVfwlGRqGk/1CtmF0fx8
-	ynI70p4hLX/Md6GVdCmuhz9cKJv1UPWQKPyS3a6A33RfNXDZFuFqjYJ4lRF8uKl4koZ/TbxfCzz
-	0DkHrFBqB/KoGC4Sjz1bxlUMDX7+j5/NKR7HXuXZ+eJepFYcwrymoRbInM4kLGQMs2K6qjdFaG8
-	cg7rA0pH+1Uyo//uQZYgY4xH49ctEm87jed/mPqlYD19C7cPiKbw/GJwgP/TfqzWs/flS2lpng8
-	q1r7pCDtf+2AzmwdQijwfp8o62e2pNVVejpFnTncrdAxB3jMMYxJVm1l+nBoEUkU68qltAvVm5T
-	qyk/uGtE5u7r84TySZJaYK/outmzdMiCliza0awFk/ILWFNhIIkumpYq4EBbyBpc/lyKGUWmJUw
-	QYVjrd42avBIYiKqCe9zyaYzbnvhS6W2lEK+iO70Qa4YvxRe1p3PoH9RXY91zuUKXqkyl1nkESh
-	mFvM33pG1t6toNS9jnFom
-X-Received: by 2002:a05:6830:b17:b0:865:b668:f9e5 with SMTP id 46e09a7af769-86683f48025mr23704005a34.4.1798651886238;
-        Wed, 30 Dec 2026 09:31:26 -0800 (PST)
-Received: from sh170r6.taild616b6.ts.net ([47.221.188.53])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866689ddabdsm29117995a34.24.2026.12.30.09.31.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:31:25 -0800 (PST)
-From: Matt DeVillier <matt.devillier@gmail.com>
-To: Benson Leung <bleung@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: chrome-platform@lists.linux.dev,
-	Matt DeVillier <matt.devillier@gmail.com>
-Subject: [PATCH v2] platform/chrome: chromeos_laptop: skip I2C clients already in ACPI
-Date: Wed, 30 Dec 2026 11:31:23 -0600
-Message-ID: <20261230173123.3323833-1-matt.devillier@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261225193536.3188834-1-matt.devillier@gmail.com>
-References: <20261225193536.3188834-1-matt.devillier@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0/i3fUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DA91F000DA;
+	Thu, 31 Dec 2026 07:38:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702710;
+	bh=NZ28Clv334qL29CcnEZHxuYDAgeXBlnrt+G35GqhwNM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F0/i3fUXvjlqHeFi0VhJtfaqUqFAL4xvHDM4clHElV3EOjSHqLBE1faMoZhgzar/Z
+	 ryL97Mt1KGLBYCik1PMdB6FihkGIXAUMKOzRF+084H9fGVtfHICXm8FTvfJKjQPspN
+	 1AK/rE+2TMlrIeyamn68YkbzBMjpQPwTxzWg8KJydpjEnJmOa8zGTLQe4jhPSdB6r0
+	 Y5lceFD5ODehvC1tCGGKh/B+8JHam6Itey0u7LWu0KYYMRjmBjmEuQGacPaxtMY4Wj
+	 5izG0vX7JFjky10Rf27V15AhWwbt/v+nf6NuAsTh+Ul+HDstHaXPMfnsYkjh6WQkbq
+	 64zLLkvQifzrg==
+Date: Thu, 31 Dec 2026 07:38:27 +0000
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Scott Collyer <scollyer@google.com>
+Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] platform/chrome: sensorhub: Reset FIFO state on
+ EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <azYGc4A2Rl1FzoEw@google.com>
+References: <20261229210923.3313101-1-scollyer@google.com>
+ <20261229210923.3313101-2-scollyer@google.com>
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -98,254 +64,199 @@ List-Unsubscribe: <mailto:chrome-platform+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:chrome-platform+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229210923.3313101-2-scollyer@google.com>
 
-On boards such as HP Chromebook 14 (Falco), firmware describes the
-touchpad as ACPI CYAP0000. chromeos_laptop still matches the DMI
-table and instantiates a legacy cyapa client from board info. That
-client races ACPI enumeration: the legacy probe can fail to request
-the DMI IRQ, occupy I2C address 0x67, and prevent the ACPI device
-from registering. The touchpad then fails to probe.
+On Tue, Dec 29, 2026 at 01:09:22PM -0800, Scott Collyer wrote:
+> Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() under
+> sensorhub->cmd_lock:
 
-This has been reported on ChromeOS Flex as:
+The patch mixes several independent fixes with the reset handling.  Please
+split them into separate patches.
 
-  cyapa 8-0067: failed to request threaded irq: -22
-  cyapa 8-0067: probe with driver cyapa failed with error -22
-  i2c i2c-8: Failed to register i2c client CYAP0000:00 at 0x67 (-16)
+> +/**
+> + * cros_ec_sensorhub_ring_fifo_enable() - Enable or disable interrupt generation
+> + *					  for FIFO events.
+> + * @sensorhub: Sensor Hub object
+> + * @on: true when events are requested.
+> + *
+> + * To be called before sleeping or when no one is listening.
+> + * Return: 0 on success, or an error when we can not communicate with the EC.
+> + *
+> + */
+> +int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
+> +				       bool on)
+> +{
+> +	int ret;
+> +
+> +	mutex_lock(&sensorhub->cmd_lock);
+> +	ret = cros_ec_sensorhub_ring_fifo_enable_locked(sensorhub, on);
+> +	if (on || !ret)
+> +		sensorhub->fifo_enabled = on;
 
-Skip legacy I2C instantiation when ACPI already describes the
-device, including leftover alternate touchpads that share the same
-DMI name, and attach any leftover software-node properties to the
-ACPI client instead.
+Why the check?  Need a code comment.
 
-Signed-off-by: Matt DeVillier <matt.devillier@gmail.com>
----
-Changes in v2:
-- Mark the HID map and helpers __initconst/__init.
-- Use acpi_dev_present() and drop the custom _STA helper.
-- Skip leftover legacy I2C entries that share a dmi_name once ACPI
-  describes one of them.
-- Allocate the peripheral arrays up front and fill them in one pass.
+> @@ -297,10 +313,32 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
+>  	/* y is the offset between AP and EC times, in ns */
+>  	y = c - b * 1000;
+>  
+> +	if (state->history_len == 0) {
+> +		dx = 0;
+> +		dy = 0;
+> +		m = 0;
+> +		goto seed_history;
+> +	}
 
- drivers/platform/chrome/chromeos_laptop.c | 145 +++++++++++++++++++---
- 1 file changed, 128 insertions(+), 17 deletions(-)
+This looks like an independent fix.
 
-diff --git a/drivers/platform/chrome/chromeos_laptop.c b/drivers/platform/chrome/chromeos_laptop.c
-index c3c4cb6704d13..bc5d55a6220e3 100644
---- a/drivers/platform/chrome/chromeos_laptop.c
-+++ b/drivers/platform/chrome/chromeos_laptop.c
-@@ -16,6 +16,7 @@
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-+#include <linux/string.h>
- 
- #define ATMEL_TP_I2C_ADDR	0x4b
- #define ATMEL_TP_I2C_BL_ADDR	0x25
-@@ -77,6 +78,74 @@ struct chromeos_laptop {
- 
- static const struct chromeos_laptop *cros_laptop;
- 
-+/*
-+ * Firmware that already describes a peripheral in ACPI does not need a
-+ * legacy I2C board-info client. Instantiating one races ACPI enumeration
-+ * and can occupy the address so the ACPI device fails to probe.
-+ */
-+struct chromeos_laptop_acpi_hid {
-+	const char *type;
-+	const char *hid;
-+};
-+
-+static const struct chromeos_laptop_acpi_hid chromeos_laptop_acpi_hids[] __initconst = {
-+	{ .type = "cyapa",		.hid = "CYAP0000" },
-+	{ .type = "elan_i2c",		.hid = "ELAN0000" },
-+	{ .type = "atmel_mxt_tp",	.hid = "ATML0000" },
-+	{ .type = "atmel_mxt_ts",	.hid = "ATML0001" },
-+	{ .type = "isl29018",		.hid = "ISL29018" },
-+};
-+
-+static const char * __init chromeos_laptop_i2c_acpi_hid(const char *i2c_type)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(chromeos_laptop_acpi_hids); i++) {
-+		if (!strcmp(i2c_type, chromeos_laptop_acpi_hids[i].type))
-+			return chromeos_laptop_acpi_hids[i].hid;
-+	}
-+
-+	return NULL;
-+}
-+
-+static bool __init
-+chromeos_laptop_i2c_acpi_present(const struct i2c_peripheral *i2c_dev)
-+{
-+	const char *hid = chromeos_laptop_i2c_acpi_hid(i2c_dev->board_info.type);
-+
-+	return hid && acpi_dev_present(hid, NULL, -1);
-+}
-+
-+/*
-+ * Dual-vendor boards list more than one touchpad with the same dmi_name.
-+ * If ACPI already describes one of them, skip the leftover alternate too.
-+ */
-+static bool __init
-+chromeos_laptop_i2c_skip_legacy(const struct chromeos_laptop *src,
-+				const struct i2c_peripheral *i2c_dev)
-+{
-+	int i;
-+
-+	if (chromeos_laptop_i2c_acpi_present(i2c_dev))
-+		return true;
-+
-+	if (!i2c_dev->dmi_name)
-+		return false;
-+
-+	for (i = 0; i < src->num_i2c_peripherals; i++) {
-+		const struct i2c_peripheral *other = &src->i2c_peripherals[i];
-+
-+		if (other == i2c_dev || !other->dmi_name)
-+			continue;
-+		if (strcmp(other->dmi_name, i2c_dev->dmi_name))
-+			continue;
-+		if (chromeos_laptop_i2c_acpi_present(other))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static struct i2c_client *
- chromes_laptop_instantiate_i2c_device(struct i2c_adapter *adapter,
- 				      struct i2c_board_info *info,
-@@ -744,19 +813,27 @@ chromeos_laptop_prepare_i2c_peripherals(struct chromeos_laptop *cros_laptop,
- 	struct i2c_peripheral *i2c_dev;
- 	struct i2c_board_info *info;
- 	int i;
-+	int j;
- 	int error;
- 
- 	if (!src->num_i2c_peripherals)
- 		return 0;
- 
--	i2c_peripherals = kmemdup_array(src->i2c_peripherals,
--					src->num_i2c_peripherals,
--					sizeof(*i2c_peripherals), GFP_KERNEL);
-+	i2c_peripherals = kzalloc_objs(*i2c_peripherals,
-+				       src->num_i2c_peripherals);
- 	if (!i2c_peripherals)
- 		return -ENOMEM;
- 
--	for (i = 0; i < src->num_i2c_peripherals; i++) {
--		i2c_dev = &i2c_peripherals[i];
-+	for (i = 0, j = 0; i < src->num_i2c_peripherals; i++) {
-+		if (chromeos_laptop_i2c_skip_legacy(src,
-+						    &src->i2c_peripherals[i])) {
-+			pr_debug("skipping %s, already described in ACPI\n",
-+				 src->i2c_peripherals[i].board_info.type);
-+			continue;
-+		}
-+
-+		i2c_peripherals[j] = src->i2c_peripherals[i];
-+		i2c_dev = &i2c_peripherals[j];
- 		info = &i2c_dev->board_info;
- 
- 		error = chromeos_laptop_setup_irq(i2c_dev);
-@@ -771,16 +848,23 @@ chromeos_laptop_prepare_i2c_peripherals(struct chromeos_laptop *cros_laptop,
- 				goto err_out;
- 			}
- 		}
-+
-+		j++;
-+	}
-+
-+	if (!j) {
-+		kfree(i2c_peripherals);
-+		return 0;
- 	}
- 
- 	cros_laptop->i2c_peripherals = i2c_peripherals;
--	cros_laptop->num_i2c_peripherals = src->num_i2c_peripherals;
-+	cros_laptop->num_i2c_peripherals = j;
- 
- 	return 0;
- 
- err_out:
--	while (--i >= 0) {
--		i2c_dev = &i2c_peripherals[i];
-+	while (--j >= 0) {
-+		i2c_dev = &i2c_peripherals[j];
- 		info = &i2c_dev->board_info;
- 		fwnode_remove_software_node(info->fwnode);
- 	}
-@@ -795,19 +879,18 @@ chromeos_laptop_prepare_acpi_peripherals(struct chromeos_laptop *cros_laptop,
- 	struct acpi_peripheral *acpi_peripherals;
- 	struct acpi_peripheral *acpi_dev;
- 	const struct acpi_peripheral *src_dev;
--	int n_peripherals = 0;
-+	const struct i2c_peripheral *src_i2c;
-+	const char *hid;
-+	int max_peripherals;
-+	int n_peripherals;
- 	int i;
- 	int error;
- 
--	for (i = 0; i < src->num_acpi_peripherals; i++) {
--		if (acpi_dev_present(src->acpi_peripherals[i].hid, NULL, -1))
--			n_peripherals++;
--	}
--
--	if (!n_peripherals)
-+	max_peripherals = src->num_acpi_peripherals + src->num_i2c_peripherals;
-+	if (!max_peripherals)
- 		return 0;
- 
--	acpi_peripherals = kzalloc_objs(*src->acpi_peripherals, n_peripherals);
-+	acpi_peripherals = kzalloc_objs(*acpi_peripherals, max_peripherals);
- 	if (!acpi_peripherals)
- 		return -ENOMEM;
- 
-@@ -832,13 +915,41 @@ chromeos_laptop_prepare_acpi_peripherals(struct chromeos_laptop *cros_laptop,
- 		acpi_dev++;
- 	}
- 
-+	/*
-+	 * ACPI-described devices that still need the legacy software-node
-+	 * properties, such as the Pixel touchpad keymap.
-+	 */
-+	for (i = 0; i < src->num_i2c_peripherals; i++) {
-+		src_i2c = &src->i2c_peripherals[i];
-+		if (!src_i2c->properties ||
-+		    !chromeos_laptop_i2c_acpi_present(src_i2c))
-+			continue;
-+
-+		hid = chromeos_laptop_i2c_acpi_hid(src_i2c->board_info.type);
-+		strscpy(acpi_dev->hid, hid, sizeof(acpi_dev->hid));
-+		acpi_dev->swnode.properties =
-+			property_entries_dup(src_i2c->properties);
-+		if (IS_ERR(acpi_dev->swnode.properties)) {
-+			error = PTR_ERR(acpi_dev->swnode.properties);
-+			goto err_out;
-+		}
-+
-+		acpi_dev++;
-+	}
-+
-+	n_peripherals = acpi_dev - acpi_peripherals;
-+	if (!n_peripherals) {
-+		kfree(acpi_peripherals);
-+		return 0;
-+	}
-+
- 	cros_laptop->acpi_peripherals = acpi_peripherals;
- 	cros_laptop->num_acpi_peripherals = n_peripherals;
- 
- 	return 0;
- 
- err_out:
--	while (--i >= 0) {
-+	for (i = 0; i < max_peripherals; i++) {
- 		acpi_dev = &acpi_peripherals[i];
- 		if (!IS_ERR_OR_NULL(acpi_dev->swnode.properties))
- 			property_entries_free(acpi_dev->swnode.properties);
--- 
-2.53.0
+>  	dx = (state->x_history[0] + state->x_offset) - x;
+>  	if (dx == 0)
+>  		return; /* we already have this irq in the history */
+>  	dy = (state->y_history[0] + state->y_offset) - y;
+> +
+> +	/*
+> +	 * Empty filter if we haven't seen any action in a while or if the EC
+> +	 * and the AP disagree on the elapsed time (dy, in ns), for instance
+> +	 * when b was unwrapped to the wrong overflow period after a long gap
+> +	 * without events. Check before computing dy * M_PRECISION to avoid
+> +	 * signed 64-bit overflow when dy is large.
+> +	 */
+> +	if (-dx > TS_HISTORY_BORED_US ||
+> +	    abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC) {
+> +		state->history_len = 0;
+> +		m = 0;
+> +		goto seed_history;
+> +	}
+> +
+>  	m = div64_s64(dy * M_PRECISION, dx);
+>  	/*
+>  	 * Clamp the slope to the maximum expected clock drift. Interrupt
+> @@ -323,18 +361,7 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
+>  			state->history_len = 0;
+>  	}
+>  
+> -	/* Empty filter if we haven't seen any action in a while. */
+> -	if (-dx > TS_HISTORY_BORED_US)
+> -		state->history_len = 0;
+> -
+> -	/*
+> -	 * Also empty it if the EC and the AP disagree on the elapsed time
+> -	 * (dy, in ns), for instance when b was unwrapped to the wrong
+> -	 * overflow period after a long gap without events.
+> -	 */
+> -	if (abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC)
+> -		state->history_len = 0;
+> -
+> +seed_history:
+
+Same here: this looks like an independent fix.
+
+> @@ -882,10 +909,15 @@ cros_ec_sensor_ring_spread_add_legacy(struct cros_ec_sensorhub *sensorhub,
+>   * cros_ec_sensorhub_ring_handler() - The trigger handler function
+>   *
+>   * @sensorhub: Sensor Hub object.
+> + * @info: FIFO info snapshot from the MKBP sensor FIFO event.
+> + * @new_ts: AP timestamp when the FIFO event arrived.
+>   *
+>   * Called by the notifier, process the EC sensor FIFO queue.
+>   */
+> -static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+> +static void
+> +cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub,
+> +			       const struct ec_response_motion_sense_fifo_info *info,
+> +			       ktime_t new_ts)
+>  {
+>  	struct ec_response_motion_sense_fifo_info *fifo_info =
+>  		sensorhub->fifo_info;
+> @@ -898,6 +930,9 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  
+>  	mutex_lock(&sensorhub->cmd_lock);
+>  
+> +	memcpy(fifo_info, info, sizeof(*fifo_info));
+> +	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] = new_ts;
+> +
+
+Why do they need to be copied inside cros_ec_sensorhub_ring_handler()?
+
+>  	/* Get FIFO information if there are lost vectors. */
+>  	if (fifo_info->total_lost) {
+>  		int fifo_info_length =
+> @@ -998,7 +1033,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  			}
+>  		}
+>  	}
+> -	mutex_unlock(&sensorhub->cmd_lock);
+>  	last_out = out;
+>  
+>  	if (out == sensorhub->ring)
+> @@ -1042,8 +1076,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  
+>  ring_handler_end:
+>  	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] = current_timestamp;
+> -	return;
+> -
+>  error:
+>  	mutex_unlock(&sensorhub->cmd_lock);
+>  }
+
+I don't understand the change.  What concurrent path can actually race
+with the reset path?  If extending cmd_lock across the whole handler is
+needed, please split it into a separate patch with the exact race explained.
+
+> @@ -1069,11 +1143,9 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
+>  	if (queued_during_suspend)
+>  		return NOTIFY_OK;
+>  
+> -	memcpy(sensorhub->fifo_info, &ec_dev->event_data.data.sensor_fifo.info,
+> -	       sizeof(*sensorhub->fifo_info));
+> -	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] =
+> -		ec_dev->last_event_time;
+> -	cros_ec_sensorhub_ring_handler(sensorhub);
+> +	fifo_info = ec_dev->event_data.data.sensor_fifo.info;
+> +	new_ts = ec_dev->last_event_time;
+> +	cros_ec_sensorhub_ring_handler(sensorhub, &fifo_info, new_ts);
+
+Why copy fifo_info here instead of passing
+&ec_dev->event_data.data.sensor_fifo.info directly?
+
+>  	/* Start collection samples. */
+> -	return cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
+> +	ret = cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
+> +	if (ret < 0) {
+> +		blocking_notifier_chain_unregister(&ec->ec_dev->event_notifier,
+> +						   &sensorhub->notifier);
+> +		return ret;
+> +	}
+
+This also fixes a pre-existing issue and should be sent separately.
+
+> @@ -1178,8 +1262,12 @@ void cros_ec_sensorhub_ring_remove(void *arg)
+>  	struct cros_ec_sensorhub *sensorhub = arg;
+>  	struct cros_ec_device *ec_dev = sensorhub->ec->ec_dev;
+>  
+> -	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
+> -	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
+> +	/*
+> +	 * Unregister the notifier first so no in-flight reset event can
+> +	 * re-enable FIFO interrupts after we disable them.
+> +	 */
+>  	blocking_notifier_chain_unregister(&ec_dev->event_notifier,
+>  					   &sensorhub->notifier);
+> +	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
+> +	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
+
+This looks like an independent fix.
+
+> diff --git a/include/linux/platform_data/cros_ec_sensorhub.h b/include/linux/platform_data/cros_ec_sensorhub.h
+> index 96eaad22bae2..e9ee7934b6c7 100644
+> --- a/include/linux/platform_data/cros_ec_sensorhub.h
+> +++ b/include/linux/platform_data/cros_ec_sensorhub.h
+> @@ -126,6 +126,8 @@ struct cros_ec_sensors_ts_batch_state {
+>   * @fifo_timestamp: Array for event timestamp and spreading.
+>   * @fifo_info: Copy of FIFO information coming from the EC.
+>   * @fifo_size: Size of the ring.
+> + * @fifo_enabled: True when FIFO interrupts should be enabled (tracks active
+> + *		  state across suspend/resume).
+
+Is it "across suspend/resume"?

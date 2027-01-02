@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874313;
-	b=BkqoULhmg4xUSCcPIhOUUNTPsfBNDyRcQMAybJA9tyjRn0ztJHh78d1FFbkbp35A1Een
-	 rpWJVeXaZiWTyBq/LtJaHkrzy3uPhKe9/qHGpXdZzfHtvoU8fq74SvdBpcvIsH0RRS/e0
-	 otrBLofKKazXCKCzvTn3L8wwx1GSjv+vAhV0PZSUR+C47mR17i4dO1kalkllCs+1dVCny
-	 nKlnu9Qy5So76nzkYQgF7uMoSHvyiftawgAY97wlkNOanzFgMMTyamwnoiNZczom7vkCM
-	 XnRvf+EkTxN4G4ws7+nqMDBNqpkHbbbKMCC4PnuBQQUhEkrn6IiWrfGQUTzph6F6ClA==
+	t=1798874320;
+	b=s0KVQnpdb5NQbnsJ08ZP0PgJB/6z3kxMYgCZsmoHmEWt0QpDh1PcEswPQWpIhGsfP3g2
+	 Ixha5It4xpOZSkBb5pkIT3blolSiBOjQLhnOY8gAALemy4DcmQ48JnNvHEvXQML6ZaWri
+	 AgHL2nb5St48xYVoqJKyeGp0GxtwXI5/bKc2xcB+P8s6LCb/0OvyuTDaTjjIDVUI1yO2k
+	 iJSTB8OGgLVt/8gRvFjzoZInJi7d0cg+EEUSl8qKrzfibAryt8HDKtxCm34XUp2iLJz6F
+	 0Tzh8Xnrbbn4K33h3Ft27q3X7G5u7hXk2CQs6UtJPO4cuhUPH3iIg9tUbbBPVx09niQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874320;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9oYqOA8qVEaWJlgXZGfI9ZO9nF9A327s8Zq68KN23dk=;
-	b=lZUWkGrk7NRe1OROWRgs4pwk4dKyg/P0o1qD7pBtESvqPWw7fhXdEtSPECHIFdWlxIqy
-	 wYBMZqad4+571fwRTjMR0CdZ1rmdIcHcKLAgPOLyUNuD2Ep0oK1cqfPL0ygvqcpbsrAcW
-	 vtBddahdPo3whoxGR1+75L4qR/uVSREPyuALCnAUl0uTFzu66yoRaV7fnkAq0Y+OluxMX
-	 0FEh5Kg6+UAv52l/pDyxHbRzCEWRqNWYhcA080PnSUJuEFXPTW3JMCulXt2+fVHgmEl57
-	 OvA+rFf2s8YNyj9Z3Iz1He8pn+q7kZllUgvGgGdDjS/TuxKNed0Bo2VSEY9D8qguSow==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=hEk4n4QJCcHA19JVm8NF66RmRHraYl38yLPzsD566s0=;
+	b=eiJjAa8goeNA0g3xbYyw2WJyBa35q3oAaopIi8U9S4o4WMa1AGWUJBz+CyXLYohB4bkH
+	 lFJeBG3nn+3RFZP+pm/f853aPqXbJlhT+FCZbRjpmol1tLPjLDMTXdaKOi+HV07tWbzzi
+	 gg8L6zOfriEdEBmm7BFtqL/gdLkklqsq3Bh6LxLLLoxKgcI8gSM1fl+e/yZcRNmVrtqMK
+	 HC6tfV2JmzzYk0qfXWHN2jIrKwZJjvIsRQOKAAk0MKE7PnmZp/6wjJCJb1JIRCMhDyLKr
+	 x22spI79XWNuxrlwN2b8uSuQWjqKh10PA9X973jEuqmOyduAZymWIV2olQH8h1qjikA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="o8RhJ/Wr";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X74lPcoc;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F9KHbFu6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AOGnfvRF;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD57606A684
-	for <chrome-platform@lists.linux.dev>; Sat,  2 Jan 2027 07:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD57606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97F9606A685
+	for <chrome-platform@lists.linux.dev>; Sat,  2 Jan 2027 07:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97F9606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o8RhJ/Wr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X74lPcoc
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 7026l3Ho3305934
-	for <chrome-platform@lists.linux.dev>; Sat, 2 Jan 2027 07:18:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F9KHbFu6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AOGnfvRF
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 7026jsII006737
+	for <chrome-platform@lists.linux.dev>; Sat, 2 Jan 2027 07:18:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9oYqOA8qVEaWJlgXZGfI9ZO9nF9A327s8Zq68KN23dk=; b=o8RhJ/Wr59i6bcct
-	+9x0UXF19WB04XNbBdmD3imr0GRlnqXxLetmkx6PPtIk2OJli0FNFRICFZBTah5l
-	gp9OojCZrCfGYxlw09CNwGdtWFqIc5Jup48FCzwP7nGG5/324/D7l1Jd/7ZsI+qU
-	75RjR1IHmvMg0sqVTFVlzOdRQstpkYSLbW/xIO2Hz43qi4pGvDKVexhC3nlHkx9k
-	ds1J1L7x5UuuzF3nZq7zjb7gfNGwztE7BQb6BpTPwnjvKNe/V4zOj19NHlgcW/aB
-	UHZwOU0DBzzfNTFzUn5I1y213Gpp8iZdQLi1euTBJiqACnV4lKGSWC/g+rogR2G/
-	wPZrgQ==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxpknghs3-1
+	hEk4n4QJCcHA19JVm8NF66RmRHraYl38yLPzsD566s0=; b=F9KHbFu6rkael3wm
+	9DBYPhhkEz3n1CC/dTHJm2ILHgYQY6+NZrnX8FAWVh7t7jIUGy/4beou1bq08g5e
+	td9v1XnKw73mqIm8FEkYSfR/Lz4S7VQCiRiVafSdMF6wV7RwHN5uUbZzcU4Yqkn+
+	2y0+maLN3h0T+Bp3htD7TfDlLhM9Gf/08PFmM1g8/I0MkydbLEKfNGPyuDogVZCj
+	XSvb+uUefHPDgKtm3xxXSoLg5VDVBIPLVyioem/PUEwSJvkSV8R9TL0O49kfXe5k
+	SoPMWwa/m3jnldxsC4UHNLKhtY1pumO/cMVW7H3ODeB9zs+TQNszaAf5lVSOhRq7
+	kC+kgQ==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxth9g6dx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <chrome-platform@lists.linux.dev>; Sat, 02 Jan 2027 07:18:31 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bc0ef5835eso9714455a91.1
-        for <chrome-platform@lists.linux.dev>; Fri, 01 Jan 2027 23:18:30 -0800 (PST)
+	for <chrome-platform@lists.linux.dev>; Sat, 02 Jan 2027 07:18:39 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso5905077b3a.2
+        for <chrome-platform@lists.linux.dev>; Fri, 01 Jan 2027 23:18:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798874310; x=1799479110; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1798874318; x=1799479118; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9oYqOA8qVEaWJlgXZGfI9ZO9nF9A327s8Zq68KN23dk=;
-        b=X74lPcocAenxbY2KAHqrfFVYrUDIVqHsIBdQaDw/lh8EWcouA+Ew2gBfXh/a2YZs9Y
-         z58KZab88RZ6nTtG/K5bLDk65uYkm2axmofRe4mw1x/gJJBtgj+uwEgGk21A4wflGlux
-         4PcZyLFSmJOormEazRqfQim0o3SrV+FVfgdhX8e9fwZH7pENfHB8/1rPYj1hNi99yT5y
-         LjJ1Dt1CuyWHgcJP5KIh17IXFdFSzyUItEbaBW1xUrnxF7+gwaw76yWq7mw7fW9QDPbL
-         jhpnt3ZGHy3s78GUToBUuZLXwEi75bt/t/fn80w4rxX3geM+W63d/d0tiApZKYAZVbyO
-         CP0A==
+        bh=hEk4n4QJCcHA19JVm8NF66RmRHraYl38yLPzsD566s0=;
+        b=AOGnfvRF1JLKuZEChRQv2/UWcf45sMCOxktYHgwzbMyM99uXJ6cDK+CWg3qTG9kEKk
+         TYxsH1I6U6EVYM54vKOu6R2Wczcla3hM3Sl8TrZPtcLGmF59y9Hm86iaE6wOFQmSrdaO
+         /6K+y+tYm44YhZmjZuCVlglt/n1IoCr7NLjJBbCd7eG3ciOO1MDWAuiHqrtsRPNkKl5Y
+         8TerIpvW3R3JCuhDLQbwHQxQKia6e0G9xIKfKttQWlB7FOIE3c/N78rrgwoKPBDOYyK7
+         zax5JnJDGjS6jBN79GXeJzL3AKQbqxsNVnbb0BYJyIs2g8c9n6+Mnp6JJ9k4bhBPH/lz
+         ZjgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798874310; x=1799479110;
+        d=1e100.net; s=20260707; t=1798874318; x=1799479118;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9oYqOA8qVEaWJlgXZGfI9ZO9nF9A327s8Zq68KN23dk=;
-        b=QGEewR2GunvX05SLQPxZDj/ZF30azNidnYSLaNbs2Etx93HOcPL8gR0tz23VpXAg4p
-         1w7qwZfWLGU9av2e7/7qQ5DpLbmYxVsmhW2iXd7bc/yk0Hw2kbvi8xgXgbkeojsjPSGg
-         fLDutVTJkQj+tg4EyhKSaLHqUSrAt1TZuxCaNZD3GR7rHyuVuQC9sx3kHV8/KAWTUPbL
-         e1FDRo3la1gGZCpq+juwHGUugGJGYJv8WIeADgYMz1YdUNvmGbdLbycSv5EdrKoC6fg4
-         pNqKcX8Y/AwiSltGK+8O+grnq15TpQaInaTXtYVxkGzNCWU8/CtKm38zf6spTs6eIZsQ
-         Pelg==
-X-Forwarded-Encrypted: i=1; AL+hErHhN2WhRlRaw+ANtFSd4wsQcGzZ7J3OMSvTPD97CMd+sLCJEcKtiVOCWk+HMwSolnbE67B8eYTMYt7yARrp/rg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFI1CgQDQIcCi0G8Oj4K55lCm4PzVPdxbov5sRgcq5w06HFZbn/
-	K+Hp6YjeYOwRBOeepBoU3xmQr+2iNlw6H0p4L4OToVuiUKoqTpiuHdwPBxvNwq/kyvXHF/J5zjS
-	gCVocfV3lBDu0sVyLx6sY0xPDCB50T1oNiFnMVf8B2/Hp+XhmjyHF/xY/Y9ps0QZ5e0UHTw==
-X-Gm-Gg: AZFdTZfoOtIBBA1dFybDqFqpL9bKH7fEKHhbiKKNC6U4gsUuza7eytwlz2qVn4sHiwr
-	IS1FKub2m4MkWApyZkSYWZ60ehd7IUTavKMj9KX58iORKyUvCAlSxU8is4POQKki5Ee0dFhPQcR
-	tYSPTmGeZw2rn5nPj8mxJCpkwcLm/mlcY57wrG9a50heu8Ho70RpO+TRdoGVFMhTKdD9s1mJCXE
-	hLYCVsipfndRHaGKDtG2HeoObU+osH8mtMCBzLPm7QvKcXnUdZgyKEP+VyGM4Iy3asoSUxBTTiN
-	fe8l+32hDQUoo9xhdxMqrOoBi337b2Sh8tumNSk/AWRHtha2A17b54RUzJ2bwdugAx+GN8CTRJm
-	69D2Q6iHjOepKKYXFVJF4dsEnJpbZyNVZ+ByM/EEp/XhsTK3Z5lvAEmEpPJ0JsdVjJj56Gr/1hl
-	S5C74yxIP54/XvmtOGbg==
-X-Received: by 2002:a17:90b:1c08:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3bbbb48b293mr27113059a91.29.1798874309769;
-        Fri, 01 Jan 2027 23:18:29 -0800 (PST)
-X-Received: by 2002:a17:90b:1c08:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3bbbb48b293mr27113042a91.29.1798874309033;
-        Fri, 01 Jan 2027 23:18:29 -0800 (PST)
+        bh=hEk4n4QJCcHA19JVm8NF66RmRHraYl38yLPzsD566s0=;
+        b=f+roDRBDP2nekPZ9ksDfv14Frh2B8eG9gkig/qZAEthU+UfslIqNcfkDNhN0+pabtO
+         rM9QxC7IunOCAAjK9HeMwo0PXgIJjKGwYnEo395VP3zZgoV8OPB80kPUPu1B01lKVc4Z
+         5XV3qBeQuRQcC2RCdZCkCy0luRBPcGz89oFt+dWoj1M4T92nY9KdL/vqLaC8H2KPDXRc
+         bn2NRGot2JIsoEuJeyOG/Juzd3EWPA+J4BgnvVSYPoW+/22vqkhwNlJR/6X45SN7bZ9v
+         9Xk7Wrvkr6X+fbMvphEiPB7mhMt4WOjyv7T6Ykuk9Nap/7G6pjZ7wee/8IKtGTvsyqOI
+         9Rdg==
+X-Forwarded-Encrypted: i=1; AL+hErGgqBAC9oDbCABqo/U5JlTBDV1OodWf4QioRzI3J3Rm5Yt8wwAQAJX7+JxiWNy7mRK9nKmiCqeEr5XUQawmbuU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHzS13KGtClGKEveUUp8M9wEcG+YDgQ5JZ9Oj4dLy0nvOmjJQNv
+	D+V4QgFGZcKpQttvW2nFVWvOjbKeG78LEuoqPLiDR/KYe/X2exLl8iugyl3bdrlbaJlWd4Uz7Dv
+	13ESE9RPXFzBaHT6V7ZTaSEc2ociPGDBB4R9lC3Xslg2V272FkidjdJu4VFwb0QhyWtyNlw==
+X-Gm-Gg: AZFdTZeJnX7NWZ9XgQNNDznYkAdc1Yxnqzb1vjWCheCbpS/no1La7DZmubVSZtA4I+4
+	epbJj9pk+43RHwWTTGWdRBbuK75/QOv1wG1hTg/X9hCdssUphhTfVVCIxq+Mx4xy/o5tNnCH0df
+	UZTKfCrSds/jiS6OGrTZce81MQex1VNle+5hRazh33pQb1ohh889mcB1dT1Q+jkYe9oXFwk2+r0
+	/QAzXrIW6b+XEuReRtyv61fddFF9NolbQUaXL34rZy9xRkWYH1HcO+bry4uOSy5t/DM9WPZm84L
+	6Goflv74IprVVrHgkaR/c2SQqw/Ylan+0Bn2CH5Y2exXsvSHWZKrE0GuKKEXnx3ArnpxCKlK6L2
+	lmWJCUhccoqyfocS+CXW6bjUuUP2OiUydzMVVlOHDcI1xjOY5uNpDIUqUfkRVfuDklKpMd9Z69G
+	CztghbQEr5D2CAS3T4uw==
+X-Received: by 2002:a05:6a00:2ea3:b0:8e3:a91:c217 with SMTP id d2e1a72fcca58-8f274d734f9mr23978097b3a.30.1798874318248;
+        Fri, 01 Jan 2027 23:18:38 -0800 (PST)
+X-Received: by 2002:a05:6a00:2ea3:b0:8e3:a91:c217 with SMTP id d2e1a72fcca58-8f274d734f9mr23978062b3a.30.1798874317617;
+        Fri, 01 Jan 2027 23:18:37 -0800 (PST)
 Received: from hu-ffaruque-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm29602822b3a.49.2027.01.01.23.18.20
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm29602822b3a.49.2027.01.01.23.18.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 23:18:28 -0800 (PST)
+        Fri, 01 Jan 2027 23:18:37 -0800 (PST)
 From: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-Date: Sat, 02 Jan 2027 12:47:42 +0530
-Subject: [PATCH v18 2/6] reboot: hw_protection_trigger: use standardized
- numeric shutdown/reboot reasons instead of strings
+Date: Sat, 02 Jan 2027 12:47:43 +0530
+Subject: [PATCH v18 3/6] reboot: add parsable tokens for power state change
+ reasons
 X-Mailing-List: chrome-platform@lists.linux.dev
 List-Id: <chrome-platform.lists.linux.dev>
 List-Post: <mailto:chrome-platform@lists.linux.dev>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-pscrr-framework-v18-2-51cecce4faf5@oss.qualcomm.com>
+Message-Id: <20270102-pscrr-framework-v18-3-51cecce4faf5@oss.qualcomm.com>
 References: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
 In-Reply-To: <20270102-pscrr-framework-v18-0-51cecce4faf5@oss.qualcomm.com>
 To: Sebastian Reichel <sre@kernel.org>, Benson Leung <bleung@chromium.org>,
@@ -144,510 +144,180 @@ Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
         asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
         Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
         Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        kernel test robot <lkp@intel.com>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
         Bradley Morgan <bradley.morgan@linux.dev>
 X-Mailer: b4 0.14.3
-X-Authority-Analysis: v=2.4 cv=bcf+w+PB c=1 sm=1 tr=0 ts=6b38a4c7 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfXztBRUXPLr3pW
+ ZuPpDnFg9z189CGp4mZZhnafGaCo/Nd999RVaiJ9I+QtADBvTRjnwjfncmvuEc9byNYaZQGeuzo
+ 3WAkB9ft2KS8/M5GaPmZMzeMLfx7seQyFBAryxjsp1AYSvoPXaU80TltHwjE/emtks4+7t3Imjn
+ NpoqXyLeCgZq3HAXOSsXfjiRdtX9TPMi36yGCw269mtGvjB21lFl9duaLFPRf8H1/Ywxex1e4zF
+ KiHrZTaX7nG+hjFRQ2r/q6kUJiGaMS7V+Hsekx/LS3fQrHZaeo3glWvhV2lSi6jeY9HTzy7DEDq
+ M2UscWiogHLgOxRnctxEiYdPZ/UM8vaf9KRd3SFwCV1AX2rQXUaR3oa+hKJqM27sw3HaI636MtM
+ Re2ucqfKmXY6bdUNwMhp6QnC+a/wVoOGF09Fq8/MpIuar3O8gx7cml5IAjWYc0lExUFZ7hMIpLa
+ xAsw1pD5ZHe/uMBGrlw==
+X-Proofpoint-ORIG-GUID: 9B_zRidqLsHWqK9Y2EfiAKEOeljEc2W2
+X-Authority-Analysis: v=2.4 cv=Z495j3RA c=1 sm=1 tr=0 ts=6b38a4cf cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8
- a=OuZLqq7tAAAA:8 a=EUspDBNiAAAA:8 a=ZiwPBeudBFV7Wnp7M0cA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22 a=cvBusfyB2V15izCimMoJ:22 a=AKGiAy9iJ-JzxKVHQNES:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=pGLkceISAAAA:8 a=OuZLqq7tAAAA:8 a=EUspDBNiAAAA:8 a=0cSYWeX8DinV4I8qkw8A:9
+ a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22 a=AKGiAy9iJ-JzxKVHQNES:22
  a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfXzFxdnzmNXMig
- 3zECbqmaeYoZoIo2eqQnZL6T2PpI+GrHlnp7uJQKCNtN7Y4/n9OVz2WgaxZvlSgOKQPiLBQe9cF
- G6zcgQ2I9Beiq/ebCWiQIyO1j6SgjNw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX276WaTf7bYR2
- OYzAg16Z3FgK+ySOkaXtMcrZaIgUQeETjnrGJ7dOtJ93tSsdkJtwVDlV07QnwosdOcXRVE2i7Yn
- W7WiGeY5xVo+QjxJox3QUdqQcZ1eiBnUHNqqmGPMyjOfsuLqAEYaf0HC4WL7EX9gZX9cUd4Eje2
- O5gDobSUAp7rq2/VyFAl799LsEiuh1/9mF0I47dU0G1dxPQEATYgaeFL3JQhGINFQMCl857vZxV
- LsLctcBfCSknANUQZPgNcW/6dvhwLMjD2mgmhCWDsmvtK8d0tGLlamDkZPU7sIbCGvnVsLtHMAE
- UNctQU+2sntXtUHW8dcsQheE/2imzFYqGCZRgWG9cIYej0WikH1z1LmSadHkoSgikej7pXeB5fE
- nn3feGlIuVt4JONF/hII2YY3syGybuHUHan5zkl+IefkfGbG8YnspPpaAptltR9KXRVRjC0it5X
- JmHiOHjC6n8rgbdiqSg==
-X-Proofpoint-GUID: Z2n73js-MWykaxz6gbxcUk0zPAfQaHMg
-X-Proofpoint-ORIG-GUID: Z2n73js-MWykaxz6gbxcUk0zPAfQaHMg
+X-Proofpoint-GUID: 9B_zRidqLsHWqK9Y2EfiAKEOeljEc2W2
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDAyOCBTYWx0ZWRfX+fIvAOyrMEQx
+ TSbPC+klj8DjWW07+eve277jq7ERfo2fFlMea5zDeQR/nfeqLa5/vkFxCv3NpjDLbCiLArCIO1A
+ tWUEyyZN9NBp6ua+KFMMhrcr4ZkodyA=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2027-01-02_01,2026-12-30_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
- clxscore=1015 bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2701020028
+ priorityscore=1501 spamscore=0 bulkscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020028
 
-Prepares the kernel for the Power State Change Reason (PSCR) recorder,
-which will store shutdown and reboot reasons in persistent storage.
+psc_reason_to_str() returns human-readable labels that contain spaces
+(e.g. "over temperature"). Those are fine for logs but unusable as
+values in a space-separated sysfs list or as a write target.
 
-Instead of using string-based reason descriptions, which are often too
-large to fit within limited storage spaces (e.g., RTC clocks with only 8
-bits of battery-backed storage), we introduce `enum psc_reason`. This
-enumerates predefined reasons for power state changes, making it
-efficient to store and retrieve shutdown causes.
-
-Key changes:
-- Introduced `enum psc_reason`, defining structured reasons for power state
-  changes.
-- Replaced string-based shutdown reasons with `psc_reason` identifiers.
-- Implemented `get_psc_reason()` and `set_psc_reason()` for tracking the
-  last shutdown cause.
-- Added `psc_reason_to_str()` to map enum values to human-readable strings.
-- Updated `hw_protection_trigger()` to use `psc_reason` instead of string
-  parameters.
-- Updated all consumers of `hw_protection_trigger()` to pass an appropriate
-  `psc_reason` value instead of a string.
-- All structured logs now go through a single `pr_emerg()` in
-  `__hw_protection_trigger()`, providing consistent output:
-    HARDWARE PROTECTION <action>: <reason-code> (<reason-string>)
+Extend the single reason descriptor table with a stable, space-free
+token next to the existing label, and add psc_reason_to_token() and
+psc_reason_from_token() so consumers can emit and parse reasons without
+inventing their own string table.
 
 Co-developed-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
-Acked-by: Mark Brown <broonie@kernel.org>
-Acked-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Acked-by: Daniel Lezcano <daniel.lezcano@linaro.org>
 Reviewed-by: Bradley Morgan <brads@mainlining.org>
 Reviewed-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202610130313.ziYum5Kq-lkp@intel.com/
 Signed-off-by: Faruque Ansari <faruque.ansari@oss.qualcomm.com>
-
-changes v18:
-- regulator: core: don't fall through to an emergency shutdown on
-  non-fatal events; the default case in regulator_handle_critical() now
-  returns (Sashiko).
-- Latch psc_first_reason atomically with try_cmpxchg() so a hardirq
-  regulator notifier cannot race a process-context trigger (Sashiko).
-
-changes v17:
-- Fix macsmc-power build failure (reported by the kernel test robot)
-  caused by hw_protection_trigger() API update.
-- Use the appropriate PSC reason enum instead of a string argument.
 
 changes v16:
 - Add Reviewed-by tag from Bradley Morgan.
 - Add Reviewed-by tag from Daniel Lezcano.
-- Remove unused PSCR_MAX_REASON macro - Daniel Lezcano.
-- Rename "Invalid" string to "Invalid reason" - Daniel Lezcano
-changes v12:
-- drop Tested-by: Faruque Ansari and Francesco Valla; the end-to-end
-  recording flow they tested has been reworked (multi-provider) and the
-  recorder driver is no longer part of the series - re-testing is welcome
-changes v10
-- regulator_handle_critical: set pscr = PSCR_UNKNOWN for default case
-- add Acked-by: Daniel Lezcano ..
-changes v9:
-- Remove redundant pr_crit() messages before hw_protection_trigger()
-- Replace psc_reason_to_str() switch with static const string array
-- Mark psc_last_reason as static
-changes v8:
-- add Acked/Reviewed-by.
-changes v6:
-- added in this version
-(cherry picked from commit 29591d88486c392e2264de73c4e90106f181b33c)
----
- drivers/platform/chrome/cros_ec_lpc.c |   2 +-
- drivers/power/supply/macsmc-power.c   |   2 +-
- drivers/regulator/core.c              |  16 ++---
- drivers/regulator/irq_helpers.c       |   9 +--
- drivers/thermal/thermal_core.c        |   3 +-
- include/linux/reboot.h                |  78 ++++++++++++++++++++++-
- kernel/reboot.c                       | 115 ++++++++++++++++++++++++++++++++--
- 7 files changed, 202 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/platform/chrome/cros_ec_lpc.c b/drivers/platform/chrome/cros_ec_lpc.c
-index 4ddd3ca0effa..a9224d29215c 100644
---- a/drivers/platform/chrome/cros_ec_lpc.c
-+++ b/drivers/platform/chrome/cros_ec_lpc.c
-@@ -455,7 +455,7 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
- 		blocking_notifier_call_chain(&ec_dev->panic_notifier, 0, ec_dev);
- 		kobject_uevent_env(&ec_dev->dev->kobj, KOBJ_CHANGE, (char **)env);
- 		/* Begin orderly shutdown. EC will force reset after a short period. */
--		__hw_protection_trigger("CrOS EC Panic", -1, HWPROT_ACT_SHUTDOWN);
-+		__hw_protection_trigger(PSCR_EC_PANIC, -1, HWPROT_ACT_SHUTDOWN);
- 		/* Do not query for other events after a panic is reported */
- 		return;
- 	}
-diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ad2c4dea0334..826b126840e5 100644
---- a/drivers/power/supply/macsmc-power.c
-+++ b/drivers/power/supply/macsmc-power.c
-@@ -584,7 +584,7 @@ static void macsmc_power_critical_work(struct work_struct *wrk)
- 		 * Shutdown is now imminent. Kick userspace again and give it some
- 		 * brief time to (hopefully) flush what's needed, before forcing.
- 		 */
--		hw_protection_trigger("Battery voltage below design minimum", 1500);
-+		hw_protection_trigger(PSCR_UNDER_VOLTAGE, 1500);
- 	}
- 
- 	/*
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 8b734c2d9c84..2808f47483c6 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -5652,26 +5652,26 @@ EXPORT_SYMBOL_GPL(regulator_bulk_free);
- static void regulator_handle_critical(struct regulator_dev *rdev,
- 				      unsigned long event)
- {
--	const char *reason = NULL;
-+	enum psc_reason pscr;
- 
- 	if (!rdev->constraints->system_critical)
- 		return;
- 
- 	switch (event) {
- 	case REGULATOR_EVENT_UNDER_VOLTAGE:
--		reason = "System critical regulator: voltage drop detected";
-+		pscr = PSCR_UNDER_VOLTAGE;
- 		break;
- 	case REGULATOR_EVENT_OVER_CURRENT:
--		reason = "System critical regulator: over-current detected";
-+		pscr = PSCR_OVER_CURRENT;
- 		break;
- 	case REGULATOR_EVENT_FAIL:
--		reason = "System critical regulator: unknown error";
--	}
--
--	if (!reason)
-+		pscr = PSCR_REGULATOR_FAILURE;
-+		break;
-+	default:
- 		return;
-+	}
- 
--	hw_protection_trigger(reason,
-+	hw_protection_trigger(pscr,
- 			      rdev->constraints->uv_less_critical_window_ms);
- }
- 
-diff --git a/drivers/regulator/irq_helpers.c b/drivers/regulator/irq_helpers.c
-index 6f20a1adbbcc..04f6953d9657 100644
---- a/drivers/regulator/irq_helpers.c
-+++ b/drivers/regulator/irq_helpers.c
-@@ -66,15 +66,16 @@ static void regulator_notifier_isr_work(struct work_struct *work)
- reread:
- 	if (d->fatal_cnt && h->retry_cnt > d->fatal_cnt) {
- 		if (!d->die)
--			return hw_protection_trigger("Regulator HW failure? - no IC recovery",
-+			return hw_protection_trigger(PSCR_REGULATOR_FAILURE,
- 						     REGULATOR_FORCED_SAFETY_SHUTDOWN_WAIT_MS);
-+
- 		ret = d->die(rid);
- 		/*
- 		 * If the 'last resort' IC recovery failed we will have
- 		 * nothing else left to do...
- 		 */
- 		if (ret)
--			return hw_protection_trigger("Regulator HW failure. IC recovery failed",
-+			return hw_protection_trigger(PSCR_REGULATOR_FAILURE,
- 						     REGULATOR_FORCED_SAFETY_SHUTDOWN_WAIT_MS);
- 
- 		/*
-@@ -255,13 +256,13 @@ static irqreturn_t regulator_notifier_isr(int irq, void *data)
- 	if (d->fatal_cnt && h->retry_cnt > d->fatal_cnt) {
- 		/* If we have no recovery, just try shut down straight away */
- 		if (!d->die) {
--			hw_protection_trigger("Regulator failure. Retry count exceeded",
-+			hw_protection_trigger(PSCR_REGULATOR_FAILURE,
- 					      REGULATOR_FORCED_SAFETY_SHUTDOWN_WAIT_MS);
- 		} else {
- 			ret = d->die(rid);
- 			/* If die() failed shut down as a last attempt to save the HW */
- 			if (ret)
--				hw_protection_trigger("Regulator failure. Recovery failed",
-+				hw_protection_trigger(PSCR_REGULATOR_FAILURE,
- 						      REGULATOR_FORCED_SAFETY_SHUTDOWN_WAIT_MS);
- 		}
- 	}
-diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
-index e8d4da0aeac3..d29be36788e5 100644
---- a/drivers/thermal/thermal_core.c
-+++ b/drivers/thermal/thermal_core.c
-@@ -319,11 +319,10 @@ static void thermal_zone_device_halt(struct thermal_zone_device *tz,
- 	 * Its a must for forced_emergency_poweroff_work to be scheduled.
- 	 */
- 	int poweroff_delay_ms = CONFIG_THERMAL_EMERGENCY_POWEROFF_DELAY_MS;
--	const char *msg = "Temperature too high";
- 
- 	dev_emerg(&tz->device, "%s: critical temperature reached\n", tz->type);
- 
--	__hw_protection_trigger(msg, poweroff_delay_ms, action);
-+	__hw_protection_trigger(PSCR_OVER_TEMPERATURE, poweroff_delay_ms, action);
- }
- 
- void thermal_zone_device_critical(struct thermal_zone_device *tz)
+changes v15:
+- Add Reviewed-by tags from Matti Vaittinen.
+
+changes v12:
+- new patch
+---
+ include/linux/reboot.h |  2 ++
+ kernel/reboot.c        | 77 +++++++++++++++++++++++++++++++++++++++-----------
+ 2 files changed, 63 insertions(+), 16 deletions(-)
+
 diff --git a/include/linux/reboot.h b/include/linux/reboot.h
-index aa08c3bbbf59..190b5838fda1 100644
+index 190b5838fda1..b0fac2258413 100644
 --- a/include/linux/reboot.h
 +++ b/include/linux/reboot.h
-@@ -178,6 +178,73 @@ void ctrl_alt_del(void);
- extern void orderly_poweroff(bool force);
- extern void orderly_reboot(void);
+@@ -244,6 +244,8 @@ enum psc_reason {
+ };
  
-+
-+/**
-+ * enum psc_reason - Enumerates reasons for power state changes.
-+ *
-+ * This enum defines various reasons why a system might transition into a
-+ * shutdown, reboot, or kexec state. While originally intended for hardware
-+ * protection events, `psc_reason` can be extended to track other system
-+ * transitions, such as controlled reboots triggered by software or
-+ * maintenance operations.
-+ *
-+ * The values in this enumeration provide structured and standardized
-+ * identifiers that replace free-form string descriptions. They are designed
-+ * to be stored efficiently, making them suitable for use in environments
-+ * with limited storage, such as battery-backed RTC registers, non-volatile
-+ * memory, or bootloader communication mechanisms.
-+ *
-+ * Importantly, the order of these values **must remain stable**, as
-+ * bootloaders, user-space tools, or post-mortem investigation utilities
-+ * may rely on their numerical representation for consistent behavior.
-+ *
-+ * @PSCR_UNKNOWN: Unknown or unspecified reason for the power state change.
-+ *	This value serves as a default when no explicit cause is recorded.
-+ *
-+ * @PSCR_UNDER_VOLTAGE: Shutdown or reboot triggered due to supply voltage
-+ *      dropping below a safe threshold. This helps prevent instability or
-+ *      corruption caused by insufficient power.
-+ *
-+ * @PSCR_OVER_CURRENT: System shutdown or reboot due to excessive current draw,
-+ *      which may indicate a short circuit, an overloaded power rail, or other
-+ *      hardware faults requiring immediate action.
-+ *
-+ * @PSCR_REGULATOR_FAILURE: A critical failure in a voltage regulator, causing
-+ *      improper power delivery. This may be due to internal component failure,
-+ *      transient conditions, or external load issues requiring mitigation.
-+ *
-+ * @PSCR_OVER_TEMPERATURE: System shutdown or reboot due to excessive thermal
-+ *	conditions. This attempts to prevent hardware damage when temperature
-+ *	sensors detect unsafe levels, often impacting CPUs, GPUs, or power
-+ *	components.
-+ *
-+ * @PSCR_EC_PANIC: Shutdown or reboot triggered by an Embedded Controller (EC)
-+ *	panic. The EC is a microcontroller responsible for low-level system
-+ *	management, including power sequencing, thermal control, and battery
-+ *	management. An EC panic may indicate critical firmware issues, power
-+ *	management errors, or an unrecoverable hardware fault requiring
-+ *	immediate response. The EC reports the panic itself (e.g. the ACPI
-+ *	notify value ACPI_NOTIFY_CROS_EC_PANIC on ChromeOS EC hardware); the
-+ *	kernel only relays that report, see cros_ec_lpc_acpi_notify().
-+ *
-+ * @PSCR_REASON_COUNT: Number of defined power state change reasons. This
-+ *	value is useful for range checking and potential future extensions
-+ *	while maintaining compatibility.
-+ */
-+enum psc_reason {
-+	PSCR_UNKNOWN,
-+	PSCR_UNDER_VOLTAGE,
-+	PSCR_OVER_CURRENT,
-+	PSCR_REGULATOR_FAILURE,
-+	PSCR_OVER_TEMPERATURE,
-+	PSCR_EC_PANIC,
-+
-+	/* Number of reasons */
-+	PSCR_REASON_COUNT,
-+};
-+
-+const char *psc_reason_to_str(enum psc_reason reason);
-+
+ const char *psc_reason_to_str(enum psc_reason reason);
++const char *psc_reason_to_token(enum psc_reason reason);
++int psc_reason_from_token(const char *token, enum psc_reason *reason);
+ 
  /**
   * enum hw_protection_action - Hardware protection action
-  *
-@@ -191,13 +258,13 @@ extern void orderly_reboot(void);
-  */
- enum hw_protection_action { HWPROT_ACT_DEFAULT, HWPROT_ACT_SHUTDOWN, HWPROT_ACT_REBOOT };
- 
--void __hw_protection_trigger(const char *reason, int ms_until_forced,
-+void __hw_protection_trigger(enum psc_reason reason, int ms_until_forced,
- 			     enum hw_protection_action action);
- 
- /**
-  * hw_protection_trigger - Trigger default emergency system hardware protection action
-  *
-- * @reason:		Reason of emergency shutdown or reboot to be printed.
-+ * @reason:		Reason of emergency shutdown or reboot.
-  * @ms_until_forced:	Time to wait for orderly shutdown or reboot before
-  *			triggering it. Negative value disables the forced
-  *			shutdown or reboot.
-@@ -206,11 +273,16 @@ void __hw_protection_trigger(const char *reason, int ms_until_forced,
-  * hardware from further damage. The exact action taken is controllable at
-  * runtime and defaults to shutdown.
-  */
--static inline void hw_protection_trigger(const char *reason, int ms_until_forced)
-+static inline void hw_protection_trigger(enum psc_reason reason,
-+					 int ms_until_forced)
- {
- 	__hw_protection_trigger(reason, ms_until_forced, HWPROT_ACT_DEFAULT);
- }
- 
-+enum psc_reason get_psc_reason(void);
-+enum psc_reason get_psc_first_reason(void);
-+void set_psc_reason(enum psc_reason reason);
-+
- /*
-  * Emergency restart, callable from an interrupt handler.
-  */
 diff --git a/kernel/reboot.c b/kernel/reboot.c
-index fe7973bff620..53a095553827 100644
+index 53a095553827..b93da3ebe96f 100644
 --- a/kernel/reboot.c
 +++ b/kernel/reboot.c
-@@ -13,6 +13,7 @@
- #include <linux/export.h>
- #include <linux/kexec.h>
- #include <linux/kmsg_dump.h>
-+#include <linux/power/power_on_reason.h>
- #include <linux/rcupdate.h>
- #include <linux/reboot.h>
- #include <linux/sched/signal.h>
-@@ -51,6 +52,8 @@ int reboot_default = 1;
- int reboot_cpu;
- enum reboot_type reboot_type = BOOT_ACPI;
- int reboot_force;
-+static enum psc_reason psc_last_reason = PSCR_UNKNOWN;
-+static enum psc_reason psc_first_reason = PSCR_UNKNOWN;
- 
- struct sys_off_handler {
- 	struct notifier_block nb;
-@@ -1023,10 +1026,111 @@ static void hw_failure_emergency_schedule(enum hw_protection_action action,
- 			      msecs_to_jiffies(action_delay_ms));
+@@ -1099,34 +1099,79 @@ void set_psc_reason(enum psc_reason reason)
  }
+ EXPORT_SYMBOL_GPL(set_psc_reason);
  
+-static const char * const pscr_reason_strs[] = {
+-	[PSCR_UNKNOWN]            = POWER_ON_REASON_UNKNOWN,
+-	[PSCR_UNDER_VOLTAGE]      = POWER_ON_REASON_BROWN_OUT,
+-	[PSCR_OVER_CURRENT]       = POWER_ON_REASON_OVER_CURRENT,
+-	[PSCR_REGULATOR_FAILURE]  = POWER_ON_REASON_REGULATOR_FAILURE,
+-	[PSCR_OVER_TEMPERATURE]   = POWER_ON_REASON_OVER_TEMPERATURE,
+-	[PSCR_EC_PANIC]           = POWER_ON_REASON_EC_PANIC,
 +/**
-+ * get_psc_reason - Retrieve the last recorded power state change reason.
-+ *
-+ * This function returns the most recent power state change reason stored
-+ * in `psc_last_reason`. The value is set using `set_psc_reason()` when a
-+ * shutdown, reboot, or kexec event occurs.
-+ *
-+ * The reason can be used for system diagnostics, post-mortem analysis, or
-+ * debugging unexpected power state changes. Bootloaders or user-space tools
-+ * may retrieve this value to determine why the system last transitioned to
-+ * a new power state.
-+ *
-+ * Return: A value from `enum psc_reason`, indicating the last known power
-+ * state change reason.
++ * struct psc_reason_desc - Descriptor for a power state change reason.
++ * @token: Stable, parsable identifier without spaces (e.g. "over-temperature").
++ *	   Suitable for use in sysfs values and as a user/kernel contract.
++ * @label: Human-readable description (e.g. "over temperature"), for logs.
 + */
-+enum psc_reason get_psc_reason(void)
-+{
-+	return READ_ONCE(psc_last_reason);
-+}
-+EXPORT_SYMBOL_GPL(get_psc_reason);
-+
-+/**
-+ * get_psc_first_reason - Retrieve the first power state change reason.
-+ *
-+ * Returns the first meaningful (non-PSCR_UNKNOWN) reason recorded during this
-+ * boot, i.e. the root cause, as opposed to get_psc_reason() which returns the
-+ * most recent one. A later event (a watchdog pretimeout, a kernel panic, ...)
-+ * updates the last reason but leaves this one untouched, so a recorder using
-+ * the "first" record policy can preserve the original cause.
-+ *
-+ * Return: A value from `enum psc_reason`.
-+ */
-+enum psc_reason get_psc_first_reason(void)
-+{
-+	return READ_ONCE(psc_first_reason);
-+}
-+EXPORT_SYMBOL_GPL(get_psc_first_reason);
-+
-+/**
-+ * set_psc_reason - Set the reason for the last power state change.
-+ *
-+ * @reason: A value from `enum psc_reason` indicating the cause of the power
-+ *          state change.
-+ *
-+ * This function records the reason for a shutdown, reboot, or kexec event
-+ * by storing it in `psc_last_reason`. It ensures that the value remains
-+ * consistent within the running system, allowing retrieval via
-+ * `get_psc_reason()` for diagnostics, logging, or post-mortem analysis.
-+ *
-+ * Persistence Consideration:
-+ * - This function **does not persist** the recorded reason across power cycles.
-+ * - After a system reset or complete power loss, the recorded reason is lost.
-+ * - To store power state change reasons persistently, additional tools such as
-+ *   the Power State Change Reason Recorder (PSCRR) framework should be used.
-+ */
-+void set_psc_reason(enum psc_reason reason)
-+{
-+	enum psc_reason expected = PSCR_UNKNOWN;
-+
-+	WRITE_ONCE(psc_last_reason, reason);
-+
-+	/*
-+	 * Latch the first meaningful reason of this boot as the root cause, so
-+	 * that a later event overwriting the last reason does not hide it from
-+	 * a recorder using the "first" record policy. Use try_cmpxchg() so the
-+	 * latch is atomic against concurrent callers, e.g. a hardirq regulator
-+	 * notifier racing with a process-context trigger.
-+	 */
-+	if (reason != PSCR_UNKNOWN)
-+		try_cmpxchg(&psc_first_reason, &expected, reason);
-+}
-+EXPORT_SYMBOL_GPL(set_psc_reason);
-+
-+static const char * const pscr_reason_strs[] = {
-+	[PSCR_UNKNOWN]            = POWER_ON_REASON_UNKNOWN,
-+	[PSCR_UNDER_VOLTAGE]      = POWER_ON_REASON_BROWN_OUT,
-+	[PSCR_OVER_CURRENT]       = POWER_ON_REASON_OVER_CURRENT,
-+	[PSCR_REGULATOR_FAILURE]  = POWER_ON_REASON_REGULATOR_FAILURE,
-+	[PSCR_OVER_TEMPERATURE]   = POWER_ON_REASON_OVER_TEMPERATURE,
-+	[PSCR_EC_PANIC]           = POWER_ON_REASON_EC_PANIC,
++struct psc_reason_desc {
++	const char *token;
++	const char *label;
 +};
 +
++static const struct psc_reason_desc psc_reason_descs[] = {
++	[PSCR_UNKNOWN]		 = { "unknown",		  POWER_ON_REASON_UNKNOWN },
++	[PSCR_UNDER_VOLTAGE]	 = { "under-voltage",	  POWER_ON_REASON_BROWN_OUT },
++	[PSCR_OVER_CURRENT]	 = { "over-current",	  POWER_ON_REASON_OVER_CURRENT },
++	[PSCR_REGULATOR_FAILURE] = { "regulator-failure", POWER_ON_REASON_REGULATOR_FAILURE },
++	[PSCR_OVER_TEMPERATURE]	 = { "over-temperature",  POWER_ON_REASON_OVER_TEMPERATURE },
++	[PSCR_EC_PANIC]		 = { "ec-panic",	  POWER_ON_REASON_EC_PANIC },
+ };
+ 
+ /**
+- * psc_reason_to_str - Converts a power state change reason enum to a string.
+- * @reason: The `psc_reason` enum value to be converted.
+- *
+- * This function provides a human-readable string representation of the power
+- * state change reason, making it easier to interpret logs and debug messages.
++ * psc_reason_to_str - Human-readable label for a power state change reason.
++ * @reason: The `psc_reason` value to convert.
+  *
+- * Return:
+- * - A string corresponding to the given `psc_reason` value.
+- * - `"Invalid reason"` if the value is not recognized.
++ * Return: The label string, or "Invalid reason" if @reason is out of range.
++ * For a stable, parsable form use psc_reason_to_token() instead.
+  */
+ const char *psc_reason_to_str(enum psc_reason reason)
+ {
+ 	if (reason < 0 || reason >= PSCR_REASON_COUNT)
+ 		return "Invalid reason";
+-	return pscr_reason_strs[reason];
++	return psc_reason_descs[reason].label;
+ }
+ EXPORT_SYMBOL_GPL(psc_reason_to_str);
+ 
 +/**
-+ * psc_reason_to_str - Converts a power state change reason enum to a string.
-+ * @reason: The `psc_reason` enum value to be converted.
++ * psc_reason_to_token - Stable, parsable token for a power state change reason.
++ * @reason: The `psc_reason` value to convert.
 + *
-+ * This function provides a human-readable string representation of the power
-+ * state change reason, making it easier to interpret logs and debug messages.
-+ *
-+ * Return:
-+ * - A string corresponding to the given `psc_reason` value.
-+ * - `"Invalid reason"` if the value is not recognized.
++ * Return: The token string (no spaces), or "invalid" if @reason is out of
++ * range. Round-trips with psc_reason_from_token().
 + */
-+const char *psc_reason_to_str(enum psc_reason reason)
++const char *psc_reason_to_token(enum psc_reason reason)
 +{
 +	if (reason < 0 || reason >= PSCR_REASON_COUNT)
-+		return "Invalid reason";
-+	return pscr_reason_strs[reason];
++		return "invalid";
++	return psc_reason_descs[reason].token;
 +}
-+EXPORT_SYMBOL_GPL(psc_reason_to_str);
++EXPORT_SYMBOL_GPL(psc_reason_to_token);
++
++/**
++ * psc_reason_from_token - Parse a reason token into a `psc_reason` value.
++ * @token: A token as returned by psc_reason_to_token(). A trailing newline is
++ *	   tolerated.
++ * @reason: Output; set on success.
++ *
++ * Return: 0 on success or -EINVAL if @token matches no known reason.
++ */
++int psc_reason_from_token(const char *token, enum psc_reason *reason)
++{
++	int i;
++
++	for (i = 0; i < PSCR_REASON_COUNT; i++) {
++		if (sysfs_streq(token, psc_reason_descs[i].token)) {
++			*reason = i;
++			return 0;
++		}
++	}
++
++	return -EINVAL;
++}
++EXPORT_SYMBOL_GPL(psc_reason_from_token);
 +
  /**
   * __hw_protection_trigger - Trigger an emergency system shutdown or reboot
   *
-- * @reason:		Reason of emergency shutdown or reboot to be printed.
-+ * @reason:		Reason of emergency shutdown or reboot.
-  * @ms_until_forced:	Time to wait for orderly shutdown or reboot before
-  *			triggering it. Negative value disables the forced
-  *			shutdown or reboot.
-@@ -1038,7 +1142,7 @@ static void hw_failure_emergency_schedule(enum hw_protection_action action,
-  * pending even if the previous request has given a large timeout for forced
-  * shutdown/reboot.
-  */
--void __hw_protection_trigger(const char *reason, int ms_until_forced,
-+void __hw_protection_trigger(enum psc_reason reason, int ms_until_forced,
- 			     enum hw_protection_action action)
- {
- 	static atomic_t allow_proceed = ATOMIC_INIT(1);
-@@ -1046,8 +1150,11 @@ void __hw_protection_trigger(const char *reason, int ms_until_forced,
- 	if (action == HWPROT_ACT_DEFAULT)
- 		action = hw_protection_action;
- 
--	pr_emerg("HARDWARE PROTECTION %s (%s)\n",
--		 hw_protection_action_str(action), reason);
-+	set_psc_reason(reason);
-+
-+	pr_emerg("HARDWARE PROTECTION %s: %i (%s)\n",
-+		 hw_protection_action_str(action), reason,
-+		 psc_reason_to_str(reason));
- 
- 	/* Shutdown should be initiated only once. */
- 	if (!atomic_dec_and_test(&allow_proceed))
 
 -- 
 2.34.1
